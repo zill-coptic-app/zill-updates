@@ -1,0 +1,37 @@
+# Test-only FCM send for Zill. No inputs, no secrets. Fixed text, topic zill-test.
+# Not connected to broadcast.yml. Never touches the release/update channel.
+name: push-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  send:
+    if: github.repository == 'zill-coptic-app/zill-updates' && github.actor == 'zill-coptic-app' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - id: auth
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2.1.13
+        with:
+          workload_identity_provider: projects/535116238049/locations/global/workloadIdentityPools/zill-github/providers/zill-github-actions
+          service_account: zill-fcm-sender@zill-push.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/firebase.messaging
+      - name: Send fixed test message to topic zill-test
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          cat > body.json <<'JSON'
+          {"message":{"topic":"zill-test",
+            "notification":{"title":"ظِل","body":"تجربة إشعار من ظِل. لو وصلتك بعد قفل التطبيق قولي"},
+            "android":{"priority":"HIGH","ttl":"3600s",
+              "notification":{"channel_id":"zill_updates2","sound":"zill_knock"}}}}
+          JSON
+          code=$(curl -s -o resp.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json; charset=utf-8' \
+            --data-binary @body.json \
+            https://fcm.googleapis.com/v1/projects/zill-push/messages:send)
+          echo "FCM HTTP status: $code"
+          [ "$code" = "200" ] || { cat resp.json; exit 1; }
