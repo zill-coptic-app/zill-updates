@@ -25,7 +25,7 @@ jobs:
         run: |
           cat > body.json <<'JSON'
           {"message":{"topic":"zill-test",
-            "notification":{"title":"ظِل","body":"تجربة إشعار من ظِل. لو وصلتك بعد قفل التطبيق قولي"},
+            "notification":{"title":"ظِل","body":"كل عام وانتم طيبين"},
             "android":{"priority":"HIGH","ttl":"3600s",
               "notification":{"channel_id":"zill_msg2"}}}}
           JSON
