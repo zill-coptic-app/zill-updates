@@ -1,0 +1,49 @@
+name: broadcast
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Title (max 60 characters)
+        required: true
+      body:
+        description: Body (max 400 characters)
+        required: true
+      days:
+        description: Valid for days (1 to 60)
+        required: true
+        default: "14"
+permissions:
+  contents: write
+concurrency: broadcast
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sign and write broadcast.json
+        env:
+          IN_TITLE: ${{ inputs.title }}
+          IN_BODY: ${{ inputs.body }}
+          IN_DAYS: ${{ inputs.days }}
+          SEED: ${{ secrets.BROADCAST_SEED_B64 }}
+        run: |
+          node --input-type=module -e '
+          import { writeFileSync } from "fs";
+          import { createPrivateKey, sign } from "crypto";
+          const t = process.env.IN_TITLE, b = process.env.IN_BODY, d = Number(process.env.IN_DAYS);
+          if (!t || !b || t.length > 60 || b.length > 400 || !(d >= 1 && d <= 60)) { console.error("invalid input"); process.exit(1); }
+          const seed = Buffer.from(process.env.SEED.trim(), "base64");
+          if (seed.length !== 32) { console.error("bad key"); process.exit(1); }
+          const key = createPrivateKey({ key: Buffer.concat([Buffer.from("302e020100300506032b657004220420", "hex"), seed]), format: "der", type: "pkcs8" });
+          const now = Math.floor(Date.now() / 1000);
+          const o = { id: "b" + now, title: t, body: b, expires_at: now + Math.floor(d * 86400) };
+          const sig = sign(null, Buffer.from(JSON.stringify(o), "utf8"), key).toString("base64");
+          writeFileSync("broadcast.json", JSON.stringify({ ...o, signature_b64: sig }, null, 2));
+          '
+      - name: Commit
+        run: |
+          git config user.name "zill-broadcast"
+          git config user.email "zill-broadcast@users.noreply.github.com"
+          git add broadcast.json
+          git commit -m "broadcast notice"
+          git push
