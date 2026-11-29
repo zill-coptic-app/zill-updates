@@ -17,6 +17,7 @@ permissions:
 concurrency: broadcast
 jobs:
   sign:
+    if: github.repository == 'zill-coptic-app/zill-updates' && (github.actor == 'zill-coptic-app' || github.actor == 'zill-owner-broadcast[bot]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
