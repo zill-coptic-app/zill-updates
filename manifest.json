@@ -1,23 +1,23 @@
 {
-    "format": 1,
-    "manifest_version": 47,
-    "packs": [
-          {
-                  "id": "ui-labels",
-                  "version": 1,
-                  "url": "ui-labels.json",
-                  "sha256": "b435c1d98686b6e4aff26c990c2efcdd0f707d1705caef7e6f6b18e1a7ba32c3",
-                  "type": "json"
-          }
-    ],
-    "shell": {
-          "version": 45,
-          "files_url": "3-53-files44.json",
-          "files_sha256": "991ce8c7bf3c2c3b0c6148e8da80411d140cc2d19695e563b78e6dbf16673311",
-          "files_count": 411,
-          "min_shell": "0.9.21",
-          "signature_b64": "RsRpaRknUcsYwM9Vl7c3gGSnVQ++KgKNCfEVDEjUbkU6Pn9HDYNZTjqZKglYi7XRlTgaSNy8Qsuo3q/Kc5nkCg=="
-    },
-    "signed_bytes_sha256": "bbfdf82f213e84c20a695936c3317446f80262d536c3963d145ccab177cc9799",
-    "signature_b64": "Uitz/Zv/XFAuLfmjq10ElSUH0Q9d38OXY4a9Y7xWbMDl1PlgyJftoGiOCPVqL2Gy4ESmQTyFWQLD2epVAs58Bw=="
+      "format": 1,
+      "manifest_version": 48,
+      "packs": [
+              {
+                        "id": "ui-labels",
+                        "version": 1,
+                        "url": "ui-labels.json",
+                        "sha256": "b435c1d98686b6e4aff26c990c2efcdd0f707d1705caef7e6f6b18e1a7ba32c3",
+                        "type": "json"
+              }
+      ],
+      "shell": {
+              "version": 46,
+              "files_url": "5-s46-files46.json",
+              "files_sha256": "f084f09073d68f39530f7b5e451fc430fd861588523ba474e1026958d5c76e10",
+              "files_count": 411,
+              "min_shell": "0.9.21",
+              "signature_b64": "aia97z2uSmFfegHy6ltIfLsiOBALDdoIicJ+2e3qN3lpGEXh0uka8PSusHteBiNRoRUfl/2PvpqIo1KoocGxCw=="
+      },
+      "signed_bytes_sha256": "df9b8984c9a1d0c2b9810ff62331e3a87006386393976748d9d7746bb81ab724",
+      "signature_b64": "llG8DweHXkFacVen9EUdRPDzgHz8vr6SOWo+7pXaEwrgbiZtC9trl6/HPfFXUTx9Fz+IAfymHAxYReQEE/jnDQ=="
 }
