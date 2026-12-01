@@ -25,7 +25,7 @@ jobs:
         run: |
           cat > body.json <<'JSON'
           {"message":{"topic":"zill-test",
-            "notification":{"title":"ظِل","body":"متنساش تذكر شهداء حادث الوراق في صلاتك🤲🏻"},
+            "notification":{"title":"ظِل","body":"تجربة إشعار ظِلّ"},
             "android":{"priority":"HIGH","ttl":"3600s",
               "notification":{"channel_id":"zill_msg2","image":"https://zill-coptic-app.github.io/zill-updates/push/1-zill_push_banner_C7_shuhada.jpg","color":"#E9C074"}}}}
           JSON
