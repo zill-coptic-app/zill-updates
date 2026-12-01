@@ -58,6 +58,7 @@ jobs:
     needs: sign
     if: github.repository == 'zill-coptic-app/zill-updates' && (github.actor == 'zill-coptic-app' || github.actor == 'zill-owner-broadcast[bot]')
     permissions:
+      contents: write
       id-token: write
     uses: ./.github/workflows/push-test.yml
     secrets: inherit
