@@ -1,1 +1,23 @@
-{"format":1,"manifest_version":56,"packs":[{"id":"ui-labels","version":1,"url":"ui-labels.json","sha256":"b435c1d98686b6e4aff26c990c2efcdd0f707d1705caef7e6f6b18e1a7ba32c3","type":"json"}],"shell":{"version":54,"files_url":"7-s54-list54.json","files_sha256":"8f45431e8f15eb2ea0b21f02c31ba52c660e5743de4848c8381e76887fcef8e0","files_count":412,"min_shell":"0.9.21","signature_b64":"U8Rh5uIsig+1PhCXhrd1ALqpQABSu2eauJtLmdULhnlQe/Os2miElnOZsLpqENPWqHi09j9fpvRCOPl4QRDIAA=="}}
+{
+  "format": 1,
+  "manifest_version": 57,
+  "packs": [
+    {
+      "id": "ui-labels",
+      "version": 1,
+      "url": "ui-labels.json",
+      "sha256": "b435c1d98686b6e4aff26c990c2efcdd0f707d1705caef7e6f6b18e1a7ba32c3",
+      "type": "json"
+    }
+  ],
+  "shell": {
+    "version": 55,
+    "files_url": "5-list55.json",
+    "files_sha256": "eb3c4c1875d22da144a93bdf549a9b14fcd253d21993de36a6eeb8a659a11dda",
+    "files_count": 412,
+    "min_shell": "0.9.21",
+    "signature_b64": "G9fBJqcS2+1Uewv0EWPN2MCOw81gS+nVXdPggE/YxQNcVudht32m+kHgtHlEbVszIhIxET/Vh1MfaOgQsLW1BQ=="
+  },
+  "signed_bytes_sha256": "7cc81da55852938e10e8856a564e8e6a517582b06253d2e49b114d128fe97e5e",
+  "signature_b64": "12JhweU1ot3DILx08i7uMMhTnAkEKbndkBINXN54bw1uovw+ys80vUDT1rrl8ps1rEs7yN2/PWgszGBGU4p+Ag=="
+}
