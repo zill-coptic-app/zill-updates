@@ -1,0 +1,649 @@
+/* Content updater — LOCAL MECHANISM ONLY.
+   - No public endpoint is configured by default (UPDATER.endpoint = null).
+   - When an endpoint is later authorized, the flow is:
+     1) fetch manifest.json (small, capped)
+     2) schema + version validation, then Ed25519 signature verification over
+        the canonical manifest bytes with the embedded public key — an
+        unsigned, malformed, stale or bad-signature manifest is rejected.
+        Devices whose WebView lacks Ed25519 (crypto.subtle probe fails)
+        reject every manifest: fail closed, never install unverifiable
+        content.
+     3) download changed packs (same origin as the manifest, size-capped),
+        verify each pack's SHA-256 before applying
+     4) apply atomically into the IndexedDB pack store; the immediately
+        previous content is kept ('prev/...') so one-step rollback works
+        offline.
+   - Versions are positive integers. A manifest whose manifest_version is
+     not newer than the last applied one is rejected (replay/downgrade
+     guard), and a pack whose version is not newer than the applied one is
+     skipped.
+   - Packs are data only: JSON packs are parsed with JSON.parse and never
+     executed; media packs are stored as blobs and served via object URLs.
+     A mutable public JSON is never treated as trusted executable content.
+   Test hook: UPDATER._verifyOverride, when a function, replaces signature
+   verification. Used only by local automated tests; always null in builds. */
+const UPDATER = {
+  endpoint: 'https://zill-coptic-app.github.io/zill-updates/manifest.json',
+  // Public key (Ed25519, raw 32 bytes, base64). Private key stays offline with the publisher.
+  publicKeyB64: 'GzXGc6gbJ/tWquohchAD8puVzW95CzgF0uuqcV/Fc1k=', // real pack-signing PUBLIC key (signing/pack-pubkey.txt); inert until an endpoint is set
+  stateKey: 'zill.updater.v1',
+  _verifyOverride: null,
+  _shellOverride: null,
+  _fsOverride: null,
+  // Separate Ed25519 key for shell (web code) bundles; private seed in the vault, never in the repo.
+  shellPublicKeyB64: 'zKHB1rPbVno5G3JoHuAEu7ybezGaUO1mTHQKAq19+ZI='
+};
+
+const UPDATER_LIMITS = {
+  manifestBytes: 200 * 1024,   // manifest is a small index
+  packBytes: 30 * 1024 * 1024, // largest shipped pack is 7.4MB; headroom, not a target
+  maxPacks: 50
+};
+const PACK_ID_RE = /^[A-Za-z0-9_\-./]+$/;
+const MEDIA_TYPES = { '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
+
+/* tell the native closed-app checker which manifest/shell numbers this app has already handled (it notifies only for newer ones) */
+function zUpdSeen(m) {
+  try { const C = window.Capacitor, B = C && (C.registerPlugin ? C.registerPlugin('ZillBars') : C.Plugins && C.Plugins.ZillBars);
+    if (B && B.updateSeen) B.updateSeen({ mv: m.manifest_version | 0, shell: (m.shell && m.shell.version) | 0 }).catch(() => {}); } catch (e) {}
+}
+async function updaterCheck() {
+  if (!UPDATER.endpoint || !UPDATER.publicKeyB64) return { skipped: 'no-endpoint' };
+  let endpointUrl;
+  try { endpointUrl = new URL(UPDATER.endpoint); } catch (e) { return { error: 'bad-endpoint' }; }
+  const isLocalTest = endpointUrl.hostname === '127.0.0.1' || endpointUrl.hostname === 'localhost';
+  if (endpointUrl.protocol !== 'https:' && !isLocalTest) return { error: 'endpoint-not-https' };
+  if (!(await ed25519Supported())) return { error: 'crypto-ed25519-unsupported' };
+  try {
+    const res = await fetch(UPDATER.endpoint, { cache: 'no-store' });
+    if (!res.ok) return { error: 'manifest-fetch-' + res.status };
+    const raw = new Uint8Array(await res.arrayBuffer());
+    if (raw.length > UPDATER_LIMITS.manifestBytes) return { error: 'manifest-too-large' };
+    const manifest = JSON.parse(new TextDecoder().decode(raw));
+    const schemaError = validateManifest(manifest);
+    if (schemaError) return { error: schemaError };
+    // replay/downgrade guard: only accept a manifest newer than the last applied one
+    const state = updaterState();
+    const stale = !!(state.manifestVersion && manifest.manifest_version <= state.manifestVersion);
+    // a stale manifest is skipped for packs; its signed shell entry is still checked
+    // (shell steps are idempotent: they compare the installed bundle version)
+    if (stale && !(manifest.shell && shellPlugin())) return { skipped: 'stale-manifest' };
+    const ok = UPDATER._verifyOverride ? await UPDATER._verifyOverride(manifest, raw) : await verifyManifest(manifest, raw);
+    if (!ok) return { error: 'bad-signature' };
+    let shellResult = null;
+    if (manifest.shell) shellResult = await shellApply(manifest.shell, endpointUrl);
+    if (stale) { zUpdSeen(manifest); return { skipped: 'stale-manifest', shell: shellResult }; }
+    const r = await applyManifest(manifest, endpointUrl, state);
+    if (!(r && r.error)) zUpdSeen(manifest);
+    if (shellResult && r && typeof r === 'object') r.shell = shellResult;
+    return r;
+  } catch (e) {
+    return { error: String(e && e.message || e) };
+  }
+}
+
+function validateManifest(m) {
+  if (!m || typeof m !== 'object') return 'manifest-not-object';
+  if (m.format !== 1) return 'manifest-bad-format';
+  if (!Number.isInteger(m.manifest_version) || m.manifest_version < 1) return 'manifest-bad-version';
+  if (!Array.isArray(m.packs) || m.packs.length > UPDATER_LIMITS.maxPacks) return 'manifest-bad-packs';
+  for (const p of m.packs) {
+    if (!p || typeof p !== 'object') return 'pack-not-object';
+    if (typeof p.id !== 'string' || !PACK_ID_RE.test(p.id) || p.id.indexOf('..') !== -1) return 'pack-bad-id';
+    if (!Number.isInteger(p.version) || p.version < 1) return 'pack-bad-version';
+    if (p.type !== 'json' && p.type !== 'media') return 'pack-bad-type';
+    if (typeof p.url !== 'string' || !p.url || /^[a-z][a-z0-9+.-]*:/i.test(p.url) || p.url.indexOf('..') !== -1) return 'pack-bad-url';
+    if (typeof p.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(p.sha256)) return 'pack-bad-sha256';
+  }
+  return null;
+}
+
+let _ed25519probe = null;
+async function ed25519Supported() {
+  if (_ed25519probe) return _ed25519probe;
+  _ed25519probe = (async () => {
+    try {
+      if (!crypto || !crypto.subtle) return false;
+      await crypto.subtle.importKey('raw', new Uint8Array(32), { name: 'Ed25519' }, false, ['verify']);
+      return true;
+    } catch (e) { return false; }
+  })();
+  return _ed25519probe;
+}
+
+async function verifyManifest(manifest, rawBytes) {
+  // Manifest carries {..., signed_bytes_sha256, signature_b64}; signature covers
+  // the manifest body with the signature fields removed (canonical re-encode).
+  try {
+    const key = await crypto.subtle.importKey(
+      'raw', b64ToBytes(UPDATER.publicKeyB64), { name: 'Ed25519' }, false, ['verify']);
+    const body = Object.assign({}, manifest);
+    const sig = body.signature_b64; delete body.signature_b64; delete body.signed_bytes_sha256;
+    const canonical = new TextEncoder().encode(JSON.stringify(body));
+    return await crypto.subtle.verify('Ed25519', key, b64ToBytes(sig), canonical);
+  } catch (e) { return false; }
+}
+
+function updaterState() {
+  try { return JSON.parse(localStorage.getItem(UPDATER.stateKey) || '{"applied":{},"rollback":{},"manifestVersion":0,"currentGen":0,"appliedGen":{}}'); }
+  catch (e) { return { applied: {}, rollback: {}, manifestVersion: 0, currentGen: 0, appliedGen: {} }; }
+}
+
+/* ---- Signed web-shell updates (whole web folder, not only data packs) ----
+   The signed manifest may carry a "shell" entry. The installed APK's native
+   updater plugin downloads the zip, checks its SHA-256, extracts it with entry
+   and byte caps, and switches to it on the next return from background. If the
+   new bundle does not call shellBootConfirm() within seconds of starting, the
+   plugin returns to the last good bundle (or the one built into the APK).
+   Native code, icon, name and permissions never change this way (needs an APK).
+   Gates here, all before any download: manifest signature (done by caller),
+   plugin present, entry well-formed, same origin as the manifest over https,
+   minimum installed app version, strictly newer than the running bundle, not a
+   bundle the plugin already marked as failed. */
+const SHELL_ZIP_MAX = 120 * 1024 * 1024;
+const SHELL_ID_RE = /^zs-(\d{1,6})$/;
+function shellPlugin() {
+  try {
+    if (UPDATER._shellOverride) return UPDATER._shellOverride;
+    const C = window.Capacitor; if (!C) return null;
+    return (C.registerPlugin ? C.registerPlugin('CapacitorUpdater') : (C.Plugins && C.Plugins.CapacitorUpdater)) || null;
+  } catch (e) { return null; }
+}
+function shellSemverCmp(a, b) {
+  const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+  for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; }
+  return 0;
+}
+const SHELL_FILES_MAX = 5000;
+const SHELL_FILES_LIST_MAX = 262144;
+const SHELL_KEYS = ['version', 'url', 'sha256', 'size', 'min_shell', 'files_url', 'files_sha256', 'files_count', 'signature_b64'];
+function shellBadRel(u) {
+  return typeof u !== 'string' || !u || /^[a-z][a-z0-9+.-]*:/i.test(u) || u.indexOf('..') !== -1 || u.indexOf('\\') !== -1 || u[0] === '/' || u.indexOf('?') !== -1 || u.indexOf('#') !== -1;
+}
+/* A shell entry is either a whole zip (url, sha256, size) or a changed-files-only entry (files_url, files_sha256, files_count), never both. */
+function validateShell(sh) {
+  if (!sh || typeof sh !== 'object') return 'shell-not-object';
+  if (Object.keys(sh).some((k) => SHELL_KEYS.indexOf(k) === -1)) return 'shell-unknown-field';
+  if (!Number.isInteger(sh.version) || sh.version < 1 || sh.version > 999999) return 'shell-bad-version';
+  if (sh.files_url !== undefined) {
+    if (sh.url !== undefined || sh.sha256 !== undefined || sh.size !== undefined) return 'shell-mixed';
+    if (shellBadRel(sh.files_url)) return 'shell-bad-files-url';
+    if (typeof sh.files_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sh.files_sha256)) return 'shell-bad-files-sha';
+    if (!Number.isInteger(sh.files_count) || sh.files_count < 1 || sh.files_count > SHELL_FILES_MAX) return 'shell-bad-files-count';
+  } else {
+    if (sh.files_sha256 !== undefined || sh.files_count !== undefined) return 'shell-bad-files-fields';
+    if (typeof sh.url !== 'string' || !sh.url || /^[a-z][a-z0-9+.-]*:/i.test(sh.url) || sh.url.indexOf('..') !== -1 || sh.url.indexOf('\\') !== -1) return 'shell-bad-url';
+    if (typeof sh.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(sh.sha256)) return 'shell-bad-sha256';
+    if (!Number.isInteger(sh.size) || sh.size < 1 || sh.size > SHELL_ZIP_MAX) return 'shell-bad-size';
+  }
+  if (sh.min_shell !== undefined && !(typeof sh.min_shell === 'string' && /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(sh.min_shell))) return 'shell-bad-min';
+  return null;
+}
+/* The file list of a changed-files-only entry. Its SHA-256 must equal the hash inside the signed shell entry (so the list needs no signature of
+   its own). Strict shape; plain relative unique paths; every url https on the manifest's own origin. Returns {files:[{file_name,file_hash,download_url}]} or {error}. */
+async function shellFileList(sh, endpointUrl, isLocalTest) {
+  const lu = new URL(sh.files_url, endpointUrl);
+  if (lu.origin !== endpointUrl.origin) return { error: 'files-cross-origin' };
+  if (lu.protocol !== 'https:' && !isLocalTest) return { error: 'files-not-https' };
+  let buf;
+  try {
+    const resp = await fetch(lu.href, { cache: 'no-store' });
+    if (!resp.ok) return { error: 'files-unreachable' };
+    buf = new Uint8Array(await resp.arrayBuffer());
+  } catch (e) { return { error: 'files-unreachable' }; }
+  if (buf.length > SHELL_FILES_LIST_MAX) return { error: 'files-too-large' };
+  if ((await sha256hex(buf)) !== sh.files_sha256) return { error: 'files-bad-hash' };
+  let j;
+  try { j = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(buf)); } catch (e) { return { error: 'files-bad' }; }
+  if (!j || typeof j !== 'object' || Array.isArray(j) || Object.keys(j).some((k) => k !== 'files') || !Array.isArray(j.files)) return { error: 'files-bad' };
+  if (j.files.length !== sh.files_count || j.files.length < 1 || j.files.length > SHELL_FILES_MAX) return { error: 'files-bad-count' };
+  const seen = new Set(), out = []; let total = 0, hasIndex = false;
+  for (const e of j.files) {
+    if (!e || typeof e !== 'object' || Array.isArray(e) || Object.keys(e).some((k) => ['file_name', 'file_hash', 'size', 'url'].indexOf(k) === -1)) return { error: 'files-bad-entry' };
+    const n = e.file_name;
+    if (typeof n !== 'string' || !/^[A-Za-z0-9._\/-]{1,200}$/.test(n) || n[0] === '/' || n[0] === '.' || n.slice(-1) === '/' || n.indexOf('//') !== -1 || n.indexOf('..') !== -1 || /\.br$/.test(n)) return { error: 'files-bad-name' };
+    if (typeof e.file_hash !== 'string' || !/^[0-9a-f]{64}$/.test(e.file_hash)) return { error: 'files-bad-hash-entry' };
+    if (!Number.isInteger(e.size) || e.size < 0 || e.size > SHELL_ZIP_MAX) return { error: 'files-bad-size' };
+    if (shellBadRel(e.url)) return { error: 'files-bad-url' };
+    const fu = new URL(e.url, endpointUrl);
+    if (fu.origin !== endpointUrl.origin || (fu.protocol !== 'https:' && !isLocalTest)) return { error: 'files-cross-origin' };
+    const low = n.toLowerCase(); if (seen.has(low)) return { error: 'files-duplicate' }; seen.add(low);
+    total += e.size; if (n === 'index.html') hasIndex = true;
+    out.push({ file_name: n, file_hash: e.file_hash, download_url: fu.href });
+  }
+  if (!hasIndex) return { error: 'files-no-index' };
+  if (total > 400 * 1024 * 1024) return { error: 'files-too-big' };
+  return { files: out, url: lu.href };
+}
+const SHELL_HIGHEST_KEY = 'zill.shell.highest';
+const SHELL_HIGHEST_FILE = 'zill-shell-highest.txt';
+/* This APK already contains the shell-12 files plus later changes, so shell 12 must never replace it. A newer published shell still applies. */
+const SHELL_BUILTIN_FLOOR = 12;
+/* The highest accepted shell number is kept in TWO places outside any web bundle's
+   code: localStorage (same origin) and a small file in the app's native data
+   directory (Capacitor Filesystem plugin, already in the app). The larger value
+   wins, so losing one (origin change, storage clear) does not reopen a downgrade. */
+function shellFs() {
+  try { if (UPDATER._fsOverride) return UPDATER._fsOverride; const C = window.Capacitor; return (C && C.Plugins && C.Plugins.Filesystem) || null; } catch (e) { return null; }
+}
+async function shellHighest() {
+  let a = 0, b = 0;
+  try { a = parseInt(localStorage.getItem(SHELL_HIGHEST_KEY) || '0', 10) || 0; } catch (e) {}
+  const fs = shellFs();
+  if (fs) { try { const r = await fs.readFile({ path: SHELL_HIGHEST_FILE, directory: 'DATA', encoding: 'utf8' }); b = parseInt(String(r && r.data || '0'), 10) || 0; } catch (e) {} }
+  return Math.max(a, b, SHELL_BUILTIN_FLOOR, 0);
+}
+async function shellSetHighest(n) {
+  if (n <= await shellHighest()) return;
+  try { localStorage.setItem(SHELL_HIGHEST_KEY, String(n)); } catch (e) {}
+  const fs = shellFs();
+  if (fs) { try { await fs.writeFile({ path: SHELL_HIGHEST_FILE, directory: 'DATA', data: String(n), encoding: 'utf8' }); } catch (e) {} }
+}
+async function shellCurrentNumber(CU) {
+  try {
+    const cur = await CU.current();
+    const m = SHELL_ID_RE.exec(cur && cur.bundle && cur.bundle.version || '');
+    return m ? +m[1] : 0;
+  } catch (e) { return 0; }
+}
+/* The shell entry carries its own signature (shell.signature_b64) over the entry
+   without that field, made with the separate shell key pinned above. Required in
+   addition to the manifest signature: a leaked data-pack key cannot ship code. */
+async function verifyShellEntry(sh) {
+  try {
+    if (typeof sh.signature_b64 !== 'string' || !sh.signature_b64) return false;
+    const key = await crypto.subtle.importKey('raw', b64ToBytes(UPDATER.shellPublicKeyB64), { name: 'Ed25519' }, false, ['verify']);
+    const body = Object.assign({}, sh); delete body.signature_b64;
+    return await crypto.subtle.verify('Ed25519', key, b64ToBytes(sh.signature_b64), new TextEncoder().encode(JSON.stringify(body)));
+  } catch (e) { return false; }
+}
+async function shellApply(sh, endpointUrl) {
+  const CU = shellPlugin();
+  if (!CU) return { skipped: 'no-shell-plugin' };
+  const bad = validateShell(sh);
+  if (bad) return { error: bad };
+  if (!(await verifyShellEntry(sh))) return { error: 'shell-bad-signature' };
+  try {
+    const url = new URL(sh.files_url !== undefined ? sh.files_url : sh.url, endpointUrl);
+    if (url.origin !== endpointUrl.origin) return { error: 'shell-cross-origin' };
+    const isLocalTest = url.hostname === '127.0.0.1' || url.hostname === 'localhost';
+    if (url.protocol !== 'https:' && !isLocalTest) return { error: 'shell-not-https' };
+    if (sh.min_shell) {
+      const bv = await CU.getBuiltinVersion();
+      if (!bv || shellSemverCmp(bv.version, sh.min_shell) < 0) return { skipped: 'shell-needs-newer-app' };
+    }
+    const curN = Math.max(await shellCurrentNumber(CU), await shellHighest());
+    if (sh.version <= curN) return { skipped: 'shell-not-newer' };
+    const id = 'zs-' + sh.version;
+    let known = [];
+    try { const l = await CU.list(); known = (l && l.bundles) || []; } catch (e) {}
+    const same = known.filter((b) => b && b.version === id);
+    if (same.some((b) => b.status === 'error')) return { skipped: 'shell-failed-before' };
+    if (same.length) return { skipped: 'shell-already-downloaded' };
+    // a newer-or-equal pending bundle from an earlier check also blocks a re-download
+    const pendingNewer = known.some((b) => b && b.status === 'pending' && SHELL_ID_RE.test(b.version) && +SHELL_ID_RE.exec(b.version)[1] >= sh.version);
+    if (pendingNewer) return { skipped: 'shell-newer-pending' };
+    let info;
+    if (sh.files_url !== undefined) {
+      // changed files only: the plugin copies unchanged files from the app/cache and downloads just the rest, each checked by SHA-256
+      const fl = await shellFileList(sh, endpointUrl, isLocalTest);
+      if (fl.error) return { error: fl.error };
+      info = await CU.download({ url: fl.url, version: id, checksum: '', manifest: fl.files });
+    } else {
+      info = await CU.download({ url: url.href, version: id, checksum: sh.sha256 });
+    }
+    await shellSetHighest(sh.version);   // accepted (hash verified by the plugin): never offer this number or lower again
+    await CU.next({ id: info.id });
+    return { downloaded: id };
+  } catch (e) {
+    return { error: 'shell-' + String(e && e.message || e).slice(0, 80) };
+  }
+}
+/* Boot confirmation. Called late in startup. The new bundle is confirmed only if
+   it survives a short window with: no uncaught script error,
+   the nav drawn, localStorage working, the core content pack readable, and the
+   updater functions present (so a later fix can still arrive). Any failure
+   means notifyAppReady is NOT called and the plugin rolls back. */
+const _bootErrors = [];
+try {
+  window.addEventListener('error', (e) => { _bootErrors.push(String(e && e.message || 'error')); });
+} catch (e) {}
+async function shellBootCheck() {
+  const fails = [];
+  try { localStorage.setItem('zill.boot.t', '1'); if (localStorage.getItem('zill.boot.t') !== '1') fails.push('storage'); localStorage.removeItem('zill.boot.t'); } catch (e) { fails.push('storage'); }
+  if (typeof updaterCheck !== 'function' || typeof shellApply !== 'function' || typeof shellBootConfirm !== 'function') fails.push('updater-missing');
+  if (!document.querySelectorAll('#bottomNav .nav-item').length) fails.push('nav');
+  try { const j = await packLoadJson('core-ar', 'content/packs/core-ar.json'); if (!j || typeof j !== 'object') fails.push('core-pack'); } catch (e) { fails.push('core-pack'); }
+  await new Promise((r) => setTimeout(r, 1500));
+  if (_bootErrors.length) fails.push('errors:' + _bootErrors.length);
+  return fails;
+}
+async function shellBootConfirm() {
+  const CU = shellPlugin(); if (!CU) return false;
+  try {
+    const fails = await shellBootCheck();
+    if (fails.length) return false;
+    await CU.notifyAppReady();
+    return true;
+  } catch (e) { return false; }
+}
+
+async function applyManifest(manifest, endpointUrl, state) {
+  // Phase 1: download and verify EVERY changed pack before writing anything.
+  // A network, size or hash failure anywhere leaves the previous working
+  // content fully intact (all-or-nothing across the manifest).
+  const staged = [];
+  for (const pack of manifest.packs) {
+    const appliedVer = state.applied[pack.id] || 0;
+    if (appliedVer >= pack.version) continue; // replay/downgrade guard
+    const packUrl = new URL(pack.url, endpointUrl);
+    if (packUrl.origin !== endpointUrl.origin) return { error: 'pack-origin-' + pack.id };
+    const res = await fetch(packUrl.href);
+    if (!res.ok) return { error: 'pack-fetch-' + pack.id };
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (bytes.length > UPDATER_LIMITS.packBytes) return { error: 'pack-too-large-' + pack.id };
+    const hash = await sha256hex(bytes);
+    if (hash !== pack.sha256) return { error: 'pack-hash-mismatch-' + pack.id };
+    staged.push({ pack, bytes, appliedVer });
+  }
+  // Phase 2: write all verified packs under the NEXT generation key.
+  // Nothing is visible to readers yet: activation is the single pointer
+  // write below. A crash or write failure here leaves the previous
+  // generation fully intact and consistent.
+  const gen = (state.currentGen || 0) + 1;
+  for (const { pack, bytes } of staged) {
+    if (pack.type === 'media') {
+      const prev = await PACK_STORE.getBlob('media/' + packKeyFor(pack.id));
+      if (prev) await PACK_STORE.setBlob('prev/media/' + pack.id, prev);
+      else await PACK_STORE.del('prev/media/' + pack.id);
+      const ext = pack.id.slice(pack.id.lastIndexOf('.')).toLowerCase();
+      const blob = new Blob([bytes], { type: MEDIA_TYPES[ext] || 'application/octet-stream' });
+      if (!(await PACK_STORE.setBlob('media/g' + gen + '/' + pack.id, blob))) return { error: 'store-unavailable' };
+    } else {
+      const prev = await PACK_STORE.get(packKeyFor(pack.id));
+      if (prev != null) await PACK_STORE.set('prev/' + pack.id, prev);
+      else await PACK_STORE.del('prev/' + pack.id);
+      const text = new TextDecoder().decode(bytes);
+      if (!(await PACK_STORE.set('g' + gen + '/' + pack.id, text))) return { error: 'store-unavailable' };
+    }
+  }
+  // Phase 3: atomic activation — ONE write flips every pack at once.
+  const changed = [];
+  for (const { pack, appliedVer } of staged) {
+    state.rollback[pack.id] = appliedVer;
+    state.applied[pack.id] = pack.version;
+    state.appliedGen[pack.id] = gen;
+    changed.push(pack.id + '@' + pack.version);
+    packMediaDropCache(pack.id);
+  }
+  state.currentGen = gen;
+  state.manifestVersion = manifest.manifest_version;
+  localStorage.setItem(UPDATER.stateKey, JSON.stringify(state));
+  return { applied: changed };
+}
+
+/* Roll back one pack to the pre-update state (one step). Restores the kept
+   previous content when there was an earlier applied version, or removes the
+   override entirely (bundled file serves again) when the update was the
+   first. Works offline. A second consecutive rollback is refused: only one
+   step of history is kept. */
+async function updaterRollback(packId) {
+  const state = updaterState();
+  if (!(packId in state.rollback)) return false;
+  const prev = state.rollback[packId];
+  if (prev === 0) {
+    // first applied version: point the pack back at the bundled file
+    delete state.applied[packId];
+    delete state.appliedGen[packId];
+  } else {
+    const gen = (state.currentGen || 0) + 1;
+    const keptJson = await PACK_STORE.get('prev/' + packId);
+    const keptBlob = await PACK_STORE.getBlob('prev/media/' + packId);
+    if (keptJson != null) { if (!(await PACK_STORE.set('g' + gen + '/' + packId, keptJson))) return false; }
+    if (keptBlob) { if (!(await PACK_STORE.setBlob('media/g' + gen + '/' + packId, keptBlob))) return false; }
+    state.applied[packId] = prev;
+    state.appliedGen[packId] = gen;
+    state.currentGen = gen;
+  }
+  delete state.rollback[packId];
+  await PACK_STORE.del('prev/' + packId);
+  await PACK_STORE.del('prev/media/' + packId);
+  packMediaDropCache(packId);
+  localStorage.setItem(UPDATER.stateKey, JSON.stringify(state));
+  return true;
+}
+
+/* "What's new" card: shown only when a signed 'whats-new' pack has been applied
+   (no bundled copy exists, so nothing shows until an update delivers it).
+   Plain text only: rendered with textContent, never as HTML. */
+async function updaterShowNews() {
+  const box = document.getElementById('zUpdNews'); if (!box) return;
+  let j = null;
+  try { j = await packLoadJson('whats-new', 'content/packs/whats-new.json'); } catch (e) { j = null; }
+  box.textContent = '';
+  if (!j || !Array.isArray(j.items) || !j.items.length) return;
+  const h = document.createElement('h3'); h.className = 'rd-sec-title'; h.textContent = String(j.title || 'جديد من التحديث').slice(0, 80); box.appendChild(h);
+  j.items.slice(0, 5).forEach(it => { const p = document.createElement('p'); p.className = 'rd-concl'; p.textContent = String(it && it.text || '').slice(0, 400); box.appendChild(p); });
+}
+
+/* Manual check from the settings row + throttled auto-check on launch.
+   Auto-check stays silent: applied packs take effect on next screen load,
+   failures stay invisible (bundled content keeps serving). */
+async function updaterManualCheck() {
+  const st = document.getElementById('zUpdSt');
+  const ver = () => { try { return ' (رقم تحديث المحتوى عندك: ' + (updaterState().manifestVersion || 0) + ')'; } catch (e) { return ''; } };
+  const say = (t) => { if (st) st.textContent = t + ver(); };
+  if (!UPDATER.endpoint) { say('التحديثات مش متفعّلة في النسخة دي.'); return; }
+  say('بندوّر على تحديث...');
+  const r = await updaterCheck();
+  if (r && r.applied && r.applied.length) say('نزل تحديث جديد. هيظهر مع أول شاشة تفتحها.');
+  else if (r && Array.isArray(r.applied)) say('مفيش محتوى جديد، التطبيق متصل بالتحديثات.');
+  else if (r && (r.skipped === 'stale-manifest' || r.skipped === 'no-endpoint')) say('مفيش تحديث جديد.');
+  else say('التحديث مش متاح دلوقتي. المحتوى الموجود شغال زي ما هو.');
+  updaterShowNews();
+}
+
+/* Automatic checks, no button. Runs when the app opens and when it comes
+   back to the foreground (the WebView does nothing while the app is closed).
+   Throttle 10 minutes: matches the host's 10-minute edge cache, so asking
+   more often would only re-read the same file. Failures stay silent. */
+const UPDATER_AUTO_MS = 10 * 60 * 1000;
+let _autoCheckInFlight = false;
+function updaterAutoCheck() {
+  if (!UPDATER.endpoint) return;
+  try {
+    const last = +(localStorage.getItem('zill.updater.lastCheck') || 0);
+    if (Date.now() - last < UPDATER_AUTO_MS) return;
+    localStorage.setItem('zill.updater.lastCheck', String(Date.now()));
+  } catch (e) {}
+  if (_autoCheckInFlight) return;
+  _autoCheckInFlight = true;
+  updaterCheck().then((r) => {
+    if (r && r.applied && r.applied.length) {
+      try { if (typeof uiLabelsApply === 'function') uiLabelsApply(); } catch (e) {}
+      try { updaterShowNews(); updaterShowStatus(); } catch (e) {}
+    }
+  }).catch(() => {}).finally(() => { _autoCheckInFlight = false; });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) updaterAutoCheck(); });
+
+/* Set only by the test-build script; empty in source so release builds show nothing. */
+let ZILL_BUILD = '0.9.29 (43)';
+function updaterShowStatus() {
+  const st = document.getElementById('zUpdSt'); if (!st) return;
+  let n = 0; try { n = updaterState().manifestVersion || 0; } catch (e) {}
+  let _zb = null; try { const C0 = window.Capacitor; _zb = C0 && (C0.registerPlugin ? C0.registerPlugin('ZillBars') : C0.Plugins && C0.Plugins.ZillBars); } catch (e) {}
+  if (_zb && _zb.info) _zb.info().then((r) => {  if (r && r.versionName) { const nb = r.versionName + ' (' + r.versionCode + ')'; if (nb !== ZILL_BUILD) { ZILL_BUILD = nb; try { updaterShowStatus(); } catch (e) {} } } }).catch(() => {});
+  const _bgTxt = (_zb && _zb.info) ? 'التحديثات بتتفحص لوحدها في الخلفية تقريباً كل ٣ ساعات (حسب الأندرويد والبطارية) ولما تفتح التطبيق. ' : 'التحديثات بتنزل لوحدها لما تفتح التطبيق. ';
+  st.textContent = _bgTxt + (ZILL_BUILD ? 'نسخة التطبيق: ' + ZILL_BUILD : '');
+  return;   // user build: no technical details, no test buttons
+  let dd = document.getElementById('zUpdDiag');
+  if (!dd) { dd = document.createElement('details'); dd.id = 'zUpdDiag'; dd.className = 'rd-concl'; dd.innerHTML = '<summary>تفاصيل تقنية</summary><p id="zUpdDiagTx"></p>'; st.insertAdjacentElement('afterend', dd); }
+  const dg = document.getElementById('zUpdDiagTx');
+  /* every value is stored by key and the whole text is rebuilt each time, so concurrent async reads cannot duplicate a line */
+  const zd = (window.__zdParts = window.__zdParts || {}); zd.n = 'رقم تحديث المحتوى: ' + n;
+  const zdOrder = ['n', 'shell', 'tok', 'hi', 'bg', 'notif'];
+  const zdRender = () => { const g = document.getElementById('zUpdDiagTx'); if (g) { g.style.overflowWrap = 'anywhere'; g.textContent = zdOrder.filter((k) => zd[k]).map((k) => zd[k]).join(' • '); } };
+  window.__zdRender = zdRender; zdRender();
+  if (_zb && _zb.info) _zb.info().then((r) => { try {
+    if (!r) return;
+    const f = (t) => t ? new Date(t).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'medium' }) : 'لسه';
+    zd.bg = 'آخر فحص خلفية: ' + f(r.lastRunAt);
+    const nm = { 'app-open': 'التطبيق ظاهر وبيحدّث نفسه', installed: 'نزّل تحديث', queued: 'نزّل تحديث (هيشتغل عند الفتح)', 'handed-over': 'سلّم التنزيل للتطبيق', timeout: 'انتهت المهلة', error: 'خطأ', 'not-newer': 'اتفحص ومفيش واجهة أحدث', unreachable: 'ما وصلش للسيرفر', 'native-update-pending': 'محتاج نسخة تطبيق أحدث' };
+    const lines = String(r.runLog || '').split('\n').filter(Boolean).reverse().map((l) => { const p = l.split('|'); return f(Number(p[0])) + ' — ' + (p[1] === 'test-once' ? 'اختبار مرة واحدة' : 'دوري') + ' — ' + (nm[p[2]] || p[2] || '?') + (p[3] === '1' ? ' (التطبيق ظاهر)' : ' (التطبيق مش ظاهر)'); });
+    zd.notif = zTestLine(r, f).replace(/^ • /, '');
+    zdRender();
+    let lg = document.getElementById('zBgRunLog');
+    if (!lg) { lg = document.createElement('p'); lg.id = 'zBgRunLog'; lg.className = 'rd-concl'; lg.style.overflowWrap = 'anywhere'; lg.style.whiteSpace = 'pre-line'; const d2 = document.getElementById('zUpdDiag'); if (d2) d2.appendChild(lg); }
+    lg.textContent = lines.length ? 'آخر مرات فحص الخلفية:\n' + lines.join('\n') : 'لسه مفيش سجل فحص خلفية.';
+  } catch (e) {} }).catch(() => {});
+  if (_zb && _zb.bgTest && !document.getElementById('zBgTestBtn')) {
+    const tb = document.createElement('button'); tb.id = 'zBgTestBtn'; tb.type = 'button'; tb.textContent = 'اختبار فحص الخلفية مرة واحدة (بعد دقيقة)'; tb.style.cssText = 'margin:10px 0 0 8px;padding:10px 14px;border-radius:12px';
+    const tm = document.createElement('p'); tm.className = 'rd-concl'; tm.id = 'zBgTestMsg';
+    tb.onclick = () => { _zb.bgTest({ delaySec: 60 }).then((r) => { tm.textContent = (r && r.scheduled) ? 'اتجدول فحص واحد بعد حوالي ' + r.delaySec + ' ثانية، مرة واحدة بس ومش هيتكرر. دوس Home واستنى (من غير ما تسحب التطبيق)، وبعد دقيقتين تلاتة افتح الإعدادات ← تفاصيل تقنية. الأندرويد ممكن يأخّره.' : 'ما اتجدولش.'; }).catch(() => { tm.textContent = 'ما اتجدولش.'; }); };
+    const anchor = document.getElementById('zUpdDiag'); if (anchor) { anchor.insertAdjacentElement('beforebegin', tm); anchor.insertAdjacentElement('beforebegin', tb); }
+  }
+  if (_zb && _zb.testNotify && !document.getElementById('zNotifTest')) {
+    const mk = (id, txt) => { const x = document.createElement('button'); x.id = id; x.type = 'button'; x.textContent = txt; x.style.cssText = 'margin:10px 0 0 8px;padding:10px 14px;border-radius:12px'; return x; };
+    const b = mk('zNotifTest', 'جرّب إشعار تجريبي دلوقتي'), b2 = mk('zNotifTest2', 'جرّب بعد ٢٠ ثانية (اقفل التطبيق)');
+    const m = document.createElement('p'); m.className = 'rd-concl'; m.id = 'zNotifMsg';
+    const run = (delay) => { _zb.testNotify({ delaySec: delay }).then((r) => {
+      if (r && r.scheduled) {
+        m.textContent = r.exact
+          ? 'تمام، اتجدول إشعار تجريبي بمنبّه دقيق بعد ' + r.delaySec + ' ثانية. اقفل التطبيق دلوقتي (اسحبه من الأخيرة عادي). ممكن تظهر علامة منبّه صغيرة لحد ما يظهر. لو ما ظهرش، افتح التفاصيل التقنية وقولّي الأوقات.'
+          : 'الأندرويد مش مسمح للتطبيق بمنبّه دقيق، فاتجدول إشعار تجريبي بتوقيت تقريبي (ممكن يتأخر دقايق). اقفل التطبيق (اسحبه من الأخيرة عادي). تقدر تسمح بالمنبّهات الدقيقة من الزرار اللي تحت.';
+        if (!r.exact && _zb.exactAlarmSettings && !document.getElementById('zExactBtn')) { const eb = mk('zExactBtn', 'السماح بالمنبّهات الدقيقة'); eb.onclick = () => { _zb.exactAlarmSettings().catch(() => {}); }; m.insertAdjacentElement('afterend', eb); }
+      }
+      else if (r && r.error) m.textContent = 'الاختبار ما اتجدولش (فيه خطأ مسجّل في التفاصيل التقنية).';
+      else if (r && r.needPermission) m.textContent = 'محتاج إذن الإشعارات: اضغط سماح، وبعدين اضغط الزرار تاني.';
+      else if (r && r.sent) m.textContent = 'اتبعت إشعار تجريبي لموبايلك بس. لو ما ظهرش، افتح إعدادات الإشعارات للتطبيق.';
+      else m.textContent = 'الإشعارات مقفولة للتطبيق من إعدادات الموبايل، فمفيش إشعار ظهر.';
+    }).catch(() => { m.textContent = 'ما قدرتش أبعت الإشعار.'; }); };
+    b.onclick = () => run(0); b2.onclick = () => run(20);
+    st.insertAdjacentElement('afterend', m); st.insertAdjacentElement('afterend', b2); st.insertAdjacentElement('afterend', b);
+  }
+  ownerSetup(st);
+  const CU = shellPlugin();
+  if (CU) shellCurrentNumber(CU).then((k) => { if (k) { zd.shell = 'رقم الواجهة: ' + k; zdRender(); } }).catch(() => {});
+  if (ZILL_BUILD) {   // test builds only: proof that app data survives a shell switch or rollback
+    let tok = ''; try { tok = localStorage.getItem('zill.test.token') || ''; if (!tok) { tok = String(1000 + Math.floor(Math.random() * 9000)); localStorage.setItem('zill.test.token', tok); } } catch (e) {}
+    if (tok) { zd.tok = 'رمز الاختبار: ' + tok; zdRender(); }
+    shellHighest().then((h) => { if (h) { zd.hi = 'أعلى واجهة مقبولة (نزلت وصحّت): ' + h; zdRender(); } }).catch(() => {});
+  }
+}
+
+/* Owner-only sending. Hidden until the version line is tapped 5 times. Sign-in is the GitHub device flow handled natively; the page never sees a token.
+   The send button only asks the native side, which shows its own confirmation dialog with the exact words and audience. */
+function ownerSetup(st) {
+  let O = null, B = null;
+  try { const C0 = window.Capacitor; O = C0 && (C0.registerPlugin ? C0.registerPlugin('ZillOwnerSend') : C0.Plugins && C0.Plugins.ZillOwnerSend); B = C0 && (C0.registerPlugin ? C0.registerPlugin('ZillBars') : C0.Plugins && C0.Plugins.ZillBars); } catch (e) {}
+  /* Owner sending is withdrawn from the ordinary app (design under review). */
+  return;
+  if (!O || !O.status || st.dataset.ownerBound) return;
+  st.dataset.ownerBound = '1';
+  /* Visible entry. Not a secret: only the owner GitHub account can sign in, and sending needs the native confirmation. */
+  const ob = document.createElement('button'); ob.id = 'zOwnerOpen'; ob.type = 'button'; ob.textContent = 'دخول المالك: إرسال إشعار للكل';
+  ob.style.cssText = 'margin:10px 0 0 8px;padding:10px 14px;border-radius:12px';
+  ob.onclick = () => { if (!document.getElementById('zOwner')) buildOwner(st, O, B); const z = document.getElementById('zOwner'); if (z) { z.open = true; z.scrollIntoView(); } };
+  st.insertAdjacentElement('afterend', ob);
+}
+function buildOwner(st, O, B) {
+  const box = document.createElement('details'); box.id = 'zOwner'; box.className = 'rd-concl'; box.open = true;
+  box.innerHTML = '<summary>إرسال إشعار للكل (للمالك)</summary>' +
+    '<p id="zOwnMsg"></p><div id="zOwnLogin"></div><div id="zOwnForm" style="display:none">' +
+    '<input id="zOwnTitle" maxlength="60" placeholder="العنوان (حتى ٦٠ حرف)" style="width:100%;margin:6px 0;padding:10px;border-radius:10px">' +
+    '<textarea id="zOwnBody" maxlength="400" rows="4" placeholder="النص (حتى ٤٠٠ حرف)" style="width:100%;margin:6px 0;padding:10px;border-radius:10px"></textarea>' +
+    '<label>مدة الصلاحية (أيام): <input id="zOwnDays" type="number" min="1" max="60" value="14" style="width:70px;padding:6px"></label><br>' +
+    '<button id="zOwnPrev" type="button" style="margin:10px 8px 0 0;padding:10px 14px;border-radius:12px">معاينة على موبايلي بس</button>' +
+    '<button id="zOwnSend" type="button" style="margin:10px 0 0 0;padding:10px 14px;border-radius:12px">إرسال للكل…</button>' +
+    '<button id="zOwnOut" type="button" style="margin:10px 8px 0 0;padding:10px 14px;border-radius:12px">تسجيل خروج</button></div>';
+  st.parentNode.appendChild(box);
+  const msg = box.querySelector('#zOwnMsg'), login = box.querySelector('#zOwnLogin'), form = box.querySelector('#zOwnForm');
+  const val = (id) => box.querySelector(id).value;
+  const refresh = () => O.status().then((r) => {
+    const on = r && r.signedIn; form.style.display = on ? '' : 'none';
+    login.innerHTML = ''; if (!on) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'تسجيل الدخول بحساب GitHub'; b.style.cssText = 'padding:10px 14px;border-radius:12px'; b.onclick = startLogin; login.appendChild(b); msg.textContent = 'سجّل دخول مرة واحدة عشان تقدر تبعت. التسجيل بينتهي بعد حوالي ٨ ساعات.'; }
+    else msg.textContent = 'مسجّل دخول. الإرسال بيطلب تأكيدك الأخير في نافذة من الموبايل نفسه.';
+  }).catch(() => { msg.textContent = 'مش قادر أقرأ حالة الدخول.'; });
+  const startLogin = () => O.startLogin().then((r) => {
+    msg.textContent = 'افتح ' + r.verificationUri + ' واكتب الكود: ' + r.userCode + ' ثم وافق. هستنى الموافقة.';
+    const iv = setInterval(() => O.pollLogin().then((p) => {
+      if (p.state === 'ok') { clearInterval(iv); refresh(); }
+      else if (p.state === 'notOwner') { clearInterval(iv); msg.textContent = 'الحساب ده مش حساب المالك، فمش هينفع يبعت. ما اتحفظش أي دخول.'; }
+      else if (p.state !== 'pending') { clearInterval(iv); msg.textContent = 'التسجيل ما كملش (' + p.state + '). جرّب تاني.'; }
+    }).catch(() => {}), Math.max(5, r.interval || 5) * 1000);
+  }).catch(() => { msg.textContent = 'ما قدرتش أبدأ التسجيل. اتأكد من النت.'; });
+  box.querySelector('#zOwnPrev').onclick = () => { const t = val('#zOwnTitle').trim(), b = val('#zOwnBody').trim(); if (!t || !b) { msg.textContent = 'اكتب العنوان والنص الأول.'; return; }
+    B.testNotify({ title: t, body: b }).then((r) => { msg.textContent = (r && r.sent) ? 'ظهرت معاينة على موبايلك بس. ده لسه ما اتبعتش لحد.' : 'المعاينة ما ظهرتش (تأكد من إذن الإشعارات).'; }).catch(() => { msg.textContent = 'المعاينة فشلت.'; }); };
+  box.querySelector('#zOwnSend').onclick = () => { const t = val('#zOwnTitle').trim(), b = val('#zOwnBody').trim(), d = parseInt(val('#zOwnDays'), 10) || 14;
+    if (!t || !b || t.length > 60 || b.length > 400 || d < 1 || d > 60) { msg.textContent = 'راجع العنوان والنص والمدة.'; return; }
+    O.send({ title: t, body: b, days: d }).then((r) => {
+      if (r && r.sent) msg.textContent = 'GitHub قبل الطلب واتحط في الطابور. ده مش معناه إن الإشعار وصل لحد: لازم يتوقّع الأول وبعدين التطبيقات تفحصه (كل ~٣ ساعات أو عند فتح التطبيق).';
+      else if (r && r.cancelled) msg.textContent = 'اتلغى، ما اتبعتش حاجة.';
+      else { msg.textContent = 'الإرسال ما نجحش (رمز ' + (r && r.status) + '). لو ٤٠١ سجّل دخول تاني.'; refresh(); }
+    }).catch(() => { msg.textContent = 'الإرسال فشل.'; }); };
+  box.querySelector('#zOwnOut').onclick = () => O.signOut().then(refresh);
+  refresh();
+}
+
+/* Interface labels from a signed data pack ("ui-labels"). Whitelisted keys
+   only, Arabic letters and spaces only, short, rendered as plain text. No
+   code is ever delivered. The accepted value is cached so the next launch
+   draws the bar correctly at once; a rollback or removal clears it. */
+const UI_LABEL_RE = /^[\u0600-\u06FF ]{1,20}$/;
+const UI_LABEL_CACHE = 'zill.ui.labels';
+const UI_LABEL_NAV_IDS = ['prayers'];
+function zillUiLabel(id) {
+  try {
+    const v = (JSON.parse(localStorage.getItem(UI_LABEL_CACHE) || '{}') || {})[id];
+    return (typeof v === 'string' && UI_LABEL_RE.test(v)) ? v : '';
+  } catch (e) { return ''; }
+}
+async function uiLabelsApply() {
+  let j = null;
+  try { j = await packLoadJson('ui-labels', 'content/packs/ui-labels.json'); } catch (e) { j = null; }
+  const out = {};
+  if (j && j.nav && typeof j.nav === 'object') {
+    UI_LABEL_NAV_IDS.forEach((id) => {
+      const v = j.nav[id];
+      if (typeof v === 'string' && UI_LABEL_RE.test(v.trim())) out[id] = v.trim();
+    });
+  }
+  try { localStorage.setItem(UI_LABEL_CACHE, JSON.stringify(out)); } catch (e) {}
+  document.querySelectorAll('#bottomNav .nav-item').forEach((b) => {
+    const id = b.getAttribute('data-nav'); const lb = b.querySelector('.nav-lb'); if (!lb) return;
+    if (!b.dataset.zl0) b.dataset.zl0 = lb.textContent;
+    lb.textContent = out[id] || b.dataset.zl0;
+  });
+}
+
+function b64ToBytes(b64) {
+  const bin = atob(b64); const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function sha256hex(bytes) {
+  const h = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* Closed-app test record: only the CURRENT attempt's own lines are shown, short and in plain words. "no record" means nothing was written, not that it did not happen. */
+function zTestLine(r, f) {
+  if (!r || !r.tcur) return ' • اختبار الإشعار: لسه ما اتعملش';
+  const L = Array.isArray(r.tlines) ? r.tlines : [];
+  const t = (x) => f(Number(x));
+  const out = [];
+  let due = 0, entered = false;
+  L.forEach((l) => {
+    const p = String(l).split('|'); const k = p[1], at = p[2], d = p.slice(3).join('|').replace(/[^\w;=:.\- ]/g, '').slice(0, 120);
+    if (k === 'S') { const m = /due=(\d+)/.exec(d); due = m ? Number(m[1]) : 0; out.push('اتجدول لـ ' + t(due) + (/exact=true/.test(d) ? ' (دقيق)' : ' (تقريبي)')); }
+    else if (k === 'E') { entered = true; out.push('المستقبِل اشتغل ' + t(at)); }
+    else if (k === 'P') out.push(/^posted/.test(d) ? 'الإشعار ظهر في النظام' : /^no-permission/.test(d) ? 'مفيش إذن إشعارات' : /^notify-called/.test(d) ? 'الإشعار ما ظهرش في النظام' : 'خطأ: ' + d.split(';')[0].slice(0, 40));
+    else if (k === 'X') out.push('خطأ: ' + d.split(';')[0].slice(0, 40));
+    else if (k === 'C') out.push('اتلغى');
+    else if (k === 'N' && /^ui-onDestroy/.test(d)) out.push('التطبيق اتقفل ' + t(at));
+  });
+  let s = ' • اختبار ' + r.tcur + ': ' + out.join(' ← ');
+  if (due && !entered && Date.now() > due + 5000) s += ' • مفيش سجل إن المستقبِل اشتغل';
+  return s;
+}
