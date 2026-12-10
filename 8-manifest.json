@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "manifest_version": 88,
+  "packs": [
+    {
+      "id": "ui-labels",
+      "version": 1,
+      "url": "ui-labels.json",
+      "sha256": "b435c1d98686b6e4aff26c990c2efcdd0f707d1705caef7e6f6b18e1a7ba32c3",
+      "type": "json"
+    }
+  ],
+  "shell": {
+    "version": 86,
+    "files_url": "2-s86-list.json",
+    "files_sha256": "1e81869236496ad994ddaae81b6e0c3cfd6c649130d5761d181028457d008bdc",
+    "files_count": 467,
+    "min_shell": "0.9.21",
+    "signature_b64": "uh7YsmFfWVJNcmdmG6Uv9gPC7A4mACsA/9JesR6jGbUsk8+I70nSXtvS2vHr9DzgBPXE+PruhyeyDD2dESLuCQ=="
+  },
+  "signed_bytes_sha256": "a357aab90adddc4a01da931419d8e8c46fbb0decbe8b3f2ce8134371091a182d",
+  "signature_b64": "pv0MyCm4lT7ZlTWM3RBL5hDbHyXhgHgu/Wtc3btBM6evEFYpznZX4aw3XishcFjWTTE2izaA3ZOt3irbiLHoAQ=="
+}
