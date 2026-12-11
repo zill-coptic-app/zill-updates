@@ -1,0 +1,1286 @@
+/* ============================================================================
+   Christmas / New Year seasonal skin for ظِلّ
+   html[data-skin="emerald"][data-season="christmas"]
+
+   A seasonal layer only: it never removes the emerald identity. With the
+   season flag off nothing in this file matches, so the app is exactly the
+   classic emerald build. Two themes:
+     dark  - the night plate (sky, nativity, snow, parchment card, gold
+             diamonds) with the app's own live text laid over it
+     light - a parchment / snow counterpart of the same language, using the
+             app's own home layout
+   Every screen inherits the season through the palette below.
+   ========================================================================== */
+
+/* ---------- palette: dark (night) ---------- */
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) {
+  --bg1:#122544; --bg2:#173055; --bg3:#1E3A63;
+  --text:#F5EEDC; --gold:#E7CB93; --gold2:#CFAE72; --on-gold:#241A0C;
+  --card-bg:rgba(20,42,72,.60); --card-border:rgba(231,203,147,.26);
+  --dash:rgba(231,203,147,.20); --muted:rgba(245,238,220,.72);
+  --em-panel:rgba(16,34,58,.80); --em-sheet:#152A47;
+  --em-tile1:#1B3557; --em-tile2:#122544; --em-ink:#E9DFC7;
+  --em-glass:rgba(18,38,64,.86); --em-mist:rgba(18,38,64,.42);
+  --em-nav:rgba(12,28,50,.97); --em-navtx:#E7CB93;
+  --em-act:rgba(231,203,147,.22); --em-actx:#F0D9A8;
+  --em-hair:rgba(231,203,147,.30); --em-warm:rgba(236,214,160,.18);
+  --em-cardA:rgba(28,54,88,.42); --em-cardB:rgba(22,44,74,.34);
+  --em-bandA:rgba(32,60,96,.40); --em-bandB:rgba(24,46,78,.34);
+  --em-glowA:rgba(240,224,180,.30); --em-glowB:rgba(226,206,150,.12);
+  --xm-gold:#EFD8A6; --xm-gold2:#D6B478; --xm-ink:#2C1A0E; --xm-ink2:#6B4522;
+  --xm-cream:#FBF3DF;
+}
+
+/* ---------- palette: light (day / parchment) ---------- */
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] {
+  --bg1:#FBF8EE; --bg2:#F5F0E1; --bg3:#EDE6D4;
+  --text:#22314A; --gold:#9C7434; --gold2:#7E5C24; --on-gold:#FFF9EA;
+  --card-bg:rgba(255,255,255,.82); --card-border:rgba(156,116,52,.28);
+  --dash:rgba(156,116,52,.22); --muted:rgba(34,49,74,.70);
+  --em-panel:rgba(255,255,255,.88); --em-sheet:#FBF7EC;
+  --em-tile1:#FBF5E6; --em-tile2:#EFE6D0; --em-ink:#3A3226;
+  --em-glass:rgba(255,253,245,.90); --em-mist:rgba(255,253,245,.55);
+  --em-nav:rgba(253,250,241,.97); --em-navtx:#8A6428;
+  --em-act:rgba(214,178,110,.34); --em-actx:#7E5C24;
+  --em-hair:rgba(190,160,90,.34); --em-warm:rgba(236,200,120,.24);
+  --em-cardA:rgba(255,253,244,.80); --em-cardB:rgba(246,240,224,.62);
+  --em-bandA:rgba(255,253,242,.90); --em-bandB:rgba(238,232,214,.70);
+  --em-glowA:rgba(255,250,222,.70); --em-glowB:rgba(255,252,232,.35);
+  --xm-gold:#9C7434; --xm-gold2:#7E5C24; --xm-ink:#2F2415; --xm-ink2:#6B5A3E;
+  --xm-cream:#2A3B57;
+}
+
+/* ---------- every screen carries the season ---------- */
+html[data-skin="emerald"][data-season="christmas"] body { background:var(--bg1); }
+html[data-skin="emerald"][data-season="christmas"] .screen {
+  background:
+    radial-gradient(130% 34% at 50% 104%, rgba(228,240,255,.22), rgba(228,240,255,0) 62%),
+    radial-gradient(120% 46% at 50% -8%, rgba(214,232,255,.26), rgba(214,232,255,0) 62%),
+    linear-gradient(178deg,#1E4070 0%, #183259 44%, #22497B 100%) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] .screen {
+  background:
+    radial-gradient(120% 40% at 50% 104%, #FFFFFF 0%, rgba(255,255,255,0) 58%),
+    radial-gradient(90% 44% at 6% 0%, rgba(214,178,110,.16), rgba(214,178,110,0) 62%),
+    linear-gradient(178deg,#FDFBF3 0%, #F6F0E0 55%, #EFE7D3 100%) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] .bg-decor { display:none !important; }
+
+/* header / bars on every screen */
+html[data-skin="emerald"][data-season="christmas"] .rtitle,
+html[data-skin="emerald"][data-season="christmas"] .scr-head h2 { color:var(--text); }
+html[data-skin="emerald"][data-season="christmas"] .rback,
+html[data-skin="emerald"][data-season="christmas"] .icon-btn {
+  background:var(--em-panel); border:1px solid var(--card-border); color:var(--gold);
+}
+html[data-skin="emerald"][data-season="christmas"] .rsub { color:var(--muted); }
+html[data-skin="emerald"][data-season="christmas"] .read-scroll { color:var(--text); }
+html[data-skin="emerald"][data-season="christmas"] .verse { color:var(--text); }
+html[data-skin="emerald"][data-season="christmas"] .verse.vsel {
+  background:rgba(231,203,147,.18); box-shadow:inset 0 0 0 1px rgba(231,203,147,.5);
+}
+html[data-skin="emerald"][data-season="christmas"] .rd-intro,
+html[data-skin="emerald"][data-season="christmas"] .rd-concl { opacity:.86; }
+html[data-skin="emerald"][data-season="christmas"] select,
+html[data-skin="emerald"][data-season="christmas"] .agp-sel,
+html[data-skin="emerald"][data-season="christmas"] input[type=text],
+html[data-skin="emerald"][data-season="christmas"] input[type=search],
+html[data-skin="emerald"][data-season="christmas"] input:not([type]),
+html[data-skin="emerald"][data-season="christmas"] textarea {
+  background:var(--em-panel); color:var(--text); border-color:var(--card-border);
+}
+html[data-skin="emerald"][data-season="christmas"] .day-tab {
+  background:rgba(255,255,255,.06); border-color:var(--dash); color:var(--text);
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] .day-tab { background:rgba(255,255,255,.72); }
+html[data-skin="emerald"][data-season="christmas"] .day-tab.on {
+  background:var(--gold); color:var(--on-gold); border-color:var(--gold);
+}
+html[data-skin="emerald"][data-season="christmas"] .gd-strip button {
+  background:var(--em-sheet); color:var(--gold); border-color:var(--card-border);
+}
+html[data-skin="emerald"][data-season="christmas"] .gd-strip button.on,
+html[data-skin="emerald"][data-season="christmas"] .gd-read {
+  background:var(--gold); color:var(--on-gold);
+}
+html[data-skin="emerald"][data-season="christmas"] .gd-img,
+html[data-skin="emerald"][data-season="christmas"] .pc-img { background:var(--em-sheet); }
+html[data-skin="emerald"][data-season="christmas"] .pc-none {
+  background:linear-gradient(160deg,var(--bg2),var(--bg3));
+}
+html[data-skin="emerald"][data-season="christmas"] #shareBar,
+html[data-skin="emerald"][data-season="christmas"] #explPanel,
+html[data-skin="emerald"][data-season="christmas"] .tsel-box {
+  background:var(--em-sheet); border-color:var(--card-border); color:var(--text);
+}
+html[data-skin="emerald"][data-season="christmas"] .tsel-opt { color:var(--text); }
+html[data-skin="emerald"][data-season="christmas"] .tsel-opt.on {
+  background:rgba(231,203,147,.20); color:var(--gold);
+}
+html[data-skin="emerald"][data-season="christmas"] .tsel-back { background:rgba(6,16,32,.58); }
+html[data-skin="emerald"][data-season="christmas"] .em-manj-box {
+  background:var(--em-sheet); border:1px solid var(--card-border); color:var(--text);
+}
+html[data-skin="emerald"][data-season="christmas"] .em-manj-r { color:var(--text); border-color:var(--dash); }
+html[data-skin="emerald"][data-season="christmas"] .em-manj-h { color:var(--gold); }
+html[data-skin="emerald"][data-season="christmas"] .kr-ov { background:var(--bg1); color:var(--text); }
+html[data-skin="emerald"][data-season="christmas"] .sec-card {
+  background:var(--card-bg); border-color:var(--card-border); color:var(--text);
+}
+html[data-skin="emerald"][data-season="christmas"] .sec-name { color:var(--text); }
+html[data-skin="emerald"][data-season="christmas"] .sec-sub { color:var(--muted); }
+
+/* ---------- the night plate (dark home only) ---------- */
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home {
+  background:#0B1A33 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-home .scroll {
+  padding:0 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage {
+  position:relative; width:100%; container-type:size; z-index:1; margin:0 auto;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-plate {
+  position:absolute; inset:0;
+  background:url(../img/skin/xmas_plate.jpg?v=6) 0 0/100% 100% no-repeat;
+}
+/* slots: transparent wrappers that carry the geometry for the app's own nodes */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s { position:absolute !important; z-index:3; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-hdr   { top:3.0%; left:0; right:0; height:9%; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-logo  { top:12.4%; left:0; right:0; width:100%; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-greet { top:22.6%; left:0; right:0; width:100%; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-quote { left:5.0%; width:90%; top:35.2%; height:22.8%; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-dia   { inset:0; pointer-events:none; }
+/* the diamonds wrapper is full-size for geometry only: it must never take a tap.
+   input goes back to the real tiles inside it. */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-dia .em-t,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-dia a,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-dia button,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-dia [role="button"] { pointer-events:auto; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-more  { top:87.2%; left:50%; transform:translateX(-50%); }
+
+html[data-skin="emerald"][data-season="christmas"] #xmStage .hdr {
+  padding:0 !important; padding-left:11.4cqw !important; height:auto !important; position:relative !important;
+  top:0 !important; display:flex !important; justify-content:flex-end !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .hdr .brand { display:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .hdr .hdr-actions {
+  display:flex !important; gap:2.5cqw !important; position:static !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .hdr .icon-btn {
+  position:relative !important; top:0 !important; left:auto !important; right:auto !important;
+  width:7.9cqw !important; height:7.9cqw !important; border-radius:0 !important;
+  background:none !important; border:0 !important; box-shadow:none !important;
+  color:var(--xm-gold) !important; display:flex !important; align-items:center !important;
+  justify-content:center !important; filter:drop-shadow(0 2px 6px rgba(0,0,0,.55));
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .hdr .icon-btn svg { width:100% !important; height:100% !important; }
+
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-logo {
+  display:block !important; position:static !important; text-align:center !important;
+  margin:0 !important; padding:0 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-logo img {
+  width:22.5cqw !important; height:auto !important; display:block !important; margin:0 auto !important;
+  filter:drop-shadow(0 3px 9px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(231,203,147,.30));
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-logo .lg-l { display:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-tag {
+  font-size:7.8cqw !important; font-weight:800 !important; color:var(--xm-cream) !important;
+  margin-top:-.4cqw !important; text-shadow:0 2px 7px rgba(0,0,0,.65); letter-spacing:.2px;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .greet {
+  position:static !important; padding:0 !important; text-align:center !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .greet-hi {
+  font-size:8.2cqw !important; font-weight:800 !important; color:var(--xm-cream) !important;
+  text-shadow:0 2px 7px rgba(0,0,0,.65);
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .greet-date {
+  justify-content:center !important; gap:2.2cqw !important; margin-top:1.5cqw !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .coptic-chip {
+  font-size:4.15cqw !important; font-weight:800 !important; color:#3A2208 !important;
+  padding:1.1cqw 3.2cqw !important; border-radius:99px !important;
+  background:linear-gradient(180deg,#F8E7BC,#DBB273 60%,#BE9345) !important;
+  box-shadow:0 2px 9px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .greg {
+  font-size:4.15cqw !important; font-weight:700 !important; color:var(--xm-cream) !important;
+  opacity:.96 !important; text-shadow:0 2px 7px rgba(0,0,0,.6);
+}
+
+/* verse card = the parchment scroll painted on the plate */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote {
+  position:relative !important; margin:0 !important; padding:0 !important;
+  background:none !important; background-image:none !important;
+  border:0 !important; box-shadow:none !important; border-radius:0 !important;
+  overflow:visible !important; isolation:auto !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  height:100% !important; text-align:center !important; display:block !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote::before,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote::after { display:none !important; content:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote .em-tab {
+  position:absolute !important; top:3.2% !important; left:0 !important; right:0 !important;
+  margin:0 !important; transform:none !important; display:flex !important;
+  align-items:center !important; justify-content:center !important; gap:2.3cqw !important;
+  height:auto !important; width:auto !important; min-width:0 !important; padding:0 !important;
+  background:none !important; background-image:none !important; border:0 !important;
+  box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  font-size:7.4cqw !important; font-weight:400 !important; color:#33200F !important;
+  font-family:var(--xm-verse-font) !important; line-height:1.2 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote .em-tab > * { position:static !important; left:auto !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote .em-tab svg {
+  width:7.8cqw !important; height:5.8cqw !important;
+  filter:drop-shadow(0 1px 2px rgba(90,60,20,.35));
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote .hq-tx {
+  position:absolute !important; top:52.5% !important; left:6.5% !important; right:6.5% !important;
+  transform:translateY(-50%) !important;
+  font-family:var(--xm-verse-font) !important; font-weight:400 !important;
+  font-size:6.60cqw !important; line-height:1.30 !important; color:var(--xm-ink) !important;
+  margin:0 !important; max-height:none !important; overflow:visible !important;
+  text-wrap:balance; text-align:center !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote .hq-tx.em-short { font-size:6.60cqw !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote .hq-src {
+  position:absolute !important; bottom:2.6% !important; left:0 !important; right:0 !important;
+  font-family:var(--xm-verse-font) !important; font-size:3.9cqw !important;
+  font-weight:400 !important; color:var(--xm-ink2) !important; opacity:1 !important; margin:0 !important;
+  letter-spacing:.2px;
+}
+
+/* the five gold diamonds are painted on the plate: only the label is live.
+   each tile box is the painted diamond itself, so icon, gap and label line up */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-wrap {
+  display:block !important; position:static !important; inset:auto !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-dia,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-dia::before,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-dia::after {
+  background:none !important; border:0 !important; box-shadow:none !important; opacity:1 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-dia {
+  position:absolute !important; inset:0 !important; width:100% !important; height:100% !important;
+  padding:0 !important; margin:0 !important;
+}
+/* tile geometry: Kiro's mockup measured at 841x682, scaled by 720/841.
+   diamond 205x193 device px, row1 centres y 1064 / row2 y 1225, spacing 161 / 222 */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t {
+  position:absolute !important; padding:0 !important; margin:0 !important;
+  width:28.42% !important; height:12.98% !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .sq { display:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .in {
+  position:absolute !important; inset:0 !important; display:block !important; padding:0 !important;
+  color:#FBEFD2 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .in img:not(.xm-ic) { display:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-wrap,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-dia,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .in,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .nm { overflow:visible !important; clip-path:none; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .nm {
+  position:absolute !important; left:50% !important; right:auto !important; bottom:auto !important; top:0 !important;
+  transform:translateX(-50%) !important; z-index:9 !important;
+  text-align:center !important;
+  font-family:var(--xm-label-font) !important; font-weight:400 !important;
+  font-size:15.5px !important; line-height:1.16 !important; white-space:nowrap !important;
+  padding:0 !important; text-shadow:0 2px 6px rgba(0,0,0,.8), 0 0 10px rgba(0,0,0,.55);
+}
+/* the five diamonds are the plate's own artwork, cut as sprites so they can
+   be placed on his measured grid without painting over the sky */
+/* the plate carries its own diamond band, snow included, so the element
+   sprites are off: nothing is re-drawn and nothing can drift off the artwork */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .sq {
+  display:none !important; position:absolute !important;
+  left:0 !important; width:100% !important; top:0 !important; height:100% !important;
+  transform:none !important; border-radius:0 !important; clip-path:none !important;
+  background:center/100% 100% no-repeat !important; box-shadow:none !important;
+  z-index:1 !important; pointer-events:none !important;
+}
+/* sprite box per tile: the sprite carries the snow cap above the diamond, so
+   each one is placed by its own measured overhang instead of one shared guess */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t1 .sq { left:-1.36% !important; width:100.0% !important; top:-3.94% !important; height:97.54% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t2 .sq { left:-1.36% !important; width:100.0% !important; top:-3.5% !important; height:98.0% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t3 .sq { left:-1.35% !important; width:100.0% !important; top:-4.02% !important; height:97.49% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t4 .sq { left:-1.36% !important; width:100.0% !important; top:-4.0% !important; height:97.5% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t5 .sq { left:-1.33% !important; width:100.0% !important; top:-3.55% !important; height:97.97% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .sq::before,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .sq::after { content:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t1 .sq { background-image:url(../img/skin/xm_dia1.png) !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t2 .sq { background-image:url(../img/skin/xm_dia2.png) !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t3 .sq { background-image:url(../img/skin/xm_dia3.png) !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t4 .sq { background-image:url(../img/skin/xm_dia4.png) !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t5 .sq { background-image:url(../img/skin/xm_dia5.png) !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .in::before { content:none !important; }
+/* the app's own tile plate and icon backing must not show through the sprite */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .in,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .in > *,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .em-dia {
+  background:none !important; border:0 !important; box-shadow:none !important; outline:0 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .in::after { content:none !important; }
+
+/* each tile box is measured off the painted diamond itself (plate pixels
+   /753 and /1495), so the label's face profile lines up with the artwork */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t1 { left:50.60% !important; top:62.41% !important; width:28.42% !important; height:12.98% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t2 { left:20.98% !important; top:62.41% !important; width:28.29% !important; height:12.78% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t3 { left:65.47% !important; top:75.05% !important; width:28.55% !important; height:12.91% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t4 { left:35.86% !important; top:74.98% !important; width:28.29% !important; height:12.84% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t5 { left:5.98%  !important; top:74.98% !important; width:28.82% !important; height:12.78% !important; }
+/* the icon now comes from the diamond sprite itself, so the separate
+   icon overlay is removed; its pale corners were the stray wedges */
+
+html[data-skin="emerald"][data-season="christmas"] .xm-more {
+  position:relative; z-index:3; text-align:center; padding:10px 0 6px;
+}
+
+/* ---------- bottom nav: one floating stadium pill ----------
+   Geometry read off Kiro's reference (719 px wide capture, so /2 for CSS px):
+   pill inset 12 px from each side, 72 px tall, stadium ends, 1 px gold hairline
+   with a soft gold glow, capsule 81 x 56 at the right end with a 6 px gap. */
+html[data-skin="emerald"][data-season="christmas"] {
+  --xm-pill-side: 10px; --xm-pill-bottom: 10px; --xm-pill-h: 54px;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav {
+  left:var(--xm-pill-side) !important; right:var(--xm-pill-side) !important;
+  bottom:calc(var(--xm-pill-bottom) + env(safe-area-inset-bottom,0px) + var(--xm-safe,0px)) !important;
+  width:auto !important; height:var(--xm-pill-h) !important;
+  border-radius:calc(var(--xm-pill-h) / 2) !important;
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  padding:0 7px !important; overflow:visible !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-pill { display:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item {
+  position:relative !important; top:auto !important; left:auto !important; right:auto !important;
+  transform:none !important; margin:0 !important; padding:0 !important;
+  flex:1 1 0 !important; min-width:0 !important; height:100% !important;
+  display:flex !important; flex-direction:column !important;
+  align-items:center !important; justify-content:center !important;
+  font-family:'Cairo','Noto Sans Arabic',sans-serif !important; font-weight:600 !important;
+  gap:5px !important; text-shadow:none !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-ic {
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  width:22px !important; height:22px !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-ic svg {
+  width:21px !important; height:21px !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-ic svg * {
+  stroke-width:2.2 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav [data-nav="prayers"] .nav-ic::before {
+  width:20px !important; height:20px !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-lb {
+  font-size:15px !important; line-height:1.10 !important; font-weight:700 !important;
+  letter-spacing:-.2px !important; padding:0 0 0 0 !important;
+}
+/* the single divider his bar carries, between «الأجبية» and «الكتاب» */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item:nth-child(3)::before {
+  content:'' !important; position:absolute !important;
+  right:-16px !important; top:50% !important; transform:translateY(-50%) !important;
+  width:1px !important; height:calc(var(--xm-pill-h) * .52) !important;
+  background:rgba(231,203,147,.34) !important;
+}
+/* the active capsule sits inside the pill at its right end */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item.active {
+  width:96px !important; height:48px !important;
+  border-radius:24px !important;
+  display:flex !important; flex-direction:column !important;
+  align-items:center !important; justify-content:center !important;
+  gap:1px !important; padding:0 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item.active .nav-lb {
+  padding:0 !important; line-height:1.2 !important; font-weight:600 !important; font-size:12.5px !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item.active .nav-ic { height:18px !important; }
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item { overflow:visible !important; }
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item.active .nav-lb { font-size:13px !important; }
+/* his mockup draws the home button as a solid house, not an outline */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="home"] .nav-ic svg path {
+  fill:#FBF1D6 !important; stroke:none !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="home"] .nav-ic svg {
+  width:20px !important; height:20px !important;
+}
+
+/* dark palette for the pill */
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #bottomNav {
+  background:linear-gradient(180deg,#0B2C4C 0%, #061F38 58%, #03152A 100%) !important;
+  border:1px solid rgba(233,205,148,.62) !important;
+  box-shadow:0 0 16px rgba(231,203,147,.30), 0 8px 20px rgba(0,0,0,.40) !important;
+}
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #bottomNav .nav-item { color:#FDF8DA !important; opacity:1 !important; }
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #bottomNav .nav-ic svg { stroke:var(--xm-gold) !important; color:var(--xm-gold) !important; }
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #bottomNav [data-nav="prayers"] .nav-ic::before { background:var(--xm-gold) !important; }
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #bottomNav .nav-item.active {
+  /* sampled from his capsule: body #8D6235 top, #916637 centre, #986D3A bottom,
+     bright #FFE9B8 hairline on the outer edge, darker bronze inside it */
+  background:linear-gradient(180deg,#8D6235 0%, #916637 46%, #9A6E3B 100%) !important;
+  border:1px solid rgba(255,233,184,.90) !important;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(104,68,30,.78),
+    inset 0 2px 3px rgba(255,226,170,.18),
+    inset 0 -2px 6px rgba(96,60,22,.22),
+    0 2px 6px rgba(0,0,0,.38) !important;
+  color:#FDF8DA !important;
+}
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #bottomNav .nav-item.active .nav-ic svg { stroke:#4A2E0C !important; color:#4A2E0C !important; }
+
+/* ---------- light home: parchment and snow, the app's own layout ---------- */
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home {
+  background:
+    radial-gradient(130% 34% at 50% 103%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
+    radial-gradient(80% 30% at 50% 100%, rgba(226,236,250,.75), rgba(226,236,250,0) 70%),
+    linear-gradient(178deg,#FDFBF3 0%, #F7F2E3 46%, #EFE7D4 100%) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .em-logo .lg-l { display:block !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .em-logo .lg-d { display:none !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .em-tag { color:var(--gold2); }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .em-logo img,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .brand-logo {
+  filter:sepia(.72) saturate(1.9) hue-rotate(-12deg) brightness(.92);
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .wordmark,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .brand { color:var(--gold2); }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .home-quote {
+  background:linear-gradient(180deg,#FFFDF6,#FBF4E3 60%,#F6EDD8) !important;
+  border:1px solid rgba(156,116,52,.32) !important;
+  box-shadow:0 12px 26px -18px rgba(90,70,30,.55), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  border-radius:26px !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .home-quote .em-tab {
+  background:none !important; color:#7E5C24 !important;
+  border:0 !important; box-shadow:none !important; height:auto !important;
+  font-family:var(--xm-verse-font) !important;
+  font-size:5.3cqw !important; font-weight:400 !important; line-height:1.2 !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .hq-tx { color:#2F2415 !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .hq-src { color:#6B5A3E !important; }
+/* the light build carries the same painted diamonds as the dark one (the
+   daylight plate), so no sprite and no second icon may sit on top of them */
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .em-t .sq { display:none !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .em-t .in { color:#3A3226 !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .em-t .nm {
+  color:#241705 !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.98), 0 0 5px rgba(255,255,255,.90), 0 0 2px rgba(255,255,255,.95) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home .em-more {
+  background:rgba(255,255,255,.86) !important; color:#7E5C24 !important;
+  border:1px solid rgba(156,116,52,.28) !important; box-shadow:0 8px 18px -14px rgba(90,70,30,.6) !important;
+}
+/* light nav: one solid bar, flush with the bottom edge, opaque, exactly as
+   the dark build's bar behaves over the plate */
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav {
+  background:linear-gradient(180deg,#FFFDF6 0%, #F7EEDA 60%, #EFE2C6 100%) !important;
+  border:1px solid rgba(156,116,52,.55) !important;
+  box-shadow:0 0 16px rgba(190,150,80,.30), 0 8px 20px rgba(90,70,30,.22) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item { color:#3A2B14 !important; opacity:.96 !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-ic svg { stroke:var(--gold) !important; color:var(--gold) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav [data-nav="prayers"] .nav-ic::before { background:var(--gold) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item.active {
+  background:linear-gradient(180deg,#F7E2AE 0%, #DDB671 55%, #BE9147 100%) !important;
+  border:1.5px solid rgba(122,79,22,.75) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 6px rgba(120,80,20,.22), 0 2px 6px rgba(90,70,30,.25) !important;
+  color:#FFFBF0 !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item.active .nav-ic svg { stroke:#4A2E0C !important; color:#4A2E0C !important; }
+/* the emerald skin's own green-tinged borders leave the selects and the kids
+   cards; the season frames them in its own gold */
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) select,
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) .agp-sel {
+  border-color:rgba(231,203,147,.42) !important; background:rgba(255,255,255,.05) !important;
+  color:var(--text) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] select,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] .agp-sel {
+  border-color:rgba(156,116,52,.42) !important; background:rgba(255,255,255,.92) !important;
+  color:var(--text) !important;
+}
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) .kids-card {
+  border-color:rgba(231,203,147,.24) !important; background:rgba(255,255,255,.05) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] .kids-card {
+  border-color:rgba(156,116,52,.30) !important; background:rgba(255,255,255,.82) !important;
+}
+/* nothing comes to rest under the bar: every screen keeps clear of it */
+html[data-skin="emerald"][data-season="christmas"] .screen .scroll {
+  padding-bottom:calc(104px + env(safe-area-inset-bottom,0px) + var(--xm-safe,0px)) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] .read-scroll {
+  padding-bottom:calc(72px + env(safe-area-inset-bottom,0px) + var(--xm-safe,0px)) !important;
+}
+
+/* content below the plate keeps the app's own cards, in season colours */
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .hero,
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .advice {
+  background:rgba(16,34,60,.82) !important; border:1px solid rgba(231,203,147,.26) !important;
+  color:#F3EAD6 !important; margin:12px 14px 0 !important;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.6) !important;
+}
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .hero *,
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .advice * { color:inherit; }
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .hero-cat,
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .advice-cat,
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .hero-cta,
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .rd-tag { color:var(--xm-gold) !important; }
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .credits {
+  color:rgba(243,234,214,.62) !important; padding-bottom:18px;
+}
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .cr-cap { color:var(--xm-gold2) !important; }
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #scr-home .ch-link {
+  border-color:rgba(231,203,147,.5) !important; color:var(--xm-gold) !important;
+}
+
+/* ---------- light build: the same plate, in a daylight palette ----------
+   The light home is the dark home's layout and painted elements redrawn for
+   daylight: pale winter sky, snow-covered pine and berries, the parchment
+   card, and the five diamonds as ivory with gold borders and snow caps.
+   Text goes dark brown for legibility; snow stays off the type. */
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home {
+  background:#E9F0F8 !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .xm-plate {
+  background:url(../img/skin/xmas_plate_light.jpg?v=9) 0 0/100% 100% no-repeat !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .em-tag,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .greet-hi,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .greg {
+  color:#3D2C15 !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.95), 0 2px 8px rgba(255,255,255,.80) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .em-t .in {
+  color:#3A2A14 !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .em-t .nm {
+  color:#241705 !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.98), 0 0 5px rgba(255,255,255,.90) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .hdr .icon-btn {
+  color:#5E3F10 !important;
+  filter:drop-shadow(0 1px 1px rgba(255,255,255,.95)) drop-shadow(0 1px 3px rgba(70,45,10,.45)) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .em-logo img {
+  filter:drop-shadow(0 2px 7px rgba(90,60,20,.26)) !important;
+}
+/* the same bronze capsule on the daylight pill, so the two builds match */
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item.active {
+  background:linear-gradient(180deg,#8D6235 0%, #916637 46%, #986D3A 100%) !important;
+  border:1px solid rgba(255,236,196,.95) !important;
+  box-shadow:inset 0 0 0 1.5px rgba(104,68,30,.55), 0 2px 6px rgba(90,70,30,.26) !important;
+  color:#FDF8DA !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item.active .nav-ic svg {
+  stroke:#FBF3DF !important; color:#FBF3DF !important;
+}
+
+/* the light verse card must be the same parchment panel as the dark one, so
+   nothing of the app's own card frame survives on the plate */
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-home #xmStage .home-quote,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .home-quote {
+  background:none !important; background-image:none !important; background-color:transparent !important;
+  border:0 !important; box-shadow:none !important; border-radius:0 !important;
+  margin:0 !important; padding:0 !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .home-quote::before,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .home-quote::after {
+  display:none !important; content:none !important;
+}
+
+/* ---------- verse of the day typeface ----------
+   Kiro's display face for آية اليوم and its reference. One file, one place:
+   swap the @font-face src or --xm-verse-font and the whole verse follows.
+   Cairo stays in the stack so a glyph the display face lacks still renders. */
+@font-face {
+  font-family:'AbdoLogo';
+  src:url(../assets/fonts/AbdoLogo.ttf) format('truetype');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face {
+  font-family:'Seliman';
+  src:url(../assets/fonts/Seliman.otf) format('opentype');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face {
+  font-family:'AlHor';
+  src:url(../assets/fonts/AlHor.ttf) format('truetype');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+html[data-skin="emerald"][data-season="christmas"] {
+  --xm-verse-font:'AbdoLogo','Cairo','Noto Naskh Arabic',serif;
+  --xm-label-font:'Seliman','Cairo','Noto Sans Arabic',sans-serif;
+  --xm-header-font:'AlHor','Cairo','Noto Sans Arabic',sans-serif;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-tag,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .greet-hi,
+html[data-skin="emerald"][data-season="christmas"] #scr-home .em-tag,
+html[data-skin="emerald"][data-season="christmas"] #scr-home .greet-hi {
+  font-family:var(--xm-header-font) !important; font-weight:400 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .hq-tx,
+html[data-skin="emerald"][data-season="christmas"] #xmStage .hq-src,
+html[data-skin="emerald"][data-season="christmas"] #scr-home .hq-tx,
+html[data-skin="emerald"][data-season="christmas"] #scr-home .hq-src {
+  font-family:var(--xm-verse-font) !important;
+}
+
+/* ---------- nav icons, redrawn from his crop (841-wide) ----------
+   bookmark: rounded top corners, bottom edge rising to a notch
+   hands:    two cream hands meeting at a point, gold sleeve cuffs
+   book:     open book, wider than tall, spine down the middle
+   house:    solid, wide eaves, door notch ------------------------------------ */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-ic {
+  position:relative !important;
+  width:28px !important; height:28px !important;
+  display:flex !important; align-items:center !important; justify-content:center !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-ic svg { display:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-ic::before {
+  content:'' !important; display:block !important;
+  width:28px !important; height:28px !important;
+  background-color:var(--xm-nav-ic,#EED390) !important;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.6%2030.4%20V6.8%20A4.8%204.8%200%200%201%2010.4%202%20H21.6%20A4.8%204.8%200%200%201%2026.4%206.8%20V30.4%20L16%2021.4%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.7%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.6%2030.4%20V6.8%20A4.8%204.8%200%200%201%2010.4%202%20H21.6%20A4.8%204.8%200%200%201%2026.4%206.8%20V30.4%20L16%2021.4%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.7%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-position:center; mask-position:center;
+  -webkit-mask-size:contain; mask-size:contain;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  width:34px !important; height:34px !important;
+  background-color:#FBF4EE !important;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.4%201.8%20C12.6%205.8%2010.2%2011.6%209.2%2017.2%20C8.6%2020.2%208.2%2021.8%208.2%2022.6%20L13.8%2024.6%20C14.4%2020%2014.8%2011.8%2015.4%201.8%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.6%201.8%20C19.4%205.8%2021.8%2011.6%2022.8%2017.2%20C23.4%2020.2%2023.8%2021.8%2023.8%2022.6%20L18.2%2024.6%20C17.6%2020%2017.2%2011.8%2016.6%201.8%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.4%201.8%20C12.6%205.8%2010.2%2011.6%209.2%2017.2%20C8.6%2020.2%208.2%2021.8%208.2%2022.6%20L13.8%2024.6%20C14.4%2020%2014.8%2011.8%2015.4%201.8%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.6%201.8%20C19.4%205.8%2021.8%2011.6%2022.8%2017.2%20C23.4%2020.2%2023.8%2021.8%2023.8%2022.6%20L18.2%2024.6%20C17.6%2020%2017.2%2011.8%2016.6%201.8%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E");
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  content:'' !important; position:absolute !important; left:50% !important; top:50% !important;
+  width:34px !important; height:34px !important; margin:-17px 0 0 -17px !important;
+  background-color:#E9B85F !important;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M6.6%2021%20L11%2025.4%20L6.6%2029.8%20L2.2%2025.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M25.4%2021%20L29.8%2025.4%20L25.4%2029.8%20L21%2025.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M6.6%2021%20L11%2025.4%20L6.6%2029.8%20L2.2%2025.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M25.4%2021%20L29.8%2025.4%20L25.4%2029.8%20L21%2025.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E");
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+  -webkit-mask-position:center; mask-position:center;
+  -webkit-mask-size:contain; mask-size:contain;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="book"] .nav-ic::before {
+  width:30px !important; height:30px !important;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M16%206.2%20C13.2%203.6%208.6%203%205.4%205%20C4.4%205.6%203.6%206.6%203.6%207.6%20V20.4%20C3.6%2022.2%204.8%2023.2%206.4%2023.2%20C10%2023.2%2013.4%2024%2016%2026%20C18.6%2024%2022%2023.2%2025.6%2023.2%20C27.2%2023.2%2028.4%2022.2%2028.4%2020.4%20V7.6%20C28.4%206.6%2027.6%205.6%2026.6%205%20C23.4%203%2018.8%203.6%2016%206.2%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.7%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M16%206.2%20V26%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M16%206.2%20C13.2%203.6%208.6%203%205.4%205%20C4.4%205.6%203.6%206.6%203.6%207.6%20V20.4%20C3.6%2022.2%204.8%2023.2%206.4%2023.2%20C10%2023.2%2013.4%2024%2016%2026%20C18.6%2024%2022%2023.2%2025.6%2023.2%20C27.2%2023.2%2028.4%2022.2%2028.4%2020.4%20V7.6%20C28.4%206.6%2027.6%205.6%2026.6%205%20C23.4%203%2018.8%203.6%2016%206.2%20Z%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.7%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M16%206.2%20V26%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="home"] .nav-ic::before {
+  width:26px !important; height:26px !important;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M16%201.8%20L30.6%2014.6%20H25.8%20V29.2%20H19.8%20V21.2%20H12.2%20V29.2%20H6.2%20V14.6%20H1.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E"); mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M16%201.8%20L30.6%2014.6%20H25.8%20V29.2%20H19.8%20V21.2%20H12.2%20V29.2%20H6.2%20V14.6%20H1.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E");
+}
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #bottomNav .nav-item:not(.active) .nav-ic::before { background-color:#EED390 !important; }
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #bottomNav .nav-item.active .nav-ic::before { background-color:#FCCA75 !important; }
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #bottomNav .nav-item[data-nav="prayers"]:not(.active) .nav-ic::before { background-color:#FBF4EE !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item:not(.active) .nav-ic::before { background-color:var(--gold) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item[data-nav="prayers"]:not(.active) .nav-ic::before { background-color:#9C7434 !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item.active .nav-ic::before { background-color:#4A2E0C !important; }
+
+/* his bar is taller than ours: more air above the icons and below the labels */
+html[data-skin="emerald"][data-season="christmas"] { --xm-pill-h:50px; --xm-pill-side:10px; --xm-pill-bottom:10px; }
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item { gap:4px !important; }
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-lb { font-size:15.5px !important; }
+/* his active capsule runs the full height of the bar and about a quarter of its width */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item.active {
+  width:23.5% !important; height:calc(var(--xm-pill-h) - 5px) !important;
+  border-radius:calc((var(--xm-pill-h) - 5px) / 2) !important; gap:2px !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item.active .nav-lb { font-size:13.5px !important; }
+
+/* hands v2: wider palms, gold cuffs overlapping them as in his crop */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.4%201.6%20C11.6%206.4%208.8%2013%208%2018.6%20C7.6%2021.4%207.4%2023%207.4%2023.8%20L13.6%2025.4%20C14.4%2020.4%2014.9%2012%2015.4%201.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.6%201.6%20C20.4%206.4%2023.2%2013%2024%2018.6%20C24.4%2021.4%2024.6%2023%2024.6%2023.8%20L18.4%2025.4%20C17.6%2020.4%2017.1%2012%2016.6%201.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.4%201.6%20C11.6%206.4%208.8%2013%208%2018.6%20C7.6%2021.4%207.4%2023%207.4%2023.8%20L13.6%2025.4%20C14.4%2020.4%2014.9%2012%2015.4%201.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.6%201.6%20C20.4%206.4%2023.2%2013%2024%2018.6%20C24.4%2021.4%2024.6%2023%2024.6%2023.8%20L18.4%2025.4%20C17.6%2020.4%2017.1%2012%2016.6%201.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M7.2%2020.4%20L12.2%2025.4%20L7.2%2030.4%20L2.2%2025.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M24.8%2020.4%20L29.8%2025.4%20L24.8%2030.4%20L19.8%2025.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M7.2%2020.4%20L12.2%2025.4%20L7.2%2030.4%20L2.2%2025.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M24.8%2020.4%20L29.8%2025.4%20L24.8%2030.4%20L19.8%2025.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* measured off his 719-wide mockup, as fractions of the screen height:
+   logo .147-.194, greet line 1 .213-.235, greet line 2 .247-.269, date .285-.316 */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-logo { margin-top:2.4vh !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-logo img {
+  height:4.9vh !important; width:auto !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .greet { margin-top:1.1vh !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .greet-hi { margin-top:1.15vh !important; }
+
+/* hands v3: wrist wide, fingertips rounded and meeting upward, a gap between the palms,
+   and two small sleeve cuffs at the bottom outer corners, not a band */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.0%2024.6%20L8.2%2023.4%20C6.4%2017.6%207.6%209.6%2013.0%203.2%20C13.8%202.4%2014.8%202.8%2015.0%204.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M17.0%2024.6%20L23.8%2023.4%20C25.6%2017.6%2024.4%209.6%2019.0%203.2%20C18.2%202.4%2017.2%202.8%2017.0%204.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.0%2024.6%20L8.2%2023.4%20C6.4%2017.6%207.6%209.6%2013.0%203.2%20C13.8%202.4%2014.8%202.8%2015.0%204.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M17.0%2024.6%20L23.8%2023.4%20C25.6%2017.6%2024.4%209.6%2019.0%203.2%20C18.2%202.4%2017.2%202.8%2017.0%204.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M7.0%2021.4%20L10.6%2025.0%20L7.0%2028.6%20L3.4%2025.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M25.0%2021.4%20L28.6%2025.0%20L25.0%2028.6%20L21.4%2025.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M7.0%2021.4%20L10.6%2025.0%20L7.0%2028.6%20L3.4%2025.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M25.0%2021.4%20L28.6%2025.0%20L25.0%2028.6%20L21.4%2025.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* hands v4: straighter outer edge tapering to the fingertips */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.0%2024.6%20L8.0%2023.2%20C7.4%2016.6%209.4%208.6%2013.2%203.4%20C13.8%202.7%2014.9%203.1%2015.0%204.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M17.0%2024.6%20L24.0%2023.2%20C24.6%2016.6%2022.6%208.6%2018.8%203.4%20C18.2%202.7%2017.1%203.1%2017.0%204.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.0%2024.6%20L8.0%2023.2%20C7.4%2016.6%209.4%208.6%2013.2%203.4%20C13.8%202.7%2014.9%203.1%2015.0%204.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M17.0%2024.6%20L24.0%2023.2%20C24.6%2016.6%2022.6%208.6%2018.8%203.4%20C18.2%202.7%2017.1%203.1%2017.0%204.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* hands v5: near square, single point at the top, splayed base, cuffs on the base corners */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  width:37px !important; height:37px !important;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M16%202%20C10.5%207%205.5%2016.5%203.6%2026.6%20L9.2%2029.4%20L11.6%2026.4%20L15.4%204.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16%202%20C21.5%207%2026.5%2016.5%2028.4%2026.6%20L22.8%2029.4%20L20.4%2026.4%20L16.6%204.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M16%202%20C10.5%207%205.5%2016.5%203.6%2026.6%20L9.2%2029.4%20L11.6%2026.4%20L15.4%204.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16%202%20C21.5%207%2026.5%2016.5%2028.4%2026.6%20L22.8%2029.4%20L20.4%2026.4%20L16.6%204.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  width:37px !important; height:37px !important; margin:-18.5px 0 0 -18.5px !important;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.4%2023.8%20L9.2%2027.6%20L5.4%2031.4%20L1.6%2027.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.6%2023.8%20L30.4%2027.6%20L26.6%2031.4%20L22.8%2027.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.4%2023.8%20L9.2%2027.6%20L5.4%2031.4%20L1.6%2027.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.6%2023.8%20L30.4%2027.6%20L26.6%2031.4%20L22.8%2027.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* hands v6: fat palms, point at the top, narrow V, cuffs on the base corners */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.6%202.2%20C10.8%204.2%207.0%2012.0%205.8%2021.0%20C5.4%2024.0%205.6%2026.2%206.2%2028.2%20L13.6%2028.8%20C14.0%2020.0%2014.8%208.0%2015.6%202.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.4%202.2%20C21.2%204.2%2025.0%2012.0%2026.2%2021.0%20C26.6%2024.0%2026.4%2026.2%2025.8%2028.2%20L18.4%2028.8%20C18.0%2020.0%2017.2%208.0%2016.4%202.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.6%202.2%20C10.8%204.2%207.0%2012.0%205.8%2021.0%20C5.4%2024.0%205.6%2026.2%206.2%2028.2%20L13.6%2028.8%20C14.0%2020.0%2014.8%208.0%2015.6%202.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.4%202.2%20C21.2%204.2%2025.0%2012.0%2026.2%2021.0%20C26.6%2024.0%2026.4%2026.2%2025.8%2028.2%20L18.4%2028.8%20C18.0%2020.0%2017.2%208.0%2016.4%202.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.0%2023.4%20L9.0%2027.4%20L5.0%2031.4%20L1.0%2027.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M27.0%2023.4%20L31.0%2027.4%20L27.0%2031.4%20L23.0%2027.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.0%2023.4%20L9.0%2027.4%20L5.0%2031.4%20L1.0%2027.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M27.0%2023.4%20L31.0%2027.4%20L27.0%2031.4%20L23.0%2027.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* hands v7: sharper point, cuffs seated on the palm base corners */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.6%202.2%20C11.8%203.6%207.6%2011.6%206.2%2020.8%20C5.8%2023.6%206.0%2026.0%206.6%2028.0%20L13.0%2028.6%20C13.6%2019.6%2014.7%208.2%2015.6%202.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.4%202.2%20C20.2%203.6%2024.4%2011.6%2025.8%2020.8%20C26.2%2023.6%2026.0%2026.0%2025.4%2028.0%20L19.0%2028.6%20C18.4%2019.6%2017.3%208.2%2016.4%202.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.6%202.2%20C11.8%203.6%207.6%2011.6%206.2%2020.8%20C5.8%2023.6%206.0%2026.0%206.6%2028.0%20L13.0%2028.6%20C13.6%2019.6%2014.7%208.2%2015.6%202.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.4%202.2%20C20.2%203.6%2024.4%2011.6%2025.8%2020.8%20C26.2%2023.6%2026.0%2026.0%2025.4%2028.0%20L19.0%2028.6%20C18.4%2019.6%2017.3%208.2%2016.4%202.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.8%2023.2%20L9.6%2027.0%20L5.8%2030.8%20L2.0%2027.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.2%2023.2%20L30.0%2027.0%20L26.2%2030.8%20L22.4%2027.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.8%2023.2%20L9.6%2027.0%20L5.8%2030.8%20L2.0%2027.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.2%2023.2%20L30.0%2027.0%20L26.2%2030.8%20L22.4%2027.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* hands v8: broad palm, short tapered fingertips, cuffs seated on the palm corners */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.6%203.0%20C12.0%203.2%208.2%208.4%206.4%2016.0%20C5.6%2019.6%205.2%2023.0%205.2%2025.6%20L5.2%2027.6%20L12.8%2028.4%20C13.4%2020.0%2014.6%209.6%2015.6%203.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.4%203.0%20C20.0%203.2%2023.8%208.4%2025.6%2016.0%20C26.4%2019.6%2026.8%2023.0%2026.8%2025.6%20L26.8%2027.6%20L19.2%2028.4%20C18.6%2020.0%2017.4%209.6%2016.4%203.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.6%203.0%20C12.0%203.2%208.2%208.4%206.4%2016.0%20C5.6%2019.6%205.2%2023.0%205.2%2025.6%20L5.2%2027.6%20L12.8%2028.4%20C13.4%2020.0%2014.6%209.6%2015.6%203.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.4%203.0%20C20.0%203.2%2023.8%208.4%2025.6%2016.0%20C26.4%2019.6%2026.8%2023.0%2026.8%2025.6%20L26.8%2027.6%20L19.2%2028.4%20C18.6%2020.0%2017.4%209.6%2016.4%203.0%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.4%2022.2%20L9.6%2026.4%20L5.4%2030.6%20L1.2%2026.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.6%2022.2%20L30.8%2026.4%20L26.6%2030.6%20L22.4%2026.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.4%2022.2%20L9.6%2026.4%20L5.4%2030.6%20L1.2%2026.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.6%2022.2%20L30.8%2026.4%20L26.6%2030.6%20L22.4%2026.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* hands v9: short tips, palm corner and cuff share one point */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.6%203.2%20C13.4%205.2%209.0%2011.0%207.0%2017.4%20C5.8%2021.2%205.2%2024.4%205.2%2026.4%20L5.2%2028.2%20L12.8%2028.8%20C13.4%2020.6%2014.7%2010.0%2015.6%203.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.4%203.2%20C18.6%205.2%2023.0%2011.0%2025.0%2017.4%20C26.2%2021.2%2026.8%2024.4%2026.8%2026.4%20L26.8%2028.2%20L19.2%2028.8%20C18.6%2020.6%2017.3%2010.0%2016.4%203.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.6%203.2%20C13.4%205.2%209.0%2011.0%207.0%2017.4%20C5.8%2021.2%205.2%2024.4%205.2%2026.4%20L5.2%2028.2%20L12.8%2028.8%20C13.4%2020.6%2014.7%2010.0%2015.6%203.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M16.4%203.2%20C18.6%205.2%2023.0%2011.0%2025.0%2017.4%20C26.2%2021.2%2026.8%2024.4%2026.8%2026.4%20L26.8%2028.2%20L19.2%2028.8%20C18.6%2020.6%2017.3%2010.0%2016.4%203.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.2%2024.2%20L9.2%2028.2%20L5.2%2032.2%20L1.2%2028.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.8%2024.2%20L30.8%2028.2%20L26.8%2032.2%20L22.8%2028.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.2%2024.2%20L9.2%2028.2%20L5.2%2032.2%20L1.2%2028.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.8%2024.2%20L30.8%2028.2%20L26.8%2032.2%20L22.8%2028.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* hands v10: rounded fingertips, palm widest low, cuff sharing the base corner */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.0%203.4%20C14.4%202.8%2013.6%203.4%2013.6%204.4%20C10.6%208.4%207.4%2014.6%206.4%2019.6%20C5.8%2022.6%205.6%2024.8%205.6%2026.6%20L12.4%2028.2%20C13.4%2019.8%2014.4%2010.2%2015.0%203.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M17.0%203.4%20C17.6%202.8%2018.4%203.4%2018.4%204.4%20C21.4%208.4%2024.6%2014.6%2025.6%2019.6%20C26.2%2022.6%2026.4%2024.8%2026.4%2026.6%20L19.6%2028.2%20C18.6%2019.8%2017.6%2010.2%2017.0%203.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M15.0%203.4%20C14.4%202.8%2013.6%203.4%2013.6%204.4%20C10.6%208.4%207.4%2014.6%206.4%2019.6%20C5.8%2022.6%205.6%2024.8%205.6%2026.6%20L12.4%2028.2%20C13.4%2019.8%2014.4%2010.2%2015.0%203.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M17.0%203.4%20C17.6%202.8%2018.4%203.4%2018.4%204.4%20C21.4%208.4%2024.6%2014.6%2025.6%2019.6%20C26.2%2022.6%2026.4%2024.8%2026.4%2026.6%20L19.6%2028.2%20C18.6%2019.8%2017.6%2010.2%2017.0%203.4%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.6%2022.6%20L9.6%2026.6%20L5.6%2030.6%20L1.6%2026.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.4%2022.6%20L30.4%2026.6%20L26.4%2030.6%20L22.4%2026.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.6%2022.6%20L9.6%2026.6%20L5.6%2030.6%20L1.6%2026.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.4%2022.6%20L30.4%2026.6%20L26.4%2030.6%20L22.4%2026.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* hands v11: thick palm to the top, small domed fingertips, cuff on the base corner */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M13.0%203.6%20C13.6%203.2%2014.6%203.4%2014.6%205.0%20L12.4%2028.2%20L5.6%2026.6%20C5.8%2024.6%206.0%2022.4%206.6%2019.6%20C7.6%2014.6%2010.6%208.4%2013.0%203.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M19.0%203.6%20C18.4%203.2%2017.4%203.4%2017.4%205.0%20L19.6%2028.2%20L26.4%2026.6%20C26.2%2024.6%2026.0%2022.4%2025.4%2019.6%20C24.4%2014.6%2021.4%208.4%2019.0%203.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M13.0%203.6%20C13.6%203.2%2014.6%203.4%2014.6%205.0%20L12.4%2028.2%20L5.6%2026.6%20C5.8%2024.6%206.0%2022.4%206.6%2019.6%20C7.6%2014.6%2010.6%208.4%2013.0%203.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M19.0%203.6%20C18.4%203.2%2017.4%203.4%2017.4%205.0%20L19.6%2028.2%20L26.4%2026.6%20C26.2%2024.6%2026.0%2022.4%2025.4%2019.6%20C24.4%2014.6%2021.4%208.4%2019.0%203.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.6%2022.6%20L9.6%2026.6%20L5.6%2030.6%20L1.6%2026.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.4%2022.6%20L30.4%2026.6%20L26.4%2030.6%20L22.4%2026.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M5.6%2022.6%20L9.6%2026.6%20L5.6%2030.6%20L1.6%2026.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M26.4%2022.6%20L30.4%2026.6%20L26.4%2030.6%20L22.4%2026.6%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* hands v12: wider palms, cuffs on the palm base corners */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M12.4%203.8%20C13.2%203.2%2014.2%203.6%2014.2%205.2%20L11.6%2028.0%20L4.6%2026.2%20C4.8%2024.0%205.0%2021.6%205.6%2018.6%20C6.6%2013.4%209.8%208.2%2012.4%203.8%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M19.6%203.8%20C18.8%203.2%2017.8%203.6%2017.8%205.2%20L20.4%2028.0%20L27.4%2026.2%20C27.2%2024.0%2027.0%2021.6%2026.4%2018.6%20C25.4%2013.4%2022.2%208.2%2019.6%203.8%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M12.4%203.8%20C13.2%203.2%2014.2%203.6%2014.2%205.2%20L11.6%2028.0%20L4.6%2026.2%20C4.8%2024.0%205.0%2021.6%205.6%2018.6%20C6.6%2013.4%209.8%208.2%2012.4%203.8%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M19.6%203.8%20C18.8%203.2%2017.8%203.6%2017.8%205.2%20L20.4%2028.0%20L27.4%2026.2%20C27.2%2024.0%2027.0%2021.6%2026.4%2018.6%20C25.4%2013.4%2022.2%208.2%2019.6%203.8%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  -webkit-mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M4.6%2022.0%20L8.8%2026.2%20L4.6%2030.4%20L0.4%2026.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M27.4%2022.0%20L31.6%2026.2%20L27.4%2030.4%20L23.2%2026.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important; mask-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M4.6%2022.0%20L8.8%2026.2%20L4.6%2030.4%20L0.4%2026.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M27.4%2022.0%20L31.6%2026.2%20L27.4%2030.4%20L23.2%2026.2%20Z%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E") !important;
+}
+
+/* hands: his own silhouette, traced from his pixels (his crop 304-347 x 50-96), not redrawn.
+   two layers on one box: cream palms (full silhouette) + gold sleeve cuffs on top.
+   assets: img/skin/ic-hands-xmas*.png */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before,
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  content:'' !important; position:absolute !important; left:50% !important; top:50% !important;
+  width:23px !important; height:23px !important; margin:-11.5px 0 0 -11.5px !important;
+  flex:none !important; border:none !important; border-radius:0 !important; box-shadow:none !important;
+  -webkit-mask-repeat:no-repeat !important; mask-repeat:no-repeat !important;
+  -webkit-mask-position:center !important; mask-position:center !important;
+  -webkit-mask-size:contain !important; mask-size:contain !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before {
+  background-color:#FBF4EE !important;
+  -webkit-mask-image:url(../img/skin/ic-hands-xmas.png?v=7) !important;
+  mask-image:url(../img/skin/ic-hands-xmas.png?v=7) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  background-color:#E9B85F !important;
+  -webkit-mask-image:url(../img/skin/ic-hands-xmas-cuff.png?v=7) !important;
+  mask-image:url(../img/skin/ic-hands-xmas-cuff.png?v=7) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before { background-color:#9C7434 !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after { background-color:#C08E3A !important; }
+html[data-skin="emerald"][data-season="christmas"]:not([data-theme="light"]) #bottomNav .nav-item[data-nav="prayers"].active .nav-ic::before { background-color:#FCCA75 !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #bottomNav .nav-item[data-nav="prayers"].active .nav-ic::before { background-color:#4A2E0C !important; }
+
+/* ---------- Kiro's second pass on the header, card heading, reference, tile labels ----------
+   1+4+6  the whole header block sits higher, and the two header lines get air between them
+   5      the two header lines take the original skin's colours, not the season's cream
+   6      «آية اليوم» bigger and raised inside the parchment
+   2      the reference under the verse is bigger
+   7      the five diamond labels come down a lot */
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-logo { top:8.4% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-logo img { width:29cqw !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-tag {
+  margin-top:2.3cqw !important; line-height:1.18 !important; color:#F1D49A !important;
+  text-shadow:0 1px 6px rgba(0,0,0,.45) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .xm-s-greet { top:21.4% !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .greet-hi {
+  margin-top:1.5cqw !important; line-height:1.18 !important; color:#F2EFDD !important;
+  text-shadow:0 1px 6px rgba(0,0,0,.45) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .greet-date { margin-top:1.3cqw !important; gap:4.2cqw !important; }
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote .em-tab {
+  top:2.0% !important; font-size:8.6cqw !important; line-height:1.12 !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .home-quote .hq-src {
+  bottom:2.4% !important; font-size:5.0cqw !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #xmStage .em-t .nm { font-size:14px !important; }
+/* the two header lines keep the original skin's colours in the light build too */
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .em-tag { color:#7C5A14 !important; text-shadow:0 1px 4px rgba(255,255,255,.55) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #xmStage .greet-hi { color:#1E3A2E !important; text-shadow:0 1px 4px rgba(255,255,255,.55) !important; }
+
+/* slimmer bar: the icons and labels scale down with the pill so nothing touches the edges */
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-ic {
+  width:18px !important; height:18px !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-ic::before {
+  width:18px !important; height:18px !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::before,
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item[data-nav="prayers"] .nav-ic::after {
+  width:17px !important; height:17px !important; margin:-8.5px 0 0 -8.5px !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item { gap:3px !important; }
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-lb { font-size:13.5px !important; line-height:1.22 !important; }
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item.active .nav-ic { height:14px !important; }
+html[data-skin="emerald"][data-season="christmas"] #bottomNav .nav-item.active .nav-lb { font-size:12.5px !important; line-height:1.22 !important; }
+
+/* =====================================================================
+   READING PAGE - night ground with a star field, gold-framed scripture.
+   Pure CSS on the app's own nodes: nothing is moved, cloned or covered.
+   ===================================================================== */
+html[data-skin="emerald"][data-season="christmas"] #scr-read{
+  background:
+    radial-gradient(120% 50% at 50% -14%, rgba(86,128,190,.40), rgba(0,0,0,0) 62%),
+    radial-gradient(85% 42% at 88% 106%, rgba(30,112,132,.32), rgba(0,0,0,0) 68%),
+    linear-gradient(180deg,#0C2140 0%,#0A1C36 44%,#08242F 100%) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .bg-decor > div{ display:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #scr-read .bg-decor{
+  opacity:1 !important;
+  background-image:
+    radial-gradient(1.7px 1.7px at 12% 7%,  rgba(255,255,255,.60), transparent 100%),
+    radial-gradient(1.3px 1.3px at 31% 4%,  rgba(255,255,255,.42), transparent 100%),
+    radial-gradient(1.9px 1.9px at 63% 3%,  rgba(255,255,255,.52), transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 8%,  rgba(255,255,255,.45), transparent 100%),
+    radial-gradient(1.5px 1.5px at 8% 26%,  rgba(255,255,255,.34), transparent 100%),
+    radial-gradient(1.2px 1.2px at 92% 31%, rgba(255,255,255,.38), transparent 100%),
+    radial-gradient(1.6px 1.6px at 5% 52%,  rgba(255,255,255,.30), transparent 100%),
+    radial-gradient(1.2px 1.2px at 95% 58%, rgba(255,255,255,.32), transparent 100%),
+    radial-gradient(1.5px 1.5px at 10% 78%, rgba(255,255,255,.26), transparent 100%),
+    radial-gradient(1.3px 1.3px at 90% 84%, rgba(255,255,255,.30), transparent 100%),
+    radial-gradient(1.7px 1.7px at 48% 96%, rgba(255,255,255,.22), transparent 100%);
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .rtitle{
+  color:var(--gold) !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .rsub{ color:var(--gold2) !important; }
+html[data-skin="emerald"][data-season="christmas"] #scr-read .rback{
+  background:linear-gradient(180deg, rgba(26,52,86,.92), rgba(14,34,60,.92)) !important;
+  border:1px solid rgba(231,203,147,.34) !important;
+  color:var(--gold) !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.30);
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .scripture.card{
+  background:linear-gradient(180deg, rgba(19,44,76,.94) 0%, rgba(12,31,56,.94) 100%) !important;
+  border:1px solid rgba(231,203,147,.34) !important;
+  border-radius:20px !important;
+  box-shadow:0 20px 48px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .scripture.card::before{
+  content:''; display:block; height:2px; margin:-18px -20px 14px;
+  border-radius:20px 20px 0 0;
+  background:linear-gradient(90deg, rgba(231,203,147,0), rgba(231,203,147,.72), rgba(231,203,147,0));
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .scr-head{
+  color:var(--gold) !important;
+  font-size:15.5px !important;
+  letter-spacing:.2px;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read #dayTabs.agp-sel{
+  background:linear-gradient(180deg, rgba(31,62,100,.95), rgba(18,42,72,.95)) !important;
+  border:1.5px solid rgba(231,203,147,.50) !important;
+  border-radius:16px !important;
+  color:var(--text) !important;
+  outline:0 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .rd-sec-title{
+  color:var(--gold) !important;
+  border-bottom:none !important;
+  position:relative; padding-bottom:8px; margin:20px 0 6px;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .rd-sec-title::after{
+  content:''; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:linear-gradient(90deg, rgba(231,203,147,0), rgba(231,203,147,.55), rgba(231,203,147,0));
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .rd-sub-title,
+html[data-skin="emerald"][data-season="christmas"] #scr-read .rd-ref-line,
+html[data-skin="emerald"][data-season="christmas"] #scr-read .rd-part{ color:var(--gold2) !important; }
+html[data-skin="emerald"][data-season="christmas"] #scr-read .vnum{
+  background:rgba(231,203,147,.16) !important;
+  border:1px solid rgba(231,203,147,.40);
+  color:#F4E3B8 !important;
+  border-radius:8px;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .verse{ color:#F3EDDC; }
+html[data-skin="emerald"][data-season="christmas"] #scr-read .rd-intro,
+html[data-skin="emerald"][data-season="christmas"] #scr-read .rd-concl{ color:rgba(243,237,220,.80); }
+
+/* light reading page: pale icy ground, white card with a gold hairline */
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read{
+  background:
+    radial-gradient(120% 50% at 50% -14%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+    radial-gradient(85% 42% at 88% 106%, rgba(206,224,240,.75), rgba(255,255,255,0) 68%),
+    linear-gradient(180deg,#F8FBFE 0%,#EDF3FA 46%,#E4EDF7 100%) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .bg-decor{
+  opacity:.5 !important;
+  background-image:
+    radial-gradient(1.7px 1.7px at 12% 7%,  rgba(150,175,205,.75), transparent 100%),
+    radial-gradient(1.3px 1.3px at 31% 4%,  rgba(150,175,205,.55), transparent 100%),
+    radial-gradient(1.9px 1.9px at 63% 3%,  rgba(150,175,205,.65), transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 8%,  rgba(150,175,205,.55), transparent 100%),
+    radial-gradient(1.5px 1.5px at 8% 26%,  rgba(150,175,205,.45), transparent 100%),
+    radial-gradient(1.2px 1.2px at 92% 31%, rgba(150,175,205,.48), transparent 100%),
+    radial-gradient(1.6px 1.6px at 5% 52%,  rgba(150,175,205,.40), transparent 100%),
+    radial-gradient(1.2px 1.2px at 95% 58%, rgba(150,175,205,.42), transparent 100%),
+    radial-gradient(1.5px 1.5px at 10% 78%, rgba(150,175,205,.36), transparent 100%),
+    radial-gradient(1.3px 1.3px at 90% 84%, rgba(150,175,205,.40), transparent 100%);
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .rtitle{ color:#7E5C24 !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .rback{
+  background:#FFFFFF !important;
+  border:1px solid rgba(156,116,52,.30) !important;
+  color:#9C7434 !important;
+  box-shadow:0 6px 16px rgba(90,110,140,.16);
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .scripture.card{
+  background:#FFFFFF !important;
+  border:1px solid rgba(156,116,52,.26) !important;
+  border-radius:20px !important;
+  box-shadow:0 18px 40px rgba(90,110,140,.16) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .scripture.card::before{
+  content:''; display:block; height:2px; margin:-18px -20px 14px;
+  border-radius:20px 20px 0 0;
+  background:linear-gradient(90deg, rgba(156,116,52,0), rgba(184,140,70,.65), rgba(156,116,52,0));
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read #dayTabs.agp-sel{
+  background:#FFFFFF !important;
+  border:1.5px solid rgba(156,116,52,.42) !important;
+  border-radius:16px !important;
+  color:#22314A !important;
+  outline:0 !important;
+  box-shadow:0 6px 16px rgba(90,110,140,.12);
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .rd-sec-title::after{
+  background:linear-gradient(90deg, rgba(156,116,52,0), rgba(156,116,52,.45), rgba(156,116,52,0));
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .vnum{
+  background:rgba(156,116,52,.12) !important;
+  border:1px solid rgba(156,116,52,.35);
+  color:#7E5C24 !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .verse{ color:#22314A !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .rd-intro,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .rd-concl{ color:rgba(34,49,74,.72) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .rsub,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .rd-sub-title,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .rd-ref-line,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .rd-part{ color:#8A6A2E !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .rd-sec-title,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .scr-head{ color:#7E5C24 !important; }
+
+/* =====================================================================
+   SECONDARY SCREENS - same night ground, star field and gold header as the
+   reading page, so bible / favourites / games / settings stop looking like
+   plain app screens inside a Christmas shell. CSS only, no DOM change.
+   ===================================================================== */
+html[data-skin="emerald"][data-season="christmas"] #scr-bible,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs,
+html[data-skin="emerald"][data-season="christmas"] #scr-game,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings{
+  background:
+    radial-gradient(120% 50% at 50% -14%, rgba(86,128,190,.40), rgba(0,0,0,0) 62%),
+    radial-gradient(85% 42% at 88% 106%, rgba(30,112,132,.32), rgba(0,0,0,0) 68%),
+    linear-gradient(180deg,#0C2140 0%,#0A1C36 44%,#08242F 100%) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .bg-decor > div,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .bg-decor > div,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .bg-decor > div,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .bg-decor > div,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .bg-decor > div{ display:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .bg-decor,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .bg-decor,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .bg-decor,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .bg-decor,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .bg-decor{
+  opacity:1 !important;
+  background-image:
+    radial-gradient(1.7px 1.7px at 12% 7%,  rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(1.3px 1.3px at 31% 4%,  rgba(255,255,255,.40), transparent 100%),
+    radial-gradient(1.9px 1.9px at 63% 3%,  rgba(255,255,255,.48), transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 8%,  rgba(255,255,255,.42), transparent 100%),
+    radial-gradient(1.5px 1.5px at 8% 26%,  rgba(255,255,255,.32), transparent 100%),
+    radial-gradient(1.2px 1.2px at 92% 31%, rgba(255,255,255,.36), transparent 100%),
+    radial-gradient(1.6px 1.6px at 5% 52%,  rgba(255,255,255,.28), transparent 100%),
+    radial-gradient(1.2px 1.2px at 95% 58%, rgba(255,255,255,.30), transparent 100%),
+    radial-gradient(1.5px 1.5px at 10% 78%, rgba(255,255,255,.24), transparent 100%),
+    radial-gradient(1.3px 1.3px at 90% 84%, rgba(255,255,255,.28), transparent 100%),
+    radial-gradient(1.7px 1.7px at 48% 96%, rgba(255,255,255,.20), transparent 100%);
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .rtitle,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .rtitle,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .rtitle,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .rtitle,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .rtitle{ color:var(--gold) !important; text-shadow:0 2px 10px rgba(0,0,0,.45); }
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .rsub,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .rsub,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .rsub,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .rsub,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .rsub{ color:var(--gold2) !important; }
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .rback,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .rback,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .rback,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .rback,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .rback{
+  background:linear-gradient(180deg, rgba(26,52,86,.92), rgba(14,34,60,.92)) !important;
+  border:1px solid rgba(231,203,147,.34) !important;
+  color:var(--gold) !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.30);
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .bk-row,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .bk-row,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .bk-row,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .bk-row,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .bk-row{ border-top:1px solid rgba(231,203,147,.16) !important; padding:11px 2px; }
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .bk-row:first-of-type,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .bk-row:first-of-type,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .bk-row:first-of-type,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .bk-row:first-of-type,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .bk-row:first-of-type{ border-top:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .sr-hit,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .sr-hit,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .sr-hit,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .sr-hit,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .sr-hit{ border-bottom:1px solid rgba(231,203,147,.16) !important; }
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .ch-chip,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .ch-chip,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .ch-chip,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .ch-chip,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .ch-chip{
+  background:linear-gradient(180deg, rgba(31,62,100,.85), rgba(18,42,72,.85)) !important;
+  border:1px solid rgba(231,203,147,.30) !important;
+  color:var(--gold2) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .bk-search,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .bk-search,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .bk-search,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .bk-search,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .bk-search{
+  background:rgba(11,29,52,.72) !important;
+  border:1px solid rgba(231,203,147,.34) !important;
+  color:#F3EDDC !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .bk-search::placeholder,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .bk-search::placeholder,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .bk-search::placeholder,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .bk-search::placeholder,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .bk-search::placeholder{ color:rgba(231,203,147,.58) !important; }
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .bible-src,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .bible-src,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .bible-src,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .bible-src,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .bible-src{ color:rgba(243,237,220,.55) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings{
+  background:
+    radial-gradient(120% 50% at 50% -14%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+    radial-gradient(85% 42% at 88% 106%, rgba(206,224,240,.75), rgba(255,255,255,0) 68%),
+    linear-gradient(180deg,#F8FBFE 0%,#EDF3FA 46%,#E4EDF7 100%) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .bg-decor,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .bg-decor,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .bg-decor,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .bg-decor,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .bg-decor{
+  opacity:.5 !important;
+  background-image:
+    radial-gradient(1.7px 1.7px at 12% 7%,  rgba(150,175,205,.70), transparent 100%),
+    radial-gradient(1.3px 1.3px at 31% 4%,  rgba(150,175,205,.50), transparent 100%),
+    radial-gradient(1.9px 1.9px at 63% 3%,  rgba(150,175,205,.60), transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 8%,  rgba(150,175,205,.50), transparent 100%),
+    radial-gradient(1.5px 1.5px at 8% 26%,  rgba(150,175,205,.42), transparent 100%),
+    radial-gradient(1.2px 1.2px at 92% 31%, rgba(150,175,205,.45), transparent 100%),
+    radial-gradient(1.6px 1.6px at 5% 52%,  rgba(150,175,205,.38), transparent 100%),
+    radial-gradient(1.2px 1.2px at 95% 58%, rgba(150,175,205,.40), transparent 100%),
+    radial-gradient(1.5px 1.5px at 10% 78%, rgba(150,175,205,.34), transparent 100%),
+    radial-gradient(1.3px 1.3px at 90% 84%, rgba(150,175,205,.38), transparent 100%);
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .rtitle,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .rtitle,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .rtitle,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .rtitle,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .rtitle{ color:#7E5C24 !important; text-shadow:none; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .rsub,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .rsub,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .rsub,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .rsub,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .rsub{ color:#8A6A2E !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .rback,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .rback,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .rback,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .rback,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .rback{
+  background:#FFFFFF !important;
+  border:1px solid rgba(156,116,52,.30) !important;
+  color:#9C7434 !important;
+  box-shadow:0 6px 16px rgba(90,110,140,.16);
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .bk-row,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .bk-row,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .bk-row,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .bk-row,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .bk-row{ border-top:1px solid rgba(156,116,52,.18) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .bk-row:first-of-type,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .bk-row:first-of-type,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .bk-row:first-of-type,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .bk-row:first-of-type,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .bk-row:first-of-type{ border-top:none !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .sr-hit,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .sr-hit,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .sr-hit,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .sr-hit,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .sr-hit{ border-bottom:1px solid rgba(156,116,52,.18) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .ch-chip,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .ch-chip,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .ch-chip,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .ch-chip,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .ch-chip{
+  background:#FFFFFF !important;
+  border:1px solid rgba(156,116,52,.30) !important;
+  color:#7E5C24 !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .bk-search,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .bk-search,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .bk-search,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .bk-search,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .bk-search{
+  background:#FFFFFF !important;
+  border:1px solid rgba(156,116,52,.34) !important;
+  color:#22314A !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .bk-search::placeholder,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .bk-search::placeholder,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .bk-search::placeholder,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .bk-search::placeholder,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .bk-search::placeholder{ color:rgba(34,49,74,.45) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .bible-src,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .bible-src,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .bible-src,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .bible-src,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .bible-src{ color:rgba(34,49,74,.50) !important; }
+
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .scripture.card,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .scripture.card,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .scripture.card,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .scripture.card,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .scripture.card{
+  background:linear-gradient(180deg, rgba(19,44,76,.94) 0%, rgba(12,31,56,.94) 100%) !important;
+  border:1px solid rgba(231,203,147,.34) !important;
+  border-radius:20px !important;
+  box-shadow:0 20px 48px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-bible .scripture.card::before,
+html[data-skin="emerald"][data-season="christmas"] #scr-favs .scripture.card::before,
+html[data-skin="emerald"][data-season="christmas"] #scr-game .scripture.card::before,
+html[data-skin="emerald"][data-season="christmas"] #scr-snake .scripture.card::before,
+html[data-skin="emerald"][data-season="christmas"] #scr-settings .scripture.card::before{
+  content:''; display:block; height:2px; margin:-18px -20px 14px;
+  border-radius:20px 20px 0 0;
+  background:linear-gradient(90deg, rgba(231,203,147,0), rgba(231,203,147,.72), rgba(231,203,147,0));
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .scripture.card,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .scripture.card,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .scripture.card,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .scripture.card,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .scripture.card{
+  background:#FFFFFF !important;
+  border:1px solid rgba(156,116,52,.26) !important;
+  border-radius:20px !important;
+  box-shadow:0 18px 40px rgba(90,110,140,.16) !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-bible .scripture.card::before,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-favs .scripture.card::before,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-game .scripture.card::before,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-snake .scripture.card::before,
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-settings .scripture.card::before{
+  content:''; display:block; height:2px; margin:-18px -20px 14px;
+  border-radius:20px 20px 0 0;
+  background:linear-gradient(90deg, rgba(156,116,52,0), rgba(184,140,70,.65), rgba(156,116,52,0));
+}
+
+/* themed scrollbars: the default light one was showing on the dark sheets */
+html[data-skin="emerald"][data-season="christmas"] ::-webkit-scrollbar{ width:6px; height:6px; }
+html[data-skin="emerald"][data-season="christmas"] ::-webkit-scrollbar-track{ background:transparent; }
+html[data-skin="emerald"][data-season="christmas"] ::-webkit-scrollbar-thumb{ background:rgba(231,203,147,.38); border-radius:4px; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] ::-webkit-scrollbar-thumb{ background:rgba(156,116,52,.30); }
+
+/* list rows that the app draws inside the READING screen (games menu, search
+   results, book lists opened from a card) - same hairline language as the rest */
+html[data-skin="emerald"][data-season="christmas"] #scr-read .bk-row{ border-top:1px solid rgba(231,203,147,.16) !important; padding:11px 2px; }
+html[data-skin="emerald"][data-season="christmas"] #scr-read .bk-row:first-of-type{ border-top:none !important; }
+html[data-skin="emerald"][data-season="christmas"] #scr-read .sr-hit{ border-bottom:1px solid rgba(231,203,147,.16) !important; }
+html[data-skin="emerald"][data-season="christmas"] #scr-read .ch-chip{
+  background:linear-gradient(180deg, rgba(31,62,100,.85), rgba(18,42,72,.85)) !important;
+  border:1px solid rgba(231,203,147,.30) !important;
+  color:var(--gold2) !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .bk-search{
+  background:rgba(11,29,52,.72) !important;
+  border:1px solid rgba(231,203,147,.34) !important;
+  color:#F3EDDC !important;
+}
+html[data-skin="emerald"][data-season="christmas"] #scr-read .bk-search::placeholder{ color:rgba(231,203,147,.58) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .bk-row{ border-top:1px solid rgba(156,116,52,.18) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .bk-row:first-of-type{ border-top:none !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .sr-hit{ border-bottom:1px solid rgba(156,116,52,.18) !important; }
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .ch-chip{
+  background:#FFFFFF !important;
+  border:1px solid rgba(156,116,52,.30) !important;
+  color:#7E5C24 !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .bk-search{
+  background:#FFFFFF !important;
+  border:1px solid rgba(156,116,52,.34) !important;
+  color:#22314A !important;
+}
+html[data-skin="emerald"][data-season="christmas"][data-theme="light"] #scr-read .bk-search::placeholder{ color:rgba(34,49,74,.45) !important; }
+
+/* the sheet scroller: no visible scrollbar chrome in either mode (still scrolls) */
+html[data-skin="emerald"][data-season="christmas"] .em-manj-box{ scrollbar-width:none; -ms-overflow-style:none; }
+html[data-skin="emerald"][data-season="christmas"] .em-manj-box::-webkit-scrollbar{ width:0 !important; height:0 !important; display:none !important; }
