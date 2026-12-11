@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ظِلّ</title>
+<script>/* first-paint: apply saved skin + theme before any paint so the old classic look never shows */
+(function(){try{var r=document.documentElement,L=localStorage;r.setAttribute('data-skin','emerald');var _q=location.search,_ov=L.getItem('zill.season'),_d=new Date(),_mo=_d.getMonth(),_dy=_d.getDate(),_on=(_mo===11||(_mo===0&&_dy<=7));if(/[?&]season=classic/.test(_q)||(!/[?&]season=christmas/.test(_q)&&_ov==='classic'))_on=false;if(/[?&]season=christmas/.test(_q)||(!/[?&]season=classic/.test(_q)&&_ov==='christmas'))_on=true;if(_on)r.setAttribute('data-season','christmas');var t=L.getItem('zill.theme');if(t==='light')r.setAttribute('data-theme','light');var em=true;var hh=+L.getItem('zill.hqh');if(hh>60&&hh<400)r.style.setProperty('--hq-h',hh+'px');r.style.background=em?(t==='light'?'#E9EFDC':'#0B2A22'):(t==='light'?'#E9EFDC':'#0B2A22');}catch(e){}})();</script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/skin_emerald.css">
+<link rel="stylesheet" href="css/skin_xmas.css?v=110">
+<link rel="stylesheet" href="css/xmas_splash.css?v=1">
+</head>
+<body>
+<div id="xmSplash"></div>
+
+<!-- ===== HOME ===== -->
+<div class="screen" id="scr-home">
+  <div class="bg-decor">
+    <div style="position:absolute;width:300px;height:300px;border-radius:50%;top:-110px;right:-80px;background:radial-gradient(circle,rgba(227,178,87,.34),rgba(227,178,87,0) 66%);"></div>
+    <div style="position:absolute;width:280px;height:280px;border-radius:50%;bottom:8%;left:-100px;background:radial-gradient(circle,rgba(94,84,216,.42),rgba(94,84,216,0) 66%);"></div>
+    <div style="position:absolute;width:200px;height:200px;border-radius:50%;top:40%;right:-60px;background:radial-gradient(circle,rgba(46,154,196,.30),rgba(46,154,196,0) 68%);"></div>
+  </div>
+
+  <div class="scroll">
+    <div class="hdr">
+      <div class="brand"><img class="brand-logo" id="brandLogo" src="assets/img/logo_zill.png" alt="ظِلّ"><span class="wordmark"><svg class="wm-cross" viewBox="0 0 12 16" aria-hidden="true"><path d="M5 0h2v4.5h4.5v2H7V16H5V6.5H.5v-2H5z" fill="currentColor"/></svg>ظِــــــــلّ</span></div>
+      <span class="hdr-actions">
+        <span class="icon-btn" id="btnTheme" role="button" aria-label="الوضع"><svg viewBox="0 0 24 24"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4a6.6 6.6 0 0 0 9.2 9.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <span class="icon-btn" id="btnRem" role="button" aria-label="التذكيرات والتنبيهات"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15L6 17Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 21a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span class="icon-btn" id="btnBell" role="button" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </span>
+    </div>
+
+    <div id="emLogo" class="em-logo"><img class="lg-d" src="img/skin/logo-dark.png" width="500" height="212" alt="ظل"><img class="lg-l" src="img/skin/logo-light.png" width="500" height="212" alt="ظل"><div class="em-tag">مساحتك الروحية</div></div>
+    <div class="greet">
+      <div class="greet-hi" id="greetHi">ربنا يبارك يومك</div>
+      <div class="greet-date"><span class="coptic-chip" id="copticChip"></span><span class="greg" id="gregDate"></span></div>
+    </div>
+
+    <div class="home-quote card" id="homeQuote" hidden>
+      <div class="hq-tx" id="hqTx"></div>
+      <div class="hq-src" id="hqSrc"></div>
+    </div>
+
+    <div class="em-wrap" id="emWrap"><div class="em-dia" id="emDia"></div><div class="em-more" id="emMore" role="button"><span>المزيد من المحتوى</span><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    <div class="sec-grid" id="secGrid"></div>
+
+    <div class="hero card">
+      <div class="hero-top"><span class="hero-title">قراءات اليوم</span><span class="hero-cat">القطمارس</span></div>
+      <div class="rd-eve" id="readingsEve" hidden></div>
+      <div id="readingsRows"></div>
+      <div class="hero-cta" id="ctaReadings">افتح القراءات كاملة<span class="cta-arrow">←</span></div>
+    </div>
+
+    <div class="advice card" id="adviceCard" hidden>
+      <div class="advice-head"><span class="advice-title">نصيحة اليوم</span><span class="advice-cat" id="adviceCat"></span></div>
+      <div class="advice-tx" id="adviceTx"></div>
+      <div class="advice-vs" id="adviceVs" hidden></div>
+    </div>
+
+    <div class="credits"><span class="cr-cap">صناع البرنامج</span>كيرلس سامح · بافلي مايكل<a class="ch-link" id="chLink" href="https://whatsapp.com/channel/0029Vb7EVoM8PgsFqa3h6B3o" rel="noopener noreferrer">قناتي على واتساب</a></div>
+    <div class="scroll-pad"></div>
+  </div>
+
+  <div class="bottom-nav card" id="bottomNav"></div>
+</div>
+
+<!-- ===== READ ===== -->
+<div class="screen" id="scr-read" hidden>
+  <div class="bg-decor">
+    <div style="position:absolute;width:300px;height:300px;border-radius:50%;top:-110px;right:-80px;background:radial-gradient(circle,rgba(227,178,87,.34),rgba(227,178,87,0) 66%);"></div>
+    <div style="position:absolute;width:280px;height:280px;border-radius:50%;bottom:8%;left:-100px;background:radial-gradient(circle,rgba(94,84,216,.42),rgba(94,84,216,0) 66%);"></div>
+  </div>
+  <div class="rtop">
+    <span class="rback" id="readBack" role="button"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="rtitle" id="readTitle">القراءة<span class="rsub" id="readSub"></span></span>
+    <span class="rback" id="readFav" role="button" aria-label="حفظ"><svg viewBox="0 0 24 24"><path d="M12 20.3C7 16.6 4 13.6 4 10.2 4 7.7 6 5.8 8.4 5.8c1.4 0 2.7.7 3.6 1.8.9-1.1 2.2-1.8 3.6-1.8 2.4 0 4.4 1.9 4.4 4.4 0 3.4-3 6.4-8 10.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="read-scroll">
+    <div class="scripture card">
+      <div class="scr-head" id="readHead"></div>
+      <div id="readBody"></div>
+    </div>
+    <div class="scroll-pad"></div>
+  </div>
+</div>
+
+<!-- ===== BIBLE ===== -->
+<div class="screen" id="scr-bible" hidden>
+  <div class="bg-decor">
+    <div style="position:absolute;width:280px;height:280px;border-radius:50%;bottom:8%;left:-100px;background:radial-gradient(circle,rgba(94,84,216,.42),rgba(94,84,216,0) 66%);"></div>
+  </div>
+  <div class="rtop">
+    <span class="rback" id="bibleBack" role="button"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="rtitle" id="bibleTitle">الكتاب المقدس<span class="rsub" id="bibleSub">اختر السفر</span></span>
+  </div>
+  <div class="read-scroll">
+    <div class="scripture card" id="bibleBody"></div>
+    <div class="scroll-pad"></div>
+  </div>
+</div>
+
+<!-- ===== FAVORITES ===== -->
+<div class="screen" id="scr-favs" hidden>
+  <div class="bg-decor">
+    <div style="position:absolute;width:280px;height:280px;border-radius:50%;bottom:8%;left:-100px;background:radial-gradient(circle,rgba(94,84,216,.42),rgba(94,84,216,0) 66%);"></div>
+  </div>
+  <div class="rtop">
+    <span class="rback" id="favsBack" role="button"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="rtitle">قراءاتي<span class="rsub">المحفوظ عندك</span></span>
+  </div>
+  <div class="read-scroll">
+    <div class="scripture card" id="favsBody"></div>
+    <div class="scroll-pad"></div>
+  </div>
+</div>
+
+<!-- ===== GAME ===== -->
+<div class="screen" id="scr-game" hidden>
+  <div class="bg-decor">
+    <div style="position:absolute;width:280px;height:280px;border-radius:50%;bottom:8%;left:-100px;background:radial-gradient(circle,rgba(94,84,216,.42),rgba(94,84,216,0) 66%);"></div>
+  </div>
+  <div class="rtop">
+    <span class="rback" id="gameBack" role="button"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="rtitle">مين الشخصية؟<span class="rsub" id="gameSub"></span></span>
+  </div>
+  <div class="read-scroll">
+    <div class="scripture card" id="gameBody"></div>
+    <div class="scroll-pad"></div>
+  </div>
+</div>
+
+<div class="screen" id="scr-hymns" hidden>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="hi-cross2" viewBox="0 0 24 24"><path d="M12 4.5v15M7.5 9h9"/><path d="M10.6 4.5h2.8M10.6 19.5h2.8M7.5 7.6v2.8M16.5 7.6v2.8"/></symbol><symbol id="hi-note" viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></symbol><symbol id="hi-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol><symbol id="hi-next" viewBox="0 0 24 24"><path d="M5 5.5l8 6.5-8 6.5z"/><path d="M16 5.5v13"/></symbol><symbol id="hi-prev" viewBox="0 0 24 24"><path d="M19 5.5l-8 6.5 8 6.5z"/><path d="M8 5.5v13"/></symbol><symbol id="hi-rep" viewBox="0 0 24 24"><path d="M4 9a7 7 0 0 1 13.5-2.5M20 15a7 7 0 0 1-13.5 2.5"/><path d="M17.5 3v3.5H14M6.5 21v-3.5H10"/></symbol><symbol id="hi-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol></defs></svg>
+  <div class="hp-top"><span class="hp-back" id="hpBack" role="button" aria-label="رجوع"><svg class="ic"><use href="#hi-back"/></svg></span><div><div class="hp-ttl">الترانيم والمدائح</div><div class="hp-sub" id="hpTopSub">مكتبة التسبحة · قيد التجهيز</div></div></div>
+  <div class="hp-scroll">
+  <div class="hp-stage"><svg class="horn" viewBox="0 0 190 170"><defs><radialGradient id="brass" cx="35%" cy="35%" r="80%"><stop offset="0%" stop-color="#F2CE8A"/><stop offset="45%" stop-color="#C8912F"/><stop offset="100%" stop-color="#6e4d17"/></radialGradient></defs>
+<path d="M72 26 C 128 40, 152 84, 158 128 L 140 138 C 130 96, 104 64, 60 52 Z" fill="url(#brass)" opacity="0.9"/>
+<ellipse cx="48" cy="52" rx="40" ry="48" fill="#0d0a14" transform="rotate(-22 48 52)"/>
+<ellipse cx="48" cy="52" rx="40" ry="48" fill="none" stroke="url(#brass)" stroke-width="7" transform="rotate(-22 48 52)"/>
+<ellipse cx="48" cy="52" rx="28" ry="35" fill="none" stroke="#F2CE8A" stroke-width="1.6" opacity="0.55" transform="rotate(-22 48 52)"/>
+<ellipse cx="48" cy="52" rx="16" ry="21" fill="none" stroke="#F2CE8A" stroke-width="1.2" opacity="0.35" transform="rotate(-22 48 52)"/>
+</svg><div class="hp-discwrap"><div class="hp-disc" id="hpDisc"></div><div class="hp-label"><svg class="ic"><use href="#hi-cross2"/></svg><span>ظِلّ</span></div></div><svg class="arm" id="hpArm" viewBox="0 0 120 150"><defs><linearGradient id="brass2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F2CE8A"/><stop offset="100%" stop-color="#8a6420"/></linearGradient></defs>
+<circle cx="78" cy="12" r="11" fill="url(#brass2)"/>
+<path d="M78 12 L 40 96" stroke="url(#brass2)" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M40 96 l-7 16" stroke="url(#brass2)" stroke-width="8" stroke-linecap="round"/>
+</svg></div>
+  <div class="hp-np"><div class="hp-t" id="hpT">لسه مفيش ألحان</div><div class="hp-a" id="hpA">الترانيم والمدائح هتظهر هنا لما تتضاف</div></div>
+  <div class="hp-prog"><div class="hp-tm"><bdi id="hpCur">٠:٠٠</bdi></div><div class="hp-bar" id="hpBar"><div class="hp-fill" id="hpFill"></div><div class="hp-knob" id="hpKnob"></div></div><div class="hp-tm"><bdi id="hpDur"></bdi></div></div>
+  <div class="hp-ctrl"><div class="hp-cb" id="hpLoop" role="button" aria-label="كرر"><svg class="ic"><use href="#hi-rep"/></svg></div><div class="hp-cb" id="hpNext" role="button" aria-label="التالي"><svg class="ic"><use href="#hi-next"/></svg></div><div class="hp-cb hp-big" id="hpPP" role="button" aria-label="تشغيل"></div><div class="hp-cb" id="hpPrev" role="button" aria-label="السابق"><svg class="ic"><use href="#hi-prev"/></svg></div><div class="hp-cb" id="hpFav" role="button" aria-label="مفضلة" aria-disabled="true"></div></div>
+  <div class="hp-list"><div class="hp-lh"><svg class="ic" style="width:13px;height:13px"><use href="#hi-note"/></svg>قائمة الألحان والمدائح</div><div id="hpList"></div></div>
+  <div id="hpStat" class="hp-stat" role="status"></div>
+  <div class="scroll-pad"></div>
+  </div>
+</div>
+
+<!-- ===== SNAKE ===== -->
+<div class="screen" id="scr-snake" hidden>
+  <div class="bg-decor"></div>
+  <div class="rtop">
+    <span class="rback" id="snakeBack" role="button"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="rtitle">الثعبان والتفاح<span class="rsub" id="snakeScore"></span></span>
+  </div>
+  <div class="read-scroll"><div class="scripture card" style="text-align:center">
+    <canvas id="snakeCv" width="720" height="600" style="width:100%;max-width:100%;border-radius:14px;touch-action:none"></canvas>
+    <p id="snakeOver" class="rd-intro" hidden>انتهت اللعبة، اضغط «من جديد».</p>
+    <div class="snake-pad"><span class="game-btn" data-sd="0,-1">▲</span><div><span class="game-btn" data-sd="1,0">▶</span><span class="game-btn" data-sd="-1,0">◀</span></div><span class="game-btn" data-sd="0,1">▼</span></div>
+    <div class="game-actions"><span class="game-btn ghost" id="snakeAgain" role="button" style="flex:1">من جديد</span></div>
+  </div><div class="scroll-pad"></div></div>
+</div>
+
+<!-- ===== SETTINGS ===== -->
+<div class="screen" id="scr-settings" hidden>
+  <div class="bg-decor"></div>
+  <div class="rtop">
+    <span class="rback" id="setBack" role="button"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="rtitle">الإعدادات<span class="rsub">التذكيرات والمظهر</span></span>
+  </div>
+  <div class="read-scroll"><div class="scripture card" id="setBody"></div><div class="scroll-pad"></div></div>
+</div>
+
+<script src="js/coptic.js"></script>
+<script src="js/packstore.js"></script>
+<script src="js/content.js"></script>
+<script src="js/readings.js"></script>
+<script src="js/bible.js"></script>
+<script src="js/favs.js"></script>
+<script src="js/game.js"></script>
+<script src="js/snake.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/selectui.js"></script>
+<script src="js/sermons.js"></script>
+<script src="js/daily.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/chapfacts.js"></script>
+<script src="js/gen_guide.js"></script>
+<script src="js/games2.js"></script>
+<script src="js/games3.js"></script>
+<script src="js/hymnplayer.js"></script>
+<script src="js/shareimg.js"></script>
+<script src="js/explain.js"></script>
+<script src="js/otc.js"></script>
+<script src="js/updater.js"></script>
+<script src="js/saints_lib.js"></script>
+<script src="js/quotes_pack.js"></script>
+<script src="js/advice_daily.js"></script>
+<script src="js/reflections_pack.js"></script>
+<script src="js/kids_reader.js"></script>
+<script src="js/xp.js"></script>
+<script src="js/xp_ui.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/app.js"></script>
+<script src="js/skin_emerald.js"></script>
+<script src="js/skin_xmas.js?v=46"></script>
+<script src="js/xmas_splash.js?v=1"></script>
+<script src="js/euchologion.js"></script>
+<script src="js/khol.js"></script>
+<script src="js/malaty.js"></script>
+<script src="js/backnav.js"></script>
+<script>/* tell the native start image the first screen has painted */
+(function(){function done(){try{var C=window.Capacitor,B=C&&(C.registerPlugin?C.registerPlugin('ZillBars'):C.Plugins&&C.Plugins.ZillBars);if(B&&B.splashDone)B.splashDone().catch(function(){});}catch(e){}}
+function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(done,150);});});}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
+</body>
+</html>
