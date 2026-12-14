@@ -11,8 +11,8 @@ html[data-skin="emerald"] #scr-home .greet-hi { font-size:22px; color:var(--text
 html[data-skin="emerald"] #scr-home .greet-date { justify-content:center; }
 /* verse card: glass */
 html[data-skin="emerald"] #scr-home .home-quote { background:var(--em-glass); border:1px solid rgba(255,255,255,.55); border-radius:38px; padding:20px 20px 16px; box-shadow:0 12px 30px -14px rgba(0,0,0,.45); color:var(--em-ink); }
-html[data-skin="emerald"] #scr-home .hq-tx { font-family:'Amiri','Noto Naskh Arabic',serif; font-size:clamp(20px,6vw,27px); color:var(--em-ink); }
-html[data-skin="emerald"] #scr-home .hq-src { color:var(--em-ink); opacity:.8; font-family:'Amiri','Noto Naskh Arabic',serif; font-size:15px; }
+html[data-skin="emerald"] #scr-home .hq-tx { font-family:'Amiri','Noto Naskh Arabic','Noto Sans Coptic',serif; font-size:clamp(20px,6vw,27px); color:var(--em-ink); }
+html[data-skin="emerald"] #scr-home .hq-src { color:var(--em-ink); opacity:.8; font-family:'Amiri','Noto Naskh Arabic','Noto Sans Coptic',serif; font-size:15px; }
 /* featured diamonds */
 .em-wrap { display:none; }
 html[data-skin="emerald"] #scr-home .em-wrap { display:block; }
@@ -467,9 +467,9 @@ html[data-skin="emerald"] #scr-home #homeQuote[hidden] { min-height:var(--hq-h,1
 #readBody .kz-spk { color:#F2836B; font-family:'Noto Sans Arabic',sans-serif; font-weight:800; font-size:16.5px; margin:16px 0 6px; }
 #readBody .kz-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:11px; }
 #readBody .kz-row.kz-solo { grid-template-columns:1fr; }
-#readBody .kz-cop { direction:ltr; text-align:left; font-size:17px; line-height:2.05; overflow-wrap:anywhere; }
-#readBody .kz-ar { font-family:'Noto Naskh Arabic',serif; font-size:18px; line-height:2; text-align:right; }
-#readBody .kz-rub { font-family:'Noto Naskh Arabic',serif; font-size:17.5px; line-height:1.95; opacity:1; text-align:center; margin:11px 0; }
+#readBody .kz-cop { direction:ltr; text-align:left; font-size:17px; line-height:2.05; overflow-wrap:anywhere; font-family:'Noto Sans Coptic','Noto Naskh Arabic','Noto Sans Coptic',serif; }
+#readBody .kz-ar { font-family:'Noto Naskh Arabic','Noto Sans Coptic',serif; font-size:18px; line-height:2; text-align:right; }
+#readBody .kz-rub { font-family:'Noto Naskh Arabic','Noto Sans Coptic',serif; font-size:17.5px; line-height:1.95; opacity:1; text-align:center; margin:11px 0; }
 #readBody .kz-sub { text-align:center; margin:16px 0 10px; }
 #readBody .kz-sub-cop { text-align:center; font-size:17.5px; margin-bottom:3px; }
 #readBody .kz-sub-ar { color:var(--gold); font-family:'Noto Sans Arabic',sans-serif; font-weight:800; font-size:16.5px; }
@@ -485,7 +485,7 @@ html[data-skin="emerald"] #scr-home #homeQuote[hidden] { min-height:var(--hq-h,1
 #readBody .kz-row { display:flex; gap:10px; align-items:flex-start; }
 #readBody .kz-row .kz-c { flex:1; min-width:0; }
 #readBody .kz-row.kz-n1 { display:block; }
-#readBody .kz-tr { font-family:'Noto Naskh Arabic',serif; font-size:16.5px; line-height:1.95; text-align:right; color:var(--gold2); }
+#readBody .kz-tr { font-family:'Noto Naskh Arabic','Noto Sans Coptic',serif; font-size:16.5px; line-height:1.95; text-align:right; color:var(--gold2); }
 #readBody .kz-en { font-size:15.5px; line-height:1.8; text-align:left; direction:ltr; opacity:.95; }
 #readBody .kz-row.kz-n3 .kz-ar, #readBody .kz-row.kz-n4 .kz-ar { font-size:16.5px; line-height:1.9; }
 #readBody .kz-row.kz-n3 .kz-cop, #readBody .kz-row.kz-n4 .kz-cop { font-size:15.5px; line-height:1.9; }
