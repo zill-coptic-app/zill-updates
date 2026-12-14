@@ -14,7 +14,7 @@ async function load(force){
     const sh=m.shell;
     if(sh&&sh.files_url){
       const l=await (await fetch(ROOT+sh.files_url,{cache:'no-store'})).json();
-      for(const e of l.files){ if(e.url!==e.file_name) overlay[e.file_name]=e.url; }
+      for(const e of l.files){ if(e.url) overlay[e.file_name]=e.url; }   // 2026-12-14: overlay every listed file, not only renamed ones, so the demo serves the current shell (the base bundle predates the Khulagi menu)
     }
   }catch(e){}
   state={base,overlay};stateAt=Date.now();return state;
