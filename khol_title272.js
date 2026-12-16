@@ -211,6 +211,7 @@
       if (titleEl && titleEl.firstChild) titleEl.firstChild.textContent = x.t;
       if (window.zClearVerseSheet) window.zClearVerseSheet();
       body.innerHTML = x.parts.map(partHtml).join('');
+      const tg = rb.querySelector('.kz-tog'); if (tg) tg.style.display = (gi === 7 && cur === 0) ? 'none' : '';
       body.querySelectorAll('[data-kzv]').forEach(el => el.onclick = ev => {
         ev.stopPropagation();
         if (window.getSelection && String(window.getSelection()).length > 0) return;
