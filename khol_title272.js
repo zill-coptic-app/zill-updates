@@ -49,6 +49,8 @@
 
   /* صلوات تَبريك opens on the book's own title page (folio ٩١٧), and its أبانا rubric keeps the
      Coptic incipit printed with it. The big pack is not touched: the title screen ships on its own. */
+  /* folio ٩١٧, the book's own title page for صلوات تَبريك */
+  const TAB_HEAD = {"t": "صلوات تبريك أو بركة", "parts": [{"a": "وهي"}, {"a": "صلاة على خبز البركة، ثم خمس صلوات على المائدة فإحداها قبل الأكل وأربع بعده، ثم صلاة على الزيت، وصلاة على الماء وصلاة على المسافر."}]};
   let TAB_SECS = null;
   const ABANA_COP = ' \u2ca0\u2c89\u2c93\u2c93\u2c93\u2ca7 \u2c89\u2ca7\u2c93\u2c89\u2c93 \u2c9b\u2c93\u2ca8\u2c8f\u2c9f\u2c93';
   async function loadTab() {
@@ -56,8 +58,7 @@
     await load();
     const g = P && P.groups && P.groups[7];
     if (!g || !g.secs) return null;
-    let head = null;
-    try { const r = await fetch('content/packs/tabreek-title.json', { cache: 'no-store' }); if (r.ok) head = await r.json(); } catch (e) { head = null; }
+    const head = TAB_HEAD;
     const secs = g.secs.map(function (sec) {
       if (sec.t !== 'صلاة لأجل المسافر' || !sec.parts) return sec;
       const parts = sec.parts.map(function (p) {
