@@ -1,0 +1,8 @@
+{
+  "bundle": "zill-content",
+  "version": 1,
+  "generated": "2026-11-26",
+  "packs": [
+    { "id": "core-ar", "version": 1, "url": "packs/core-ar.json", "sha256": "" }
+  ]
+}
