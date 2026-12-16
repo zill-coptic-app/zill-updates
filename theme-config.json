@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "themes": [
+  {
+   "id": "dark",
+   "name": "داكن",
+   "vars": {
+    "--bg1": "#0B2A22", "--bg2": "#0F3B2F", "--bg3": "#17503F",
+    "--text": "#F3EDDF", "--gold": "#E3B257", "--gold2": "#E9C074", "--on-gold": "#241A08",
+    "--card-bg": "rgba(255,255,255,.075)", "--card-border": "rgba(255,255,255,.15)",
+    "--dash": "rgba(255,255,255,.16)", "--muted": "rgba(243,237,223,.65)"
+   }
+  },
+  {
+   "id": "light",
+   "name": "فاتح",
+   "base": "light",
+   "vars": {
+    "--bg1": "#F4F3E4", "--bg2": "#E9EFDC", "--bg3": "#DDE8CF",
+    "--text": "#2C2519", "--gold": "#A87B24", "--gold2": "#8F6A20", "--on-gold": "#F8F1DE",
+    "--card-bg": "rgba(255,255,255,.62)", "--card-border": "rgba(255,255,255,.85)",
+    "--dash": "rgba(120,95,50,.22)", "--muted": "rgba(44,37,25,.65)"
+   }
+  }
+ ]
+}
