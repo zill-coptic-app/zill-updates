@@ -1,1 +1,23 @@
-{"format":1,"manifest_version":286,"packs":[{"id":"ui-labels","version":1,"url":"ui-labels.json","sha256":"b435c1d98686b6e4aff26c990c2efcdd0f707d1705caef7e6f6b18e1a7ba32c3","type":"json"}],"shell":{"version":246,"files_url":"look286-list.json","files_sha256":"f0c577a21dc81d14285da36b575bac08837bba1dc686b2ab57a67c31b25f7bd1","files_count":553,"min_shell":"0.9.21","signature_b64":"tre/0EbthaC+zy99oIn6Rtvd3MziI4dT6dDCoJzUbh1HYjOJ3PGJTMkK9hYPWDAOHhQpCe+bg/9RFngdGqzPBA=="},"signed_bytes_sha256":"0f77aca3a8301bbae000f913589638e7a766030ae0c70d4cd55f2ad1f8721857","signature_b64":"1QfaB0R/zbl8jz8jOYeTeboOLoj9h9HxP/B6KBZUbvSdKsTDjzAf8UadBJOZXrNG3yOxOmF9ZDPRl0mZoYhZBQ=="}
+{
+  "format": 1,
+  "manifest_version": 287,
+  "packs": [
+    {
+      "id": "ui-labels",
+      "version": 1,
+      "url": "ui-labels.json",
+      "sha256": "b435c1d98686b6e4aff26c990c2efcdd0f707d1705caef7e6f6b18e1a7ba32c3",
+      "type": "json"
+    }
+  ],
+  "shell": {
+    "version": 247,
+    "files_url": "look287-list.json",
+    "files_sha256": "f6c0d993c6d346a6bff5f2ac7e10816d7edbbcabeb211d4056b3f627fc17fac0",
+    "files_count": 555,
+    "min_shell": "0.9.21",
+    "signature_b64": "8vbmw+vnlvBCdq7TvxII81RST6/fLNDo8ok24tKb753fyhgGXfQZuOU3kjmILjG85dAdbwK01c6+OCQtZD+ABQ=="
+  },
+  "signed_bytes_sha256": "9b02646a35008d57f19ae2db57498cc70804640a0c788422c98adb423083dd33",
+  "signature_b64": "KdWfB0/YQ/xeHUTpDanEv7sdWcLWlJaznMm0VNVySp3Q41C5dlKmE6bR+s9RWbHdjDSkfQlC27MalO3vYGbpBg=="
+}
