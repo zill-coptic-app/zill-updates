@@ -53,6 +53,15 @@
       try { var kd = await fetch('content/packs/kiahk-days.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }); window.__kiahkDays = (kd && kd.days) || []; } catch (e) { window.__kiahkDays = []; }
     }
     secs = secs.concat(window.__kiahkDays);
+    if (typeof s === 'number' && secs[s] && secs[s].parts && !secs[s].occasions) {
+      var acc = [];
+      for (var pi = 0; pi < secs[s].parts.length; pi++) {
+        var part = await loadPack(secs[s].parts[pi]);
+        if (!part || !part.occasions) { if (window.zxShowPage) zxShowPage(secs[s].title, '', '', '<p class="rd-intro">المحتوى غير متاح الآن.</p>', 'psmsec'); return; }
+        acc = acc.concat(part.occasions);
+      }
+      secs[s].occasions = acc;
+    }
     if (typeof s === 'number' && secs[s] && secs[s].pack && !secs[s].occasions) {
       var pk = await loadPack(secs[s].pack);
       if (!pk) { if (window.zxShowPage) zxShowPage(secs[s].title, '', '', '<p class="rd-intro">المحتوى غير متاح الآن.</p>', 'psmsec'); return; }
