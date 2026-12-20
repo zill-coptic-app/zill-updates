@@ -1,0 +1,26 @@
+name: promote
+# Publish the staged set. Triggered by the owner from the phone (ZillPromote plugin) or by hand.
+# The gate itself lives in .github/scripts/promote-verify.mjs: both signatures, the list at its signed
+# hash, and every file answering 200 with the hash the list names. Only then does manifest.json move.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: promote
+jobs:
+  promote:
+    if: github.repository == 'zill-coptic-app/zill-updates' && github.actor == 'zill-coptic-app'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the staged set and move the manifest
+        run: node .github/scripts/promote-verify.mjs
+      - name: Commit the new manifest and the publish time
+        run: |
+          git config user.name "zill-promote"
+          git config user.email "zill-promote@users.noreply.github.com"
+          git add manifest.json published.json
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          MV=$(node -e "console.log(require('./manifest.json').manifest_version)")
+          git commit -m "promote: manifest $MV"
+          git push
