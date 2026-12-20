@@ -1,8 +1,10 @@
 # FCM send for Zill, topic zill-test. Dual trigger:
 #  - workflow_dispatch: manual tests (optional title/body, optional days to also publish broadcast.json)
 #  - workflow_call: called by broadcast.yml so every owner broadcast also goes out as an FCM push
-#    (the WIF provider condition trusts this workflow's ref; see broadcast.yml send job).
-# Never touches the release/update channel.
+# The message is DATA-ONLY on purpose: the app draws it itself (C4 banner, cross icon, knock on
+# channel zill_msg4) through ZillFcm -> ZillNotify. A notification payload here would be drawn by
+# the system in the flat default look, which is exactly what we do not want.
+# Auth: a service-account key held in the FCM_SA_JSON secret. No workload identity, no OAuth dance.
 name: push-test
 on:
   workflow_dispatch:
@@ -45,7 +47,6 @@ on:
         default: "https://zill-coptic-app.github.io/zill-updates/push/1-zill_push_banner_C4.jpg"
 permissions:
   contents: write
-  id-token: write
 jobs:
   sign:
     if: github.repository == 'zill-coptic-app/zill-updates' && inputs.days != ''
@@ -85,13 +86,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - id: auth
-        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2.1.13
+        uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: projects/535116238049/locations/global/workloadIdentityPools/zill-github/providers/zill-github-actions
-          service_account: zill-fcm-sender@zill-push.iam.gserviceaccount.com
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/firebase.messaging
-      - name: Send push to topic zill-test
+          credentials_json: ${{ secrets.FCM_SA_JSON }}
+      - name: Send data push to topic zill-test
         env:
           TOKEN: ${{ steps.auth.outputs.access_token }}
           IN_TITLE: ${{ inputs.title }}
@@ -101,11 +99,8 @@ jobs:
           node -e '
           const o = { message: {
             topic: "zill-test",
-            notification: { title: process.env.IN_TITLE, body: process.env.IN_BODY },
-            android: { priority: "HIGH", ttl: "86400s",
-              notification: { channel_id: "zill_msg2",
-                image: process.env.IN_IMAGE,
-                color: "#E9C074" } } } };
+            data: { title: process.env.IN_TITLE, body: process.env.IN_BODY, image: process.env.IN_IMAGE || "" },
+            android: { priority: "HIGH", ttl: "86400s" } } };
           require("fs").writeFileSync("body.json", JSON.stringify(o));
           '
           code=$(curl -s -o resp.json -w '%{http_code}' -X POST \
@@ -113,4 +108,5 @@ jobs:
             --data-binary @body.json \
             https://fcm.googleapis.com/v1/projects/zill-push/messages:send)
           echo "FCM HTTP status: $code"
-          [ "$code" = "200" ] || { cat resp.json; exit 1; }
+          cat resp.json
+          [ "$code" = "200" ] || exit 1
