@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "manifest_version": 320,
+  "manifest_version": 321,
   "packs": [
     {
       "id": "ui-labels",
@@ -11,13 +11,13 @@
     }
   ],
   "shell": {
-    "version": 262,
-    "files_url": "look320-list.json",
-    "files_sha256": "060462bcbfb23519f79c0a86eb0b1d8740776648a88f9a25fda488aeb5ec6378",
+    "version": 263,
+    "files_url": "look321-list.json",
+    "files_sha256": "25860d52667b6f8498d10e17dc609012bc37f4301a32c32f22b65b8c07f635b5",
     "files_count": 622,
     "min_shell": "0.9.21",
-    "signature_b64": "Zn5NoYNrAGfCMctx4QC5FDiabcnDcTq1J3FH6YD17UJ0sVYv4C4Co9RN3xn8fd6zavwMDWWkrBkQQn/miQAEAw=="
+    "signature_b64": "rLhNxSchEbVt5GvHyjSqly18Pk2SvjBSKE689gx7IyhUaH0xD2PmxdmDlpGyhSCvITLncKzxVCqfL+DxtCFHAw=="
   },
-  "signed_bytes_sha256": "c4386a43a4c3702c3d77ccf5872b7df51510c71ba567edfec87c037504b16caa",
-  "signature_b64": "dtcrfz0zecsiGFo+DH5mM0v5eQPLTnbpTxVb1dE7x5evLvasW2cxapm1T99sxFsjcsEVCv+5rcMxVxr0V8VkCQ=="
+  "signed_bytes_sha256": "1dfb6cbed96d8b6b0c15dad7321405ff440682b7b6787c3fbc5c4c1b53be44f9",
+  "signature_b64": "0tE6zQYdYX7l2gIfbWxat+o6Py56wSAaE2X+IYRBiNNonpYXN30hsI01wxnIEHKA4dUpyQG+dTmzbX9f6AA1Ag=="
 }
