@@ -4,7 +4,7 @@
 
 1. **Review band 1** — harm and notes (sets 333/334). Done.
 2. **Review band 2** — the Bible. **On hold, waiting on the owner's word.** The reference carries Daniel 3 with 97 vocalised verses in the Greek division; the app's pack has 30 unvocalised verses in the Hebrew division. Zero of verses 1–30 match word for word, so the chapter has to be **replaced** with the reference's text, not appended. The same applies to the missing chapters: Daniel 13–14, Esther 11–16, Psalms 151–153, and the Deuterocanon.
-3. **Review band 3** — the readings references.
+3. **Review band 3** — the readings references. **Audited 2026-12-22, no defect found.** All 366 days of the daily Katamars were compared slot by slot against the reference's own day files (3,294 slots): every citation and every word of text is identical. The earlier suspicion of wrong psalm references came from comparing the citations against the Bible chapter files, whose versification differs from the citations the Katamars uses; against the reference's own day files they match exactly.
 4. **Review band 4** — the Agpeya structure.
 5. **Review band 5** — the Khulagi / المنجلية lists.
 6. **Review band 6** — the medium and simple rites.
