@@ -1,6 +1,6 @@
 # بناء ظل ادمن ومستخدم — handoff
 
-_Generated 2026-12-22 18:42 UTC from the live site and the GitHub releases. Do not edit by hand: run `node pub/handoff/gen.mjs` (or the release step) and it rewrites these files._
+_Generated 2026-12-22 19:02 UTC from the live site and the GitHub releases. Do not edit by hand: run `node pub/handoff/gen.mjs` (or the release step) and it rewrites these files._
 
 ## What this is
 
@@ -30,6 +30,17 @@ The documents here are public and contain no secrets. The working material and t
 | `zill-handoff-content.7z` | the rolling release `handoff`: [releases/tag/handoff](https://github.com/zill-coptic-app/zill-updates/releases/tag/handoff) | the large content payload: `content/`, `audio/`, `img/` — the data the app serves, not code |
 
 Both are refreshed on every change to the app, in the same step as the change.
+
+## Removed / retired
+
+This handoff is a mirror of the app as it stands, not a log. Anything withdrawn is listed here, with when and why, instead of being left described as live.
+
+- **The retirement guard in js/app.js (zillSetForVcGuard)** — reset a device to its built-in files whenever the installed APK's versionCode was greater than ZILL_SET_FOR_VC. Removed 2026-12-22 (set 353) because it silently disabled every set on a newer APK, which is why content stopped reaching the owner's phone. Now: replaced by zillSetMinApkGuard, which only records the versionCode and never resets or retires anything.
+- **The test card on the home screen** — a visible test tile. Removed 2026-12-22 (set 351) because it was a test artefact and did not belong on the owner's screen. Now: gone from js/app.js.
+- **The hardcoded GitHub token inside the app** — a personal access token compiled into ZillKey, read by the owner-send plugin. Removed 2026-12-21 (build 0.9.64) because a baked credential is a leak, and it never worked: the approval was written and read by nobody. Now: one reader (ZillKey) over the encrypted prefs, with named failures; no credential is compiled into any dex.
+- **The publish button as the delivery route** — the admin panel's نشر التحديث path for pushing a set. Removed 2026-12-22 (policy, not code) because the owner decided publishing happens from our side. Now: sets are signed and uploaded from the working environment; the button still exists and reports its state, but it is not the route.
+- **The old verifier gate (a hard stop before the native verifier)** — updaterCheck() returning crypto-ed25519-unsupported before edVerify() could use the app's own verifier. Removed 2026-12-22 (set 356) because it made a device with an old WebView unable to take any set, including the set that carried the fix. Now: the gate passes when either crypto.subtle or the native verifier is available.
+- **Build 0.9.64 as the current admin build** — the admin APK distributed before this handoff. Removed 2026-12-22 (build 0.9.68) because superseded. Now: 0.9.68 / 5543 is current; 0.9.64 is history and its release stays for reference only.
 
 ## Files in this handoff
 
