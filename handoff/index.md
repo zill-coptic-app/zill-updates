@@ -1,6 +1,6 @@
 # بناء ظل ادمن ومستخدم — handoff
 
-_Generated 2026-12-23 04:57 UTC from the live site and the GitHub releases. Do not edit by hand: run `node pub/handoff/gen.mjs` (or the release step) and it rewrites these files._
+_Generated 2026-12-23 08:27 UTC from the live site and the GitHub releases. Do not edit by hand: run `node pub/handoff/gen.mjs` (or the release step) and it rewrites these files._
 
 ## What this is
 
@@ -15,7 +15,7 @@ _Generated 2026-12-23 04:57 UTC from the live site and the GitHub releases. Do n
 
 Live numbers right now:
 
-- admin stage: **manifest 361**, shell **294**, list `look361-list.json` (623 files, sha256 `d7699b8c150546f9a79af778b5be2d2086e8419dae2604f952e76caac27bcbee`)
+- admin stage: **manifest 362**, shell **295**, list `look362-list.json` (623 files, sha256 `66d8f5af8901c1e7da8b647d8a35e8948f50524bbbf73e1fa27bdf39ba301718`)
 - users: **manifest 343**, shell 277; `published.json` at 340
 - content footprint: 190.8 MiB across 623 files
 - `js/updater.js`: 71,165 bytes, `509ebf986b8192c2d40f7eea8b1a083b8e1cdd3923a257e4223782d5da9b0dfe`; `js/app.js`: 170,907 bytes, `456472ddf6c8fa0be000ea5b96ecb38672e258737d2cf268834884ea611acbb6`
