@@ -1,6 +1,6 @@
 # بناء ظل ادمن ومستخدم — handoff
 
-_Generated 2026-12-23 08:51 UTC from the live site and the GitHub releases. Do not edit by hand: run `node pub/handoff/gen.mjs` (or the release step) and it rewrites these files._
+_Generated 2026-12-23 09:06 UTC from the live site and the GitHub releases. Do not edit by hand: run `node pub/handoff/gen.mjs` (or the release step) and it rewrites these files._
 
 ## What this is
 
@@ -15,7 +15,7 @@ _Generated 2026-12-23 08:51 UTC from the live site and the GitHub releases. Do n
 
 Live numbers right now:
 
-- admin stage: **manifest 363**, shell **296**, list `look363-list.json` (623 files, sha256 `995cc0193eabf41889eea5bfe58a1fa6de515195d97612a6b33832af8b7354c2`)
+- admin stage: **manifest 364**, shell **297**, list `look364-list.json` (623 files, sha256 `e5e5e324e1b6db6ee88c2db1a84818e066fc1af33a9db2f17b10c22809aa1020`)
 - users: **manifest 343**, shell 277; `published.json` at 340
 - content footprint: 190.8 MiB across 623 files
 - `js/updater.js`: 71,165 bytes, `509ebf986b8192c2d40f7eea8b1a083b8e1cdd3923a257e4223782d5da9b0dfe`; `js/app.js`: 170,907 bytes, `456472ddf6c8fa0be000ea5b96ecb38672e258737d2cf268834884ea611acbb6`
@@ -35,6 +35,7 @@ Both are refreshed on every change to the app, in the same step as the change.
 
 This handoff is a mirror of the app as it stands, not a log. Anything withdrawn is listed here, with when and why, instead of being left described as live.
 
+- **صلوات القِسَم as an entry inside الخولاجى المقدس** — a second copy of the part in the Khulagi menu (pack group 6, 17 sections), next to its own المنجلية row. Removed 2026-12-23 (set 364) because the reference carries صلوات القسم as its own المنجلية entry and does not list it inside الخولاجى المقدس; and the row's text is the fuller rendering (qism.json, 8,454 words against the group's 2,508). Now: the المنجلية row صلوات القسم is the single reachable copy, opening the numbered flat text the reference shows; the group's text stays in the pack, only out of the Khulagi menu.
 - **The retirement guard in js/app.js (zillSetForVcGuard)** — reset a device to its built-in files whenever the installed APK's versionCode was greater than ZILL_SET_FOR_VC. Removed 2026-12-22 (set 353) because it silently disabled every set on a newer APK, which is why content stopped reaching the owner's phone. Now: replaced by zillSetMinApkGuard, which only records the versionCode and never resets or retires anything.
 - **The test card on the home screen** — a visible test tile. Removed 2026-12-22 (set 351) because it was a test artefact and did not belong on the owner's screen. Now: gone from js/app.js.
 - **The hardcoded GitHub token inside the app** — a personal access token compiled into ZillKey, read by the owner-send plugin. Removed 2026-12-21 (build 0.9.64) because a baked credential is a leak, and it never worked: the approval was written and read by nobody. Now: one reader (ZillKey) over the encrypted prefs, with named failures; no credential is compiled into any dex.
