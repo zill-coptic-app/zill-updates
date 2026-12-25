@@ -1995,6 +1995,7 @@
         try { sessionStorage.setItem('zill.adm.auth', '1'); } catch (e) {}
         ov.remove(); admPaint(); if (typeof zAdminLog === 'function') zAdminLog('دخول الأدمن');
         adminHomeMount();
+        try { if (window.__zillMsgsPending && typeof window.zillOpenMessages === 'function') setTimeout(window.zillOpenMessages, 300); } catch (e) {}
       } else {
         tries++; inp.value = ''; msg.textContent = tries >= 3 ? 'الباسورد غلط (' + toArabicDigits(String(tries)) + ' محاولات).' : 'الباسورد غلط.';
         inp.focus();
@@ -2238,21 +2239,57 @@ var ZILL_SET_FOR_VC = 5536;   /* the APK versionCode this set was built with (in
 })();
 
 
-/* the notification for a new suggestion opens «الرسائل»: the service puts an extra on the launch
-   intent, the plugin answers it once, and this asks for it right after start. */
+/* The notification for a new suggestion opens «الرسائل». The native side hands the request over
+   once and clears it; if the admin password gate is up, the request is held here and replayed after
+   the unlock, so the tap still lands on «الرسائل» once he types his password.
+   Harmless in the user app: no plugin method, no gate, no effect. */
 (function zillOpenFromNotification() {
   try {
     var C = window.Capacitor;
     var P = C && (C.registerPlugin ? C.registerPlugin('ZillPush') : (C.Plugins && C.Plugins.ZillPush));
     if (!P || typeof P.openMessages !== 'function') return;
+    function locked() { try { return !!document.getElementById('admLock'); } catch (e) { return false; } }
+    window.zillOpenMessages = function () {
+      var tries = 0;
+      function go() {
+        if (locked()) return;                       // the gate is up: the unlock replays this
+        if (window.zillMessages && typeof window.zillMessages.open === 'function') {
+          window.zillMessages.open();
+          window.__zillMsgsPending = false;
+          return;
+        }
+        if (++tries < 40) setTimeout(go, 250);
+      }
+      go(); setTimeout(go, 700); setTimeout(go, 1600);
+    };
     Promise.resolve(P.openMessages()).then(function (r) {
       if (!r || !r.open) return;
-      var tries = 0;
-      (function go() {
-        if (window.zillMessages && typeof window.zillMessages.open === 'function') { window.zillMessages.open(); return; }
-        if (++tries < 40) setTimeout(go, 250);
-      })();
+      window.__zillMsgsPending = true;
+      window.zillOpenMessages();
     }).catch(function () {});
+  } catch (e) {}
+})();
+
+
+/* Warm tap: the activity is reused, so the startup check above has already run by the time the
+   notification is tapped. Re-check when the app comes back to the foreground; the native side
+   reads and clears the flag the service left behind, so this fires once per tap. */
+(function zillOpenOnResume() {
+  try {
+    var C = window.Capacitor;
+    var P = C && (C.registerPlugin ? C.registerPlugin('ZillPush') : (C.Plugins && C.Plugins.ZillPush));
+    if (!P || typeof P.openMessages !== 'function') return;
+    function check() {
+      if (document.hidden) return;
+      Promise.resolve(P.openMessages()).then(function (r) {
+        if (!r || !r.open) return;
+        window.__zillMsgsPending = true;
+        if (typeof window.zillOpenMessages === 'function') window.zillOpenMessages();
+      }).catch(function () {});
+    }
+    document.addEventListener('visibilitychange', check);
+    try { var A = C.Plugins && C.Plugins.App; if (A && typeof A.addListener === 'function') A.addListener('resume', check); } catch (e) {}
+    // no timer: a notification arriving while he is in the app must not yank him off the screen
   } catch (e) {}
 })();
 
