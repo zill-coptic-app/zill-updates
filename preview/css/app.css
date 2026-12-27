@@ -274,10 +274,15 @@ html[data-glass="0"][data-theme="light"] #bottomNav { background:#f6f1e4; }
   border:1.5px solid var(--gold); vertical-align:-4px; margin-right:6px; position:relative; cursor:pointer; }
 .set-cb.on { background:var(--gold); }
 .set-cb.on::after { content:'✓'; color:#1b1b1b; font-weight:700; font-size:14px; }
-.set-timewrap { display:inline-flex; align-items:center; gap:4px; direction:ltr; }
+.set-timewrap { display:inline-flex; align-items:center; gap:6px; direction:ltr; }
 .set-sel { appearance:none; -webkit-appearance:none; background:transparent; color:var(--gold2); border:1px solid var(--gold);
-  border-radius:8px; padding:3px 6px; font-family:"Noto Sans Arabic",sans-serif; font-size:13px; accent-color:var(--gold); }
-.set-colon { color:var(--gold2); font-weight:700; }
+  border-radius:8px; padding:4px 6px; font-family:"Noto Sans Arabic",sans-serif; font-size:14px; accent-color:var(--gold);
+  text-align:center; text-align-last:center; }
+.set-sel-h, .set-sel-m { width:52px; }
+.set-colon { border:none; background:none; padding:0; color:var(--gold2); font-weight:700; font-size:15px; line-height:1; }
+.set-ampm { min-width:34px; text-align:center; padding:4px 6px; border:1px solid var(--gold); border-radius:8px;
+  color:var(--gold2); font-family:"Noto Sans Arabic",sans-serif; font-size:14px; cursor:pointer; }
+@media (max-width:520px){ .set-sel-h, .set-sel-m { width:46px; } .set-ampm { min-width:30px; } }
 input[type="checkbox"] { accent-color: var(--gold); }
 .rd-eve{font-size:12.5px;color:var(--gold,#e6b450);margin:0 0 8px;font-weight:600}
 

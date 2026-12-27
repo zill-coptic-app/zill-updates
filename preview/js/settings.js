@@ -120,9 +120,9 @@ function settingsHTML(mode) {
     for (var j = 0; j < 60; j += 5) mOpts += '<option value="' + j + '"' + (j === mm ? ' selected' : '') + '>' + toArabicDigits(('0' + j).slice(-2)) + '</option>';
     h += '<div class="set-row"><label><span class="set-cb' + (t.on ? ' on' : '') + '" role="checkbox" aria-checked="' + (t.on ? 'true' : 'false') + '" tabindex="0" data-rem-on="' + r.id + '"></span> ' + r.name + '</label>' +
       (r.fixed ? '<span class="set-fixed">كل يوم ' + toArabicDigits(String(+r.fixed.split(':')[0] % 12 || 12)) + ':' + toArabicDigits(r.fixed.split(':')[1]) + ' م</span>'
-        : '<span class="set-timewrap" data-rem-timebox="' + r.id + '"><select class="set-sel" data-rem-h="' + r.id + '">' + hOpts + '</select>' +
-          '<span class="set-colon">:</span><select class="set-sel" data-rem-m="' + r.id + '">' + mOpts + '</select>' +
-          '<select class="set-sel" data-rem-p="' + r.id + '"><option value="am"' + (ampm === 'ص' ? ' selected' : '') + '>ص</option><option value="pm"' + (ampm === 'م' ? ' selected' : '') + '>م</option></select></span>') + '</div>'; });
+        : '<span class="set-timewrap" data-rem-timebox="' + r.id + '"><select class="set-sel set-sel-h" data-rem-h="' + r.id + '">' + hOpts + '</select>' +
+          '<span class="set-colon">:</span><select class="set-sel set-sel-m" data-rem-m="' + r.id + '">' + mOpts + '</select>' +
+          '<span class="set-ampm" role="button" tabindex="0" data-rem-p="' + r.id + '">' + ampm + '</span></span>') + '</div>'; });
   h += '<p class="rd-concl" id="remStatus">' + (mode === 'rem' ? remStatusText() : '') + '</p>';
   const remEnd = h.length;
   h += '<h2 class="rd-sec-title">إخفاء من الرئيسية</h2>';

@@ -1376,9 +1376,9 @@
       if (t.dataset.remH || t.dataset.remM || t.dataset.remP) {
         const id = t.dataset.remH || t.dataset.remM || t.dataset.remP;
         const box = setBody.querySelector('[data-rem-timebox="' + id + '"]');
-        const hSel = box && box.querySelector('[data-rem-h]'), mSel = box && box.querySelector('[data-rem-m]'), pSel = box && box.querySelector('[data-rem-p]');
+        const hSel = box && box.querySelector('[data-rem-h]'), mSel = box && box.querySelector('[data-rem-m]');
         let h = hSel ? parseInt(hSel.value, 10) % 12 : 0;
-        if (pSel && pSel.value === 'pm') h += 12;
+        const apEl = box && box.querySelector('.set-ampm'); if (apEl && apEl.textContent.trim() === 'م') h += 12;
         const mm = mSel ? parseInt(mSel.value, 10) : 0;
         const val = ('0' + h).slice(-2) + ':' + ('0' + mm).slice(-2);
         st.rem[id] = Object.assign({}, st.rem[id], { time: val, on: (st.rem[id] && st.rem[id].on) || true });
@@ -1400,6 +1400,21 @@
       }
     });
     setBody && setBody.addEventListener('click', async ev => {
+      const ap = ev.target.closest('.set-ampm[data-rem-p]');
+      if (ap) {
+        ap.textContent = ap.textContent.trim() === 'ص' ? 'م' : 'ص';
+        const id = ap.dataset.remP;
+        const box = setBody.querySelector('[data-rem-timebox="' + id + '"]');
+        const hSel = box && box.querySelector('[data-rem-h]'), mSel = box && box.querySelector('[data-rem-m]');
+        let h = hSel ? parseInt(hSel.value, 10) % 12 : 0;
+        if (ap.textContent.trim() === 'م') h += 12;
+        const mm = mSel ? parseInt(mSel.value, 10) : 0;
+        const st0 = setLoad(); st0.rem = st0.rem || {};
+        st0.rem[id] = Object.assign({}, st0.rem[id], { time: ('0' + h).slice(-2) + ':' + ('0' + mm).slice(-2), on: true });
+        setSave(st0); await remindersApply(st0);
+        const stEl0 = document.getElementById('remStatus'); if (stEl0) stEl0.textContent = remStatusText();
+        return;
+      }
       const cb = ev.target.closest('.set-cb[data-rem-on]');
       if (!cb) return;
       const st = setLoad(); st.rem = st.rem || {};
