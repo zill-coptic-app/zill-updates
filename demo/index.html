@@ -1,16 +1,8 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ظِلّ</title>
-<style>body{margin:0;background:#0B2A22;color:#E3B257;font:18px sans-serif;display:flex;align-items:center;justify-content:center;height:100vh}</style></head>
-<body><div id="m">ظِلّ ... جارٍ التحميل</div>
-<script>
-(async()=>{
- const m=document.getElementById('m');
- if(!('serviceWorker' in navigator)){m.textContent='This browser does not support service workers, so the view-only copy cannot run here.';return;}
- try{
-  const reg=await navigator.serviceWorker.register('sw.js');
-  await navigator.serviceWorker.ready;
-  if(!navigator.serviceWorker.controller){await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r);setTimeout(r,3000);});}
-  if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage('refresh');
-  location.replace('app/index.html');
- }catch(e){m.textContent='Failed to start: '+e;}
-})();
-</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ظِلّ — ديمو</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>location.replace('../demo2/index.html');</script>
+</head>
+<body style="background:#06251d;color:#e9d9a8;font-family:system-ui;padding:24px">
+<p>بيحوّلك على ديمو الحيّ… <a href="../demo2/index.html" style="color:#e9d9a8">اضغط هنا</a> لو ما اتحوّلتش.</p>
+</body></html>
