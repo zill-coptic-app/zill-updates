@@ -1,5 +1,12 @@
 # Open work, review bands, audits, known defects
 
+## The live set
+
+- **users:** set **452** — published 2026-12-27T16:56:17.937Z — **664 files** (`look452-list.json`, sha256 `d25794f274b01dbfc00e8a29b9785a3a092f38886f40480d77c98deb5bc59989`) — shell 368
+- **admin stage:** set 445 — 624 files (`look451-adm-list.json`, sha256 `e34b623dccdf8a59b5198990046671452a9a1c1bf925db7c1eea9938234e1c76`)
+
+_This line is rewritten by every refresh, so it always names the set the app is actually serving._
+
 ## The queue, in the order the owner set
 
 1. **Review band 1** — harm and notes (sets 333/334). Done.
