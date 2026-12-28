@@ -385,17 +385,22 @@
   document.addEventListener('pointerdown', ev => { NAV_ORIGIN = { x: ev.clientX / window.innerWidth, y: ev.clientY / window.innerHeight }; }, true);
   function motionOn() { return document.documentElement.dataset.motion !== '0'; }
   function showScreen(id) {
+    /* set 459: never leave the app blank. A back target can name a screen that has no #scr- of its
+       own (the psalmody used to send «psmsec»); reading .style off the missing element threw and left
+       an empty page. Any unknown id falls back to the nearest known screen, home. */
+    if (!id || !document.getElementById('scr-' + id)) id = 'home';
     updateNavFor(id);
     if (id !== 'snake' && typeof snakeStop === 'function') snakeStop();
     const curEl = SCREENS.map(s => document.getElementById('scr-' + s)).find(e => e && !e.hidden);
     const curId = curEl ? curEl.id.replace('scr-', '') : null;
-    SCREENS.forEach(s => { document.getElementById('scr-' + s).hidden = (s !== id); });
+    SCREENS.forEach(s => { const el = document.getElementById('scr-' + s); if (el) el.hidden = (s !== id); });
     if (!curEl || curId === id || !motionOn() || !curEl.animate) return;
     let back = false;
     if (id === 'home') { back = true; NAV_STACK = ['home']; }
     else if (NAV_STACK.length > 1 && NAV_STACK[NAV_STACK.length - 2] === id) { back = true; NAV_STACK.pop(); }
     else NAV_STACK.push(id);
     const nextEl = document.getElementById('scr-' + id);
+    if (!nextEl) return;
     const ghost = curEl.cloneNode(true); ghost.dataset.ghost = '1'; /* keep ids so the skin's #scr-xxx rules still style the leaving copy (the real screen precedes it in DOM order, so getElementById still finds the real one) */
     ghost.hidden = false; ghost.setAttribute('aria-hidden', 'true'); ghost.style.pointerEvents = 'none'; ghost.style.zIndex = back ? '5' : '1'; nextEl.style.zIndex = back ? '1' : '5';
     document.body.appendChild(ghost);
