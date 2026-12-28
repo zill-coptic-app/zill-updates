@@ -3,7 +3,7 @@
 ## The live set
 
 - **users:** set **462** — published 2026-12-28T17:21:02.000Z — **664 files** (`look462-list.json`, sha256 `433744ba742c0e19f544a542ad329024cb0fa3226af4f1e81f5c693fa3a27e67`) — shell 368
-- **admin stage:** set 446 — 626 files (`look446-adm-list.json`, sha256 `af09dbd8e944fde8a5dc88001f35ec0f39c9da928bb3aa6aa6b00e5c376441bb`)
+- **admin stage:** set 462 — 666 files (`look462-adm-list.json`, sha256 `f89a49f780d631a8dfadb7c06a254f4b2692ec63dd17e5510fb6f11dc73df9ea`)
 
 _This line is rewritten by every refresh, so it always names the set the app is actually serving._
 
