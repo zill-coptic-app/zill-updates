@@ -2,10 +2,27 @@
 
 ## The live set
 
-- **users:** set **452** — published 2026-12-27T16:56:17.937Z — **664 files** (`look452-list.json`, sha256 `d25794f274b01dbfc00e8a29b9785a3a092f38886f40480d77c98deb5bc59989`) — shell 368
-- **admin stage:** set 445 — 624 files (`look451-adm-list.json`, sha256 `e34b623dccdf8a59b5198990046671452a9a1c1bf925db7c1eea9938234e1c76`)
+- **users:** set **462** — published 2026-12-28T17:21:02.000Z — **664 files** (`look462-list.json`, sha256 `433744ba742c0e19f544a542ad329024cb0fa3226af4f1e81f5c693fa3a27e67`) — shell 368
+- **admin stage:** set 446 — 626 files (`look446-adm-list.json`, sha256 `af09dbd8e944fde8a5dc88001f35ec0f39c9da928bb3aa6aa6b00e5c376441bb`)
 
 _This line is rewritten by every refresh, so it always names the set the app is actually serving._
+
+## Recent sets
+
+| set | published | files | what changed |
+|---|---|---|---|
+| 462 | 2026-12-28 17:21:02 UTC | 664 | set 462: 5 feast titles per reference |
+| 461 | 2026-12-28 16:57:01 UTC | 664 | set 461: readings 1743-08 day 24 title -> عيد القيامة المجيد |
+| 460 | 2026-12-28 13:23:44 UTC | 664 | set 460: manifest (psalmody entries from the منجلية) |
+| 459 | 2026-12-28 11:39:17 UTC | 664 | set 459: manifest (agpeya stars + intro print + synax credit + showScreen guard) |
+| 458 | 2026-12-28 11:25:26 UTC | 664 | set 458: manifest (khol2 arrows removed) |
+| 457 | 2026-12-27 19:45:54 UTC | 664 | set 457: manifest (psalmody book split + light-theme tile contrast) |
+| 456 | 2026-12-27 19:30:59 UTC | 664 | set 456: manifest (app.js + settings.js) |
+| 455 | 2026-12-27 19:06:06 UTC | 664 | activate set 455 |
+| 454 | 2026-12-27 18:53:48 UTC | 664 | activate set 454 |
+| 453 | 2026-12-27 18:49:42 UTC | 664 | activate set 453 (shell 368, 664 files) |
+
+_Built from the commits that moved `manifest.json`, and each set's own list for its file count._
 
 ## The queue, in the order the owner set
 
