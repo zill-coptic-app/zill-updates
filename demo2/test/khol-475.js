@@ -26,29 +26,75 @@ var zArNum = function (v) { try { return (typeof toArabicDigits === 'function') 
     return Array.from(new Uint8Array(buf)).map(b => ('0' + b.toString(16)).slice(-2)).join('');
   }
   const canon = obj => JSON.stringify(Object.keys(obj).sort().reduce((o, k) => (o[k] = obj[k], o), {}));
+  /* النسخة المدمجة أكبر من مساحة localStorage (١٣٠٠ يوم)، فالكتابة فيه كانت تفشل بصمت وتبقى
+     النسخة مكتوبة بلا جسم: بعدها الشرط القديم كان يتخطى الدمج ويرجع للنسخة القديمة بلا أقسام
+     الخدمات، فيترسم يوم البصخة كيوم عادي. الحفظ بقى في IndexedDB (مساحته تكفي)، والمفتاح
+     لا يُكتب إلا بعد نجاح كتابة الجسم فعلاً. أي فشل في الكتابة يُسجَّل، ولا يُسكت عنه. */
+  const IDB_NAME = 'zill-khol-rd', IDB_STORE = 'body';
+  let idbP = null;
+  function idb() {
+    if (idbP) return idbP;
+    idbP = new Promise((res, rej) => {
+      try {
+        if (!window.indexedDB) return rej(new Error('no indexedDB'));
+        const r = indexedDB.open(IDB_NAME, 1);
+        r.onupgradeneeded = () => { try { r.result.createObjectStore(IDB_STORE); } catch (e) {} };
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error || new Error('indexedDB open failed'));
+      } catch (e) { rej(e); }
+    });
+    return idbP;
+  }
+  function idbGet(k) {
+    return idb().then(db => new Promise((res, rej) => {
+      const t = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(k);
+      t.onsuccess = () => res(t.result == null ? null : t.result);
+      t.onerror = () => rej(t.error);
+    })).catch(e => { console.warn('khol rd: read failed', e); return null; });
+  }
+  function idbPut(k, v) {
+    return idb().then(db => new Promise((res, rej) => {
+      const t = db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put(v, k);
+      t.onsuccess = () => res(true);
+      t.onerror = () => rej(t.error);
+    })).catch(e => { console.warn('khol rd: write failed', e); return false; });
+  }
   let RD = null;
   async function loadRd() {
     if (RD) return RD;
-    const storedV = lsGet(RD_ST + 'ver'), storedB = lsGet(RD_ST + 'body');
-    if (storedV && storedB) { try { RD = JSON.parse(storedB); } catch (e) { RD = null; } }
+    /* نسخة محفوظة: الفهرس الحيّ هو الحكم على صلاحيتها؛ نسخة بلا جسم لا تُستخدم أبداً. */
+    const storedV = lsGet(RD_ST + 'ver');
+    let storedBody = await idbGet('body');
+    let storedVer = await idbGet('ver');
+    if (!storedBody) {
+      const lsBody = lsGet(RD_ST + 'body');
+      if (lsBody) { storedBody = lsBody; storedVer = storedV; }
+    }
+    if (storedBody && storedVer) { try { RD = JSON.parse(storedBody); } catch (e) { RD = null; } }
     try {
       const idx = await fetchJson(RD_PARTS, 2);
-      if (idx && idx.parts && idx.parts.length && idx.version && idx.version !== storedV) {
+      if (RD && idx && idx.version && idx.version === storedVer) return RD;
+      if (idx && idx.parts && idx.parts.length && idx.version) {
         const got = await Promise.all(idx.parts.map(p => fetchJson('content/packs/' + p.name, 3)));
         if (got.every(Boolean)) {
           const merged = {}; for (const g of got) Object.assign(merged, g);
           const body = canon(merged);
           const sha = await sha256Hex(body);
-          if (sha && sha === idx.sha256) { RD = merged; lsSet(RD_ST + 'ver', idx.version); lsSet(RD_ST + 'body', body); }
+          if (sha && sha === idx.sha256) {
+            RD = merged;
+            const ok = await idbPut('body', body);
+            if (ok) await idbPut('ver', idx.version);
+            else { try { localStorage.removeItem(RD_ST + 'ver'); } catch (e) {} }
+          }
         }
       }
-    } catch (e) {}
+    } catch (e) { console.warn('khol rd: merge failed', e); }
     if (!RD) { try { RD = await (await fetch('content/packs/khol_rd.json')).json(); } catch (e) { RD = {}; } }
     return RD;
   }
   /* التحميل بقى بالجزء: الفهرس فيه خريطة (يوم → جزء)، فالقارئ بيجيب جزء اليوم المطلوب بس
-     (٢٠٠ كيلو–١٫٥ ميجا) بدل ما ينزّل ١٢٢ جزء (٢٣ ميجا) قبل ما يعرض حاجة. كل جزء بيتحقق
-     بالـsha256 بتاعه وبيتخزن لوحده في IndexedDB، فالفتح التاني بيقرأ من الجهاز. */
+     بدل ما ينزّل ١٢٢ جزء (٢٣ ميجا) قبل ما يعرض حاجة. كل جزء بيتحقق بالـsha256 بتاعه
+     وبيتخزن لوحده في IndexedDB، فالفتح التاني بيقرأ من الجهاز. */
   let RD_IDX = null;
   const rdKeyOf = d => d.getFullYear() + '-' + ((d.getMonth() + 1) < 10 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate();
   async function loadRdIndex() {
