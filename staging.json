@@ -11,13 +11,13 @@
     }
   ],
   "shell": {
-    "version": 382,
+    "version": 383,
     "files_url": "look476-adm-list.json",
     "files_sha256": "a0b977b6617cc3a4b9f1d04820a183bfb5d2d4c4dd95931cd30b04c1a5a06750",
     "files_count": 668,
     "min_shell": "0.9.21",
-    "signature_b64": "UbVWKq+gF8OnHS1yyyIPncdjGlRAesccWcXKLGWfoZm46xfUb5YRJmsj1OfZbYufSF4LEvFT0b6HhwC4AD2mDg=="
+    "signature_b64": "G2uKTYMqcCQmsbSQMsDKTIUBE1b87nD+xNcCfnKSuo6P9ms0vxDDFQ+UHvuS9fnn6K9CqqSLCFVnijhcAzxlDA=="
   },
-  "signed_bytes_sha256": "6adc1bf9f9c592f7443ba599844c4908faddeb612682e178dc4cd745f791e0e5",
-  "signature_b64": "VveYyL9eHxbjTpXBnaGRZJPL00Duz1fKcfldX5yQ8jZ0y0YXwk6+Ifh9vTR/EWVdFKyc+w27N83CI1nx/stdDg=="
+  "signed_bytes_sha256": "f9996c65f883f5c25f56fbfdcfc7924606e7703e47125574320c9802103a417a",
+  "signature_b64": "ydqtMr5231jshx+ewATaBb+8TBFGscKLtHC/+3U3zmEwnainXYkGEAzJifuj6axvFpIMWpZKUUN8oMW7ak5JAQ=="
 }
