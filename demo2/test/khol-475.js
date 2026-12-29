@@ -58,24 +58,24 @@ var zArNum = function (v) { try { return (typeof toArabicDigits === 'function') 
     return RD_IDX;
   }
   async function loadRdDay(dateKey) {
-    if (RD && RD[dateKey]) return RD;
+    if (RD && RD[dateKey]) return 'ok';
     const idx = await loadRdIndex();
-    if (!idx) { if (!RD) { try { RD = await (await fetch('content/packs/khol_rd.json')).json(); } catch (e) { RD = {}; } } return RD; }
+    if (!idx) { if (!RD) { try { RD = await (await fetch('content/packs/khol_rd.json')).json(); } catch (e) { RD = {}; } } return (RD && RD[dateKey]) ? 'ok' : 'nodata'; }
     const name = (idx.days && idx.days[dateKey]) || null;
-    if (!name) { RD = RD || {}; return RD; }
+    if (!name) return 'nodata';
     const meta = (idx.parts.filter(p => p.name === name)[0]) || {};
     let body = await idbGet('p:' + name);
     if (!body) {
       const got = await fetchJson('content/packs/' + name, 3);
-      if (!got) { RD = RD || {}; return RD; }
-      if (meta.sha256) { const sha = await sha256Hex(canon(got)); if (sha !== meta.sha256) { console.warn('khol rd: part sha mismatch', name); RD = RD || {}; return RD; } }
+      if (!got) { console.warn('khol rd: part not loaded', name); return 'failed'; }
+      if (meta.sha256) { const sha = await sha256Hex(canon(got)); if (sha !== meta.sha256) { console.warn('khol rd: part sha mismatch', name); return 'failed'; } }
       body = JSON.stringify(got);
       await idbPut('p:' + name, body);
     }
     let obj = null; try { obj = JSON.parse(body); } catch (e) { obj = null; }
-    if (obj) { RD = RD || {}; Object.assign(RD, obj); }
-    RD = RD || {};
-    return RD;
+    if (!obj) { console.warn('khol rd: part unreadable', name); return 'failed'; }
+    RD = RD || {}; Object.assign(RD, obj);
+    return (RD && RD[dateKey]) ? 'ok' : 'failed';
   }
   let KD = null;
   async function loadDates() { if (KD) return KD; try { KD = await (await fetch('content/packs/khol_dates.json')).json(); } catch (e) { KD = null; } return KD; }
@@ -271,7 +271,12 @@ var zArNum = function (v) { try { return (typeof toArabicDigits === 'function') 
     if (ssi == null && SVCKEY[gi]) {
       await loadDates();
       let _kd; try { _kd = (typeof katDate === 'function') ? katDate() : new Date(); } catch (e) { _kd = new Date(); }
-      await loadRdDay(rdKeyOf(_kd));
+      const _st = await loadRdDay(rdKeyOf(_kd));
+      /* جزء القراءات مش موجود أو ناقص: نقولها للمستخدم صريحة بدل شاشة فاضية أو يوم عادي غلط. */
+      if (_st === 'failed') {
+        show('الخولاجى المقدس', '<div class="kz-note" style="padding:18px 14px;line-height:1.9">قراءات النهاردة مش موجودة على الجهاز ومش قادر أحمّلها دلوقتي. اتأكد من الاتصال بالإنترنت وجرّب تاني.</div>', 'kholmenu');
+        return;
+      }
       const ds = daySecs(gi);
       if (ds) { DAYSECS[gi] = ds; return openRead(gi, null, 0, 'kholmenu'); }
       if (g.secs) { const rest = g.secs.filter(s => !isReadingTitle(s.t)); if (rest.length) { DAYSECS[gi] = rest; return openRead(gi, null, 0, 'kholmenu'); } }
