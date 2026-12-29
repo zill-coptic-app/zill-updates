@@ -11,7 +11,7 @@ Everything the app shows lives under `assets/public/` in the APK and in the same
 | `fonts/` | Noto Sans Coptic and the Arabic faces. **Noto Sans Coptic only** — the reference app's font file is never used, not even for comparison inside the app |
 | `img/` | icons, the saints' images, the app's own artwork |
 
-Content footprint today: 219.3 MiB over 668 files — roughly a quarter audio, half data packs, the rest code and images.
+Content footprint today: 219.2 MiB over 668 files — roughly a quarter audio, half data packs, the rest code and images.
 
 ## Where the content comes from
 
