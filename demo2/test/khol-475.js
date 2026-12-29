@@ -112,10 +112,15 @@ var zArNum = function (v) { try { return (typeof toArabicDigits === 'function') 
     const meta = (idx.parts.filter(p => p.name === name)[0]) || {};
     let body = await idbGet('p:' + name);
     if (!body) {
-      const got = await fetchJson('content/packs/' + name, 3);
-      if (!got) { console.warn('khol rd: part not loaded', name); return 'failed'; }
-      if (meta.sha256) { const sha = await sha256Hex(canon(got)); if (sha !== meta.sha256) { console.warn('khol rd: part sha mismatch', name); return 'failed'; } }
-      body = JSON.stringify(got);
+      /* الـsha في الفهرس محسوب على بايتات الملف المنشور نفسه، فنتحقق من النص قبل ما نحوّله JSON. */
+      let txt = null;
+      for (let i = 0; i < 3 && txt == null; i++) {
+        try { const r = await fetch('content/packs/' + name, { cache: 'no-store' }); if (r.ok) txt = await r.text(); } catch (e) {}
+        if (txt == null) await new Promise(z => setTimeout(z, 350 * (i + 1)));
+      }
+      if (txt == null) { console.warn('khol rd: part not loaded', name); return 'failed'; }
+      if (meta.sha256) { const sha = await sha256Hex(txt); if (sha !== meta.sha256) { console.warn('khol rd: part sha mismatch', name); return 'failed'; } }
+      body = txt;
       await idbPut('p:' + name, body);
     }
     let obj = null; try { obj = JSON.parse(body); } catch (e) { obj = null; }
