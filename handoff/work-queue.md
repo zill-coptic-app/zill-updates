@@ -2,8 +2,8 @@
 
 ## The live set
 
-- **users:** set **462** — published 2026-12-28T17:21:02.000Z — **664 files** (`look462-list.json`, sha256 `433744ba742c0e19f544a542ad329024cb0fa3226af4f1e81f5c693fa3a27e67`) — shell 368
-- **admin stage:** set 462 — 666 files (`look462-adm-list.json`, sha256 `f89a49f780d631a8dfadb7c06a254f4b2692ec63dd17e5510fb6f11dc73df9ea`)
+- **users:** set **468** — **664 files** (`look468-list.json`, sha256 `1dcff78bc698b301d7327834964226e8734e347338cfb15767cf6fe3efa09c5a`) — shell 368 — `published.json` is still at 462 (admin panel display only; the update route is `manifest.json`)
+- **admin stage:** set 468 — 666 files (`look468-adm-list.json`, sha256 `1bdcf1d24469788f4f806bb31d812506a470a4aaf909dc76467f415fe66c00ae`)
 
 _This line is rewritten by every refresh, so it always names the set the app is actually serving._
 
@@ -11,6 +11,12 @@ _This line is rewritten by every refresh, so it always names the set the app is 
 
 | set | published | files | what changed |
 |---|---|---|---|
+| 468 | 2026-12-29 07:58:35 UTC | 664 | set 468 |
+| 467 | 2026-12-29 07:35:21 UTC | 664 | set 467 |
+| 466 | 2026-12-29 05:46:40 UTC | 664 | set 466: synax intro note |
+| 465 | 2026-12-29 03:35:24 UTC | 664 | set 465: hide 6 duplicates, refs moved |
+| 464 | 2026-12-29 02:07:28 UTC | 664 | set 464: hamal #58 text |
+| 463 | 2026-12-29 01:37:58 UTC | 664 | set 463: 4 duplicate khulagi sections hidden, 3 day refs re-pointed to identical text |
 | 462 | 2026-12-28 17:21:02 UTC | 664 | set 462: 5 feast titles per reference |
 | 461 | 2026-12-28 16:57:01 UTC | 664 | set 461: readings 1743-08 day 24 title -> عيد القيامة المجيد |
 | 460 | 2026-12-28 13:23:44 UTC | 664 | set 460: manifest (psalmody entries from the منجلية) |
