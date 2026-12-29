@@ -4,7 +4,10 @@
 const BASE = '/zill-updates/';
 const SCOPE = '/zill-updates/demo2/app/';
 const CACHE = 'zill-set-v1';
-let MAP = null;
+let MAP = null, MAP_AT = 0;
+/* The map is rebuilt when it is older than this, so a demo tab left open does not keep serving an
+   older set: the shell must always read the live manifest, never a snapshot of it. */
+const MAP_TTL_MS = 20000;
 
 async function loadMap() {
   const man = await (await fetch(BASE + 'manifest.json?cb=' + Date.now(), { cache: 'no-store' })).json();
@@ -22,7 +25,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin || !url.pathname.startsWith(SCOPE)) return;
   e.respondWith((async () => {
     try {
-      if (!MAP) MAP = await loadMap();
+      if (!MAP || (Date.now() - MAP_AT) > MAP_TTL_MS) { MAP = await loadMap(); MAP_AT = Date.now(); }
       const rel = decodeURIComponent(url.pathname.slice(SCOPE.length));
       const target = MAP.get(rel);
       if (!target) return new Response('not in the live set: ' + rel, { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
