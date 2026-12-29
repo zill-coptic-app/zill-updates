@@ -2,8 +2,8 @@
 
 ## The live set
 
-- **users:** set **468** — **664 files** (`look468-list.json`, sha256 `1dcff78bc698b301d7327834964226e8734e347338cfb15767cf6fe3efa09c5a`) — shell 368 — `published.json` is still at 462 (admin panel display only; the update route is `manifest.json`)
-- **admin stage:** set 468 — 666 files (`look468-adm-list.json`, sha256 `1bdcf1d24469788f4f806bb31d812506a470a4aaf909dc76467f415fe66c00ae`)
+- **users:** set **492** — **666 files** (`look492-list.json`, sha256 `73a141b2bdef9b9023bc3d2ee1f1f48519646faa1168199351ce9c662f19e205`) — shell 373 — `published.json` is still at 481 (admin panel display only; the update route is `manifest.json`)
+- **admin stage:** set 492 — 668 files (`look492-adm-list.json`, sha256 `727e69b2a78fc9b6bcd5df3add1fa0cc9dbcd253c293450746223f7ae65c1043`)
 
 _This line is rewritten by every refresh, so it always names the set the app is actually serving._
 
@@ -11,6 +11,30 @@ _This line is rewritten by every refresh, so it always names the set the app is 
 
 | set | published | files | what changed |
 |---|---|---|---|
+| 492 | 2026-12-29 19:28:14 UTC | 666 | set 492 |
+| 491 | 2026-12-29 18:48:30 UTC | 666 | set 491 |
+| 490 | 2026-12-29 18:39:46 UTC | 666 | set 490 |
+| 489 | 2026-12-29 18:21:58 UTC | 666 | set 489 |
+| 488 | 2026-12-29 18:09:55 UTC | 666 | set 488 |
+| 487 | 2026-12-29 17:41:37 UTC | 666 | set 487 |
+| 486 | 2026-12-29 17:29:22 UTC | 666 | set 486 |
+| 485 | 2026-12-29 16:12:27 UTC | 666 | set 485 |
+| 484 | 2026-12-29 15:59:18 UTC | 666 | set 484 |
+| 483 | 2026-12-29 15:46:19 UTC | 666 | set 483 |
+| 482 | 2026-12-29 15:29:50 UTC | 666 | set 482 |
+| 481 | 2026-12-29 15:11:50 UTC | 666 | set 481 |
+| 480 | 2026-12-29 14:53:28 UTC | 666 | set 480 |
+| 479 | 2026-12-29 14:44:38 UTC | 666 | set 479 |
+| 478 | 2026-12-29 14:34:04 UTC | 666 | set 478 |
+| 477 | 2026-12-29 14:22:10 UTC | 666 | set 477 |
+| 476 | 2026-12-29 13:58:41 UTC | 666 | set 476 |
+| 475 | 2026-12-29 13:24:13 UTC | 666 | set 475 |
+| 474 | 2026-12-29 12:47:53 UTC | 666 | set 474 |
+| 473 | 2026-12-29 12:21:18 UTC | 666 | set 473 |
+| 472 | 2026-12-29 11:41:47 UTC | 666 | set 472 rd index sha |
+| 471 | 2026-12-29 11:22:40 UTC | 666 | set 471 fix rd index names |
+| 470 | 2026-12-29 11:05:57 UTC | 666 | set 470 holy week groups |
+| 469 | 2026-12-29 09:52:40 UTC | 664 | set 469 psalm citations |
 | 468 | 2026-12-29 07:58:35 UTC | 664 | set 468 |
 | 467 | 2026-12-29 07:35:21 UTC | 664 | set 467 |
 | 466 | 2026-12-29 05:46:40 UTC | 664 | set 466: synax intro note |
