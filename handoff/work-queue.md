@@ -2,8 +2,8 @@
 
 ## The live set
 
-- **users:** set **501** — **666 files** (`look501-list.json`, sha256 `295abab0a2d48b1253b13047c1d32a9e59aec6d3e3c534efad5fcb48366e5856`) — shell 373 — `published.json` is still at 481 (admin panel display only; the update route is `manifest.json`)
-- **admin stage:** set 501 — 668 files (`look501-adm-list.json`, sha256 `bdea57e8c057e47bd9b2e746904da0cf21160c56b1c1f71bfd062fc4fddac8b4`)
+- **users:** set **505** — **666 files** (`look505-list.json`, sha256 `6bd5c766e9cedc9c458eadbb6669352d2d6852961e4ce3f1c4ebe0a79ae50c47`) — shell 375 — `published.json` is still at 481 (admin panel display only; the update route is `manifest.json`)
+- **admin stage:** set 505 — 668 files (`look505-adm-list.json`, sha256 `4f6d079bfcc920c28d4b4237ddb92ffd1de31a4d5a31837afcdff71baf88f61b`)
 
 _This line is rewritten by every refresh, so it always names the set the app is actually serving._
 
@@ -11,6 +11,10 @@ _This line is rewritten by every refresh, so it always names the set the app is 
 
 | set | published | files | what changed |
 |---|---|---|---|
+| 505 | 2026-12-30 10:41:02 UTC | 666 | set 505 |
+| 504 | 2026-12-30 10:28:02 UTC | 666 | set 504 |
+| 503 | 2026-12-30 10:12:37 UTC | 666 | set 503 |
+| 502 | 2026-12-30 10:01:38 UTC | 666 | set 502 |
 | 501 | 2026-12-30 09:38:56 UTC | 666 | set 501 |
 | 500 | 2026-12-30 07:51:34 UTC | 666 | set 500 |
 | 499 | 2026-12-30 07:34:00 UTC | 666 | set 499 |
@@ -47,10 +51,6 @@ _This line is rewritten by every refresh, so it always names the set the app is 
 | 468 | 2026-12-29 07:58:35 UTC | 664 | set 468 |
 | 467 | 2026-12-29 07:35:21 UTC | 664 | set 467 |
 | 466 | 2026-12-29 05:46:40 UTC | 664 | set 466: synax intro note |
-| 465 | 2026-12-29 03:35:24 UTC | 664 | set 465: hide 6 duplicates, refs moved |
-| 464 | 2026-12-29 02:07:28 UTC | 664 | set 464: hamal #58 text |
-| 463 | 2026-12-29 01:37:58 UTC | 664 | set 463: 4 duplicate khulagi sections hidden, 3 day refs re-pointed to identical text |
-| 462 | 2026-12-28 17:21:02 UTC | 664 | set 462: 5 feast titles per reference |
 
 _Built from the commits that moved `manifest.json`, and each set's own list for its file count._
 
