@@ -2,8 +2,8 @@
 
 ## The live set
 
-- **users:** set **496** — **666 files** (`look496-list.json`, sha256 `18fa0e51024a14ad16504375925a67dfe3e8214a04393cc6ae5d8a86ac75a73e`) — shell 373 — `published.json` is still at 481 (admin panel display only; the update route is `manifest.json`)
-- **admin stage:** set 496 — 668 files (`look496-adm-list.json`, sha256 `fc438493b95cbcce9bdbad48a5984cd27498529815e01fd8c47dad50050b3d43`)
+- **users:** set **497** — **666 files** (`look497-list.json`, sha256 `e3160109da3650b5734638f9f914b93705a950b5662fb82578984169085ef0a4`) — shell 373 — `published.json` is still at 481 (admin panel display only; the update route is `manifest.json`)
+- **admin stage:** set 497 — 668 files (`look497-adm-list.json`, sha256 `ef524db7ddccda67360e349797977a44bfbc32d8ef79b9f38795c02381334a50`)
 
 _This line is rewritten by every refresh, so it always names the set the app is actually serving._
 
@@ -11,6 +11,7 @@ _This line is rewritten by every refresh, so it always names the set the app is 
 
 | set | published | files | what changed |
 |---|---|---|---|
+| 497 | 2026-12-30 03:31:41 UTC | 666 | set 497 |
 | 496 | 2026-12-30 01:31:29 UTC | 666 | set 496 |
 | 495 | 2026-12-29 23:31:19 UTC | 666 | set 495 |
 | 494 | 2026-12-29 21:30:16 UTC | 666 | set 494 |
@@ -50,7 +51,6 @@ _This line is rewritten by every refresh, so it always names the set the app is 
 | 460 | 2026-12-28 13:23:44 UTC | 664 | set 460: manifest (psalmody entries from the منجلية) |
 | 459 | 2026-12-28 11:39:17 UTC | 664 | set 459: manifest (agpeya stars + intro print + synax credit + showScreen guard) |
 | 458 | 2026-12-28 11:25:26 UTC | 664 | set 458: manifest (khol2 arrows removed) |
-| 457 | 2026-12-27 19:45:54 UTC | 664 | set 457: manifest (psalmody book split + light-theme tile contrast) |
 
 _Built from the commits that moved `manifest.json`, and each set's own list for its file count._
 
