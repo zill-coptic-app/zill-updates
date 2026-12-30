@@ -2,8 +2,8 @@
 
 ## The live set
 
-- **users:** set **498** — **666 files** (`look498-list.json`, sha256 `7cd8f15e543f1728bbb59a92a9f5ff4f5384af9103f18a3b2712faf423d75c54`) — shell 373 — `published.json` is still at 481 (admin panel display only; the update route is `manifest.json`)
-- **admin stage:** set 498 — 668 files (`look498-adm-list.json`, sha256 `70fb15310312f9d8fd83686fed00445d918f9af553029fa04cd21092768fc3be`)
+- **users:** set **499** — **666 files** (`look499-list.json`, sha256 `38484217cf098bb822e24a9d5d9b274df78618dde9bbb1641e6e2d766d523854`) — shell 373 — `published.json` is still at 481 (admin panel display only; the update route is `manifest.json`)
+- **admin stage:** set 499 — 668 files (`look499-adm-list.json`, sha256 `ee3c4ce82dd9626636f1441dd545129cf95811c2205dc5352ac9970ec6164f6a`)
 
 _This line is rewritten by every refresh, so it always names the set the app is actually serving._
 
@@ -11,6 +11,7 @@ _This line is rewritten by every refresh, so it always names the set the app is 
 
 | set | published | files | what changed |
 |---|---|---|---|
+| 499 | 2026-12-30 07:34:00 UTC | 666 | set 499 |
 | 498 | 2026-12-30 05:32:00 UTC | 666 | set 498 |
 | 497 | 2026-12-30 03:31:41 UTC | 666 | set 497 |
 | 496 | 2026-12-30 01:31:29 UTC | 666 | set 496 |
@@ -50,7 +51,6 @@ _This line is rewritten by every refresh, so it always names the set the app is 
 | 462 | 2026-12-28 17:21:02 UTC | 664 | set 462: 5 feast titles per reference |
 | 461 | 2026-12-28 16:57:01 UTC | 664 | set 461: readings 1743-08 day 24 title -> عيد القيامة المجيد |
 | 460 | 2026-12-28 13:23:44 UTC | 664 | set 460: manifest (psalmody entries from the منجلية) |
-| 459 | 2026-12-28 11:39:17 UTC | 664 | set 459: manifest (agpeya stars + intro print + synax credit + showScreen guard) |
 
 _Built from the commits that moved `manifest.json`, and each set's own list for its file count._
 
