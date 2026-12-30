@@ -1,6 +1,6 @@
 # بناء ظل ادمن ومستخدم — handoff
 
-_Generated 2026-12-30 01:41 UTC from the live site and the GitHub releases. Do not edit by hand: run `node pub/handoff/gen.mjs` (or the release step) and it rewrites these files._
+_Generated 2026-12-30 03:40 UTC from the live site and the GitHub releases. Do not edit by hand: run `node pub/handoff/gen.mjs` (or the release step) and it rewrites these files._
 
 ## What this is
 
@@ -15,8 +15,8 @@ _Generated 2026-12-30 01:41 UTC from the live site and the GitHub releases. Do n
 
 Live numbers right now:
 
-- admin stage: **manifest 496**, shell **401**, list `look496-adm-list.json` (668 files, sha256 `fc438493b95cbcce9bdbad48a5984cd27498529815e01fd8c47dad50050b3d43`)
-- users: **manifest 496**, shell 373; `published.json` still at 481 (it only feeds the admin panel’s «اتنشر الساعة» line — the update route is `manifest.json`)
+- admin stage: **manifest 497**, shell **402**, list `look497-adm-list.json` (668 files, sha256 `ef524db7ddccda67360e349797977a44bfbc32d8ef79b9f38795c02381334a50`)
+- users: **manifest 497**, shell 373; `published.json` still at 481 (it only feeds the admin panel’s «اتنشر الساعة» line — the update route is `manifest.json`)
 - content footprint: 219.2 MiB across 668 files
 - `js/updater.js`: 71,683 bytes, `7e436b0fd1af1fbec35451a346f07550cc7a5fa5a4d50a7f31da69dd26dee959`; `js/app.js`: 178,572 bytes, `4f42c29898f87053e3774c92051a62752f9e73c2789b75055f0143582be3a69d`
 
