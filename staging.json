@@ -11,13 +11,13 @@
     }
   ],
   "shell": {
-    "version": 443,
+    "version": 444,
     "files_url": "look543-adm-list.json",
     "files_sha256": "4fc87c595c8c3c921460b00930d701e6777928750d2599bd9553ba629a95729a",
     "files_count": 667,
     "min_shell": "0.9.21",
-    "signature_b64": "4dFNaBhWh9QgfV0gT36mt6h4tPwZA1xJgGNhIfUoYcrYQTG6Ik/3LNlwWe5Yl54dufayFv+bAmY0qWjfZE4BAQ=="
+    "signature_b64": "Z5iZkEPWtixQB/zvRg8fRZC/J04JD8lbRSGgKDlwlEnqgwchmnLW4Q8oP10dr3TR3ZSjmiAs6lCo9rwBnT06CQ=="
   },
-  "signed_bytes_sha256": "033bf31aa18b7f8ee3038b6fef08f4a51a33921a3eb644fa3b7f6c72946ca2d1",
-  "signature_b64": "fjx1D1HczK5+1wdi+4/CeROOAUkXASLmdXZFCpR8W0Tr7jUBboUNM2bzCu14B8f4pu45WF5zWFKBi5CuZ5wYBw=="
+  "signed_bytes_sha256": "463d69980ba6c09adb3bc1a156b66ff217421de1921bc228ac5004dacd569b77",
+  "signature_b64": "FTHmuUlorHRDFnddEdFlo0c9VsZRikfuEqxc2SuD5IzyxVfQMxL5b5aKswdo023Dptoh4kcLw0yXdDuOUTf3Dw=="
 }
