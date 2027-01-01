@@ -75,7 +75,16 @@ function passageHTML(p) {
   const lxxCh = isPs ? lxxPsalm(p.chapter).ch : null;
   const refShown = p.ref;
   const hasRef = !!(p.ref && String(p.ref).trim());
-  if (p.plain) return '<p class="rd-plain">' + packText(p.plain).split('\n\n').map(function(x){return x;}).join('</p><p class="rd-plain">') + '</p>';
+  if (p.plain || p.plainRef) {
+    var _o = '';
+    if (p.plainIntro) _o += '<p class="rd-ref-line">' + packText(p.plainIntro) + '</p>';
+    if (p.plainRef) _o += '<p class="rd-ref-line">' + packText(p.plainRef) + '</p>';
+    if (p.plain) _o += '<p class="rd-plain">' + packText(p.plain) + '</p>';
+    if (p.plainIntro2) _o += '<p class="rd-ref-line">' + packText(p.plainIntro2) + '</p>';
+    if (p.plainRef2) _o += '<p class="rd-ref-line">' + packText(p.plainRef2) + '</p>';
+    if (p.plain2) _o += '<p class="rd-plain">' + packText(p.plain2) + '</p>';
+    return _o;
+  }
   let h = hasRef ? '<p class="rd-ref-line">' + packText(p.book) + ' ' + numRef(refShown) + (isPs && lxxCh && lxxCh !== p.chapter ? ' <span class="rd-lxx">(' + toArabicDigits(lxxCh) + ' سبعينية)</span>' : '') + '</p>' : '';
   (p.verses || []).forEach(v => {
     /* plain-text reference for the verse sheet (numRef returns markup, which must not be stored in an attribute) */
