@@ -424,7 +424,7 @@ var zArNum = function (v) { try { return (typeof toArabicDigits === 'function') 
     Object.keys(DAYSECS).forEach(k => delete DAYSECS[k]); await loadDates();
     /* The reference lists رفع بخور باكر، الحمل، الباسيلي، الغريغوري، لغة الإشارة، ألحان المناسبات و الأعياد in that order; لغة الإشارة stays hidden until the book itself is built, and the parts the reference does not carry follow in their existing order. The badge carries the PACK index, never the display position, so every stored route still lands on the same text. */
     /* صلوات القِسَم is not in this list: the reference carries it as its own المنجلية entry (a numbered flat text), which is where it opens from, so showing it here too would be a second copy. Its group stays in the pack untouched, only out of this menu. */
-    const KH_ORDER = [0, 1, 2, 3, 5, 4, 6, 7, 8, 9, 10];
+    const KH_ORDER = [0, 1, 2, 3, 5, 4, 6, 8, 7, 9, 10];
     const khOrder = KH_ORDER.concat(PP.groups.map((g, i) => i).filter(i => KH_ORDER.indexOf(i) < 0 && i !== 6));
     const items = khOrder.filter(i => PP.groups[i]).map(i => [PP.groups[i].t, PP.groups[i].secs || PP.groups[i].seasons, i]);
     show('الخولاجى المقدس', menuHtml(items), 'home');
