@@ -2,8 +2,8 @@
 
 ## The live set
 
-- **users:** set **538** — **664 files** (`look538-list.json`, sha256 `9d040c6d8909ded64c77ff262a03defbc858e2f9f941d1e70b60e6d8af44faf2`) — shell 408 — published 2027-01-01T11:31:05.000Z
-- **admin stage:** set 538 — 667 files (`look538-adm-list.json`, sha256 `a11b4a7e009ca680d5904a66298858cc89c1da06d45a3fd048cf7c9f27ecb9ee`)
+- **users:** set **551** — **664 files** (`look551-list.json`, sha256 `b86b4ecd0639187d383ff6157d6b89e3521d4c0c2255dd7b05f7cbd1e791157a`) — shell 421 — published 2027-01-02T10:15:59Z
+- **admin stage:** set 551 — 667 files (`look551-adm-list.json`, sha256 `cf8977589765e2fd26737034f96be6b577d1ab5a02ec4f762ba2040f539910bf`)
 
 _This line is rewritten by every refresh, so it always names the set the app is actually serving._
 
@@ -11,6 +11,19 @@ _This line is rewritten by every refresh, so it always names the set the app is 
 
 | set | published | files | what changed |
 |---|---|---|---|
+| 551 | 2027-01-02 10:07:48 UTC | 664 | set 551 |
+| 550 | 2027-01-02 09:37:37 UTC | 664 | set 550 |
+| 549 | 2027-01-02 09:26:31 UTC | 664 | set 549 |
+| 548 | 2027-01-02 09:12:07 UTC | 664 | set 548 |
+| 547 | 2027-01-02 08:25:10 UTC | 664 | set 547 |
+| 546 | 2027-01-02 08:12:51 UTC | 664 | set 546 |
+| 545 | 2027-01-02 07:50:13 UTC | 664 | set 545 |
+| 544 | 2027-01-01 20:25:49 UTC | 664 | set 544 |
+| 543 | 2027-01-01 19:58:01 UTC | 664 | set 543 manifest |
+| 542 | 2027-01-01 19:49:45 UTC | 664 | set 542 |
+| 541 | 2027-01-01 19:26:50 UTC | 664 | set 541 |
+| 540 | 2027-01-01 19:14:53 UTC | 664 | set 540 |
+| 539 | 2027-01-01 15:55:50 UTC | 664 | set 539 |
 | 538 | 2027-01-01 11:28:04 UTC | 664 | set 538 |
 | 537 | 2026-12-31 22:12:11 UTC | 664 | set 537 |
 | 536 | 2026-12-31 21:52:05 UTC | 664 | set 536 |
@@ -38,19 +51,6 @@ _This line is rewritten by every refresh, so it always names the set the app is 
 | 514 | 2026-12-30 18:35:34 UTC | 666 | set 514 |
 | 513 | 2026-12-30 18:07:28 UTC | 666 | set 513 |
 | 512 | 2026-12-30 17:49:59 UTC | 666 | set 512 |
-| 511 | 2026-12-30 17:25:24 UTC | 666 | set 511 |
-| 510 | 2026-12-30 17:16:03 UTC | 666 | set 510 |
-| 509 | 2026-12-30 17:01:42 UTC | 666 | set 509 |
-| 508 | 2026-12-30 15:42:58 UTC | 666 | set 508 |
-| 507 | 2026-12-30 15:30:13 UTC | 666 | set 507 |
-| 506 | 2026-12-30 11:53:55 UTC | 666 | set 506 |
-| 505 | 2026-12-30 10:41:02 UTC | 666 | set 505 |
-| 504 | 2026-12-30 10:28:02 UTC | 666 | set 504 |
-| 503 | 2026-12-30 10:12:37 UTC | 666 | set 503 |
-| 502 | 2026-12-30 10:01:38 UTC | 666 | set 502 |
-| 501 | 2026-12-30 09:38:56 UTC | 666 | set 501 |
-| 500 | 2026-12-30 07:51:34 UTC | 666 | set 500 |
-| 499 | 2026-12-30 07:34:00 UTC | 666 | set 499 |
 
 _Built from the commits that moved `manifest.json`, and each set's own list for its file count._
 
