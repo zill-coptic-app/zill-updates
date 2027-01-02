@@ -7,7 +7,6 @@
 
 _This line is rewritten by every refresh, so it always names the set the app is actually serving._
 
-> **Delivery archive status (checked 2027-01-02):** the documents here are refreshed to set **551**, but the encrypted content archive on the rolling release `handoff` has **not** been rebuilt since set 494. The archive therefore does **not** carry the 551 content pack. Rebuild pending; do not treat the archive as matching the live set until this line is replaced by a verified digest.
 
 ## Recent sets
 
